@@ -42,6 +42,7 @@ button:disabled{opacity:.42;cursor:default;transform:none}
 #sk{color:var(--cool)}
 
 /* phone controls */
+.hl{box-shadow:0 0 0 4px #ffe150,0 0 26px 8px rgba(255,225,80,.75)!important;animation:hl .9s ease-in-out infinite alternate}@keyframes hl{to{box-shadow:0 0 0 8px #ffe150,0 0 34px 14px rgba(255,225,80,.9)}}@media(prefers-reduced-motion:reduce){.hl{animation:none}}
 #touch{position:fixed;inset:0;display:none}.touch #touch.on{display:block}
 #stick{position:absolute;width:128px;height:128px;left:calc(20px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom));border:3px solid rgba(255,138,31,.5);border-radius:50%;background:rgba(13,10,9,.25);pointer-events:none}
 #knob{position:absolute;width:54px;height:54px;left:34px;top:34px;border-radius:50%;background:rgba(255,210,63,.6)}
@@ -136,7 +137,7 @@ kbd{background:#2a1d17;padding:2px 7px;color:var(--hot);font:inherit}
   <p>2:14 AM. A crew of burglars just broke into the foundry. The night guard is asleep. <b>You are the cat.</b></p>
   <h3>Who is on shift?</h3>
   <div class="cats" id="cats" role="radiogroup" aria-label="Choose your character"></div>
-  <div class="row"><button class="main" id="bCont" hidden></button><button class="main" id="bNew">Clock in</button><button class="quiet" id="bXmas">Holiday special</button><button class="quiet" id="bOver">Overtime (endless)</button></div>
+  <div class="row"><button class="main" id="bCont" hidden></button><button class="main" id="bNew">Clock in</button><button class="quiet" id="bTut">Training</button><button class="quiet" id="bXmas">Holiday special</button><button class="quiet" id="bOver">Overtime (endless)</button></div>
   <h3>How tough?</h3>
   <div class="seg" id="diff" role="radiogroup" aria-label="Difficulty"></div>
   <div id="lvls"></div>
@@ -674,6 +675,22 @@ Art.build=function(){
   S("antler",50,30,c=>{for(const k of[-1,1]){Ln(c,[25+k*7,30,25+k*13,14,25+k*20,4],"#8a6238",3.4);Ln(c,[25+k*13,15,25+k*7,6],"#8a6238",2.6);Ln(c,[25+k*17,9,25+k*24,12],"#8a6238",2.4);}});
   S("kicks",60,60,c=>{Ln(c,[22,60,18,30],"#c02830",11);Ln(c,[40,60,46,26],"#c02830",11);Pg(c,[10,30,24,30,24,20,4,14],"#1f7a42");Pg(c,[38,26,53,26,60,10,40,16],"#1f7a42");});
   S("sleigh",150,70,c=>{Pg(c,[26,18,40,46,120,46,132,14,140,14,130,56,34,56,14,18],"#a8242e");Pg(c,[60,46,68,6,112,4,118,46],"#7a5a34");for(const[x,f]of[[74,"#1f8a48"],[92,"#2a62c0"],[106,"#c89a20"]])Rr(c,x-8,-2,15,16,2,f);Ln(c,[20,66,130,66,142,58],"#d8b040",4);Ln(c,[44,56,44,66],"#d8b040",3);Ln(c,[112,56,112,66],"#d8b040",3);});
+  /* ---------------- training day ---------------- */
+  for(const[n,hat,sym,col]of[["dummy",0,"","#c8965a"],["dummyH",1,"","#c8965a"],["dummyR",0,"+","#c8965a"],["dummyW",0,"~","#a8b0bc"],["dummyA",0,"!","#b8b060"]])for(const pose of["w0","hu","ko","si"])S(n+"_"+pose,64,100,c=>{const k=pose==="hu"?4:0;
+    Pg(c,[14,98,32,82,50,98],"#7a5630");Rr(c,12+k,30,40,60,3,"#8a6236");Rr(c,14+k,32,36,56,3,col);E(c,32+k,20,16,17,"#8a6236");E(c,32+k,20,14,15,col);
+    B(c,18+k,14,28,9,"#1a1418");E(c,26+k,18.5,3.6,3,"#fff");E(c,38+k,18.5,3.6,3,"#fff");if(pose==="ko"){Tx(c,"x",26+k,18,8,"#d02020");Tx(c,"x",38+k,18,8,"#d02020");}else{E(c,26+k,18.5,1.5,1.7,"#111");E(c,38+k,18.5,1.5,1.7,"#111");}
+    Ln(c,[25+k,29,32+k,26,39+k,29],"#3a2412",2);for(const y of[40,50,72,82])B(c,14+k,y,36,4,"rgba(40,24,12,.55)");Tx(c,sym||"BAD",32+k,sym?63:62,sym?22:13,sym?"#a02018":"#3a1c10");
+    if(hat){Pg(c,[14+k,12,18+k,2,46+k,2,50+k,12],"#ffd23f");B(c,11+k,11,42,4,"#e0b020");}
+    if(pose==="hu"||pose==="ko")for(const x of[22,30,38])Ln(c,[x+k,38,x+k-6,60],"#4a2c14",2.4);});
+  for(const pose of["w0","w1","at","hu","ko","si"]){const s=pose==="w0"?2:pose==="w1"?-2:0,up=pose==="at";
+    S("vac_"+pose,110,110,c=>{for(const x of[28,55,82]){E(c,x,102,8,8,"#15151a");E(c,x,102,3.4,3.4,"#8a8f9c");}
+      Rr(c,20,50,70,48,9,"#b8262c");Rr(c,20,82,70,10,2,"#8a1a20");Rr(c,24,54,8,38,4,"rgba(255,255,255,.22)");Rr(c,15,42,80,13,5,"#26262e");Pg(c,[24,43,32,22+s,78,22+s,86,43],"#33333e");Rr(c,44,14+s,22,9,3,"#26262e");
+      for(const x of[22,86])B(c,x,46,5,14,"#c8ccd6");Rr(c,38,66,34,13,2,"#f0e8d8");Tx(c,"VAC",55,73,12,"#1a1418");
+      /* the hose, held like a trunk */
+      const h=up?[88,48,106,34,98,12,84,8]:[88,48,106,58,104,80,96,92];Ln(c,h,"#1a1a20",13);Ln(c,h,"#4a4a58",8);Pg(c,up?[88,1,72,2,74,16,88,15]:[90,88,102,88,109,102,84,102],"#1a1a20");
+      if(pose==="ko"){Tx(c,"x",44,33+s,13,"#fff");Tx(c,"x",68,33+s,13,"#fff");}else for(const x of[44,68]){E(c,x,33+s,7,pose==="hu"?2.4:6,"#ffe060");E(c,x+1,34+s,2.6,pose==="hu"?1.6:3.4,"#1a0a0a");}
+      if(pose!=="ko"&&pose!=="hu"){Ln(c,[35,23+s,50,30+s],"#101014",4);Ln(c,[77,23+s,62,30+s],"#101014",4);}},up?c=>{for(const x of[44,68])E(c,x,33,4,4,"#ff6030");}:null);}
+  S("diploma",60,46,c=>{Rr(c,2,2,56,42,2,"#7a5630");Rr(c,6,6,48,34,1,"#f4ead0");Tx(c,"GOOD",30,16,10,"#3a2412");Tx(c,"KITTY",30,27,10,"#3a2412");E(c,46,34,5,5,"#c02830");});
   S("cushion",80,34,c=>{E(c,40,20,38,13,"#a03a4a");E(c,40,16,32,9,"#d05a6a");E(c,40,15,20,5,"#e88a94");},null);
   S("treat",30,26,c=>{E(c,9,9,6,6,"#c88040");E(c,21,17,6,6,"#c88040");Pg(c,[8,14,14,8,23,14,16,21],"#d89a58");E(c,14,13,1.6,1.6,"#7a4418");});
   for(const pose of["w0","w1","at","hu","ko"])S("fleas_"+pose,40,32,c=>{const k=pose==="w1"?-3:0;for(const[x,y]of[[8,22],[17,14],[27,20],[33,11],[22,26]]){const q=y+(x%2?k:-k);E(c,x,q,4.6,3.6,"#5a2c1c");E(c,x-1,q-1,1.6,1.2,"#b06a48");Ln(c,[x-3,q+3,x-6,q+5],"#3a1a10",1.3);Ln(c,[x+3,q+3,x+6,q+5],"#3a1a10",1.3);}});
@@ -1614,6 +1631,67 @@ const Levels=[
   L.onClear.boss=()=>{stage=2;bombs=[];G.objective="Christmas is saved. Look at that tree.";for(const e of G.ents)if(e.foe&&!e.dead){e.gone=1;G.poof(e.x,e.y,e.z+.5,[1,1.1,1.2],12);}G.badge("xmas");Snd.play("jingle");G.say("SUPERVISOR",{willy:"You did it. Everybody's coming out. Willy, you can act bored if you want. We all saw you smile.",fatty:"You did it, Fatty! Everybody's coming out. And yes. You can have the ham.",any:"You did it. Everybody's coming out. Somebody hit the lights!"});
     ["willy","tyrone","raccoon","gordy","fatty","tyrelle","betty"].filter(c=>c!==G.cat).forEach((c,k)=>{const a=[-.06,.1,.27,.73,.9,1.06][k]*Math.PI;G.later.push([.6+k*.45,()=>{const x=TX+Math.cos(a)*3.1,y=TY+Math.sin(a)*2.7;G.spawn("carol",x,y,{c});G.poof(x,y,.4,[1,1.1,1.2],10);Snd.play("meow",x,y);}]);});
     G.later.push([4,()=>{G.spawn("ray",TX+4.3,TY+1.9,{lines:["Best Christmas I've had in a long while. Coat fits, too."]});G.say("RAY","Hey. Merry Christmas, everybody.");}]);};
+  return L;}},
+/* ------------------------------------------------------------ training */
+{name:"FIRST DAY ON THE JOB",place:"Orientation, 9:00 AM",bonus:true,side:true,tut:true,build(){
+  const L=new Level(48,28,{song:0,safe:1,amb:[.27,.25,.23],amb2:[.3,.3,.34],fog:[.04,.035,.03],view:26,obj:"Welcome to the foundry."});
+  L.start={x:3.6,y:7.5,a:Math.PI*.9};
+  const lit=(x,y)=>L.lamp(x,y,[1,.9,.74],7,.62),W=["lockers","brick","steel","tile","brick"],row=[2,11,20,29,38];
+  row.forEach((x,k)=>{L.room(x,4,x+7,11,{c:3.4,w:W[k],ft:k%2?"conc":"tile",ct:k%2?"beam":"panel"});lit(x+2,6);lit(x+5,9);});
+  row.slice(2).forEach((x,k)=>{L.room(x,13,x+7,20,{c:3.4,w:["brick","steel","lockers"][k],ft:k%2?"conc":"tile",ct:"beam"});lit(x+2,15);lit(x+5,18);});
+  L.room(2,14,18,25,{c:4.6,w:"steel",ft:"conc",ct:"beam"});for(const[x,y]of[[5,16],[10,19],[15,16],[5,23],[15,23]])lit(x,y);
+  L.tex(5,3,"sign0");L.tex(6,3,"sign1");L.tex(14,3,"sign2");L.tex(33,3,"sign2");
+  const dr=[L.door(10,7,{lock:1}),L.door(19,7,{lock:1}),L.door(28,7,{lock:1}),L.door(37,7,{lock:1}),L.door(41,12,{lock:1}),L.door(37,16,{lock:1}),L.door(28,16,{lock:1})];
+  /* 1 walk, look, shake a paw */
+  L.block(8,4,9,4,.4,"crate","crate");L.add("bowl",8.6,10.6);const F=G.cat==="fatty";L.add(F?"ray":"npcF",8.2,5.6,{pawT:1});
+  /* 2 jumping */
+  L.block(14,4,14,11,.85,"crate");L.block(17,4,18,4,1.8,"rack","wood");L.block(16,4,16,4,.9,"crate");L.add("tuna",18.4,4.5);
+  /* 3 claws, then the famous head pounce */
+  for(const y of[5.5,7.5,9.5])L.add("dummy",25.4,y,{s:"claw"});L.block(21,10,22,11,1,"crate");
+  /* 4 the special skill */
+  for(const[x,y]of[[33,6],[34.4,7.5],[33,9]])L.add("dummy",x,y,{s:"skill"});
+  /* 5 tools */
+  L.add("w_rivet",40,7.5);for(const y of[4.7,7.5,10.3])L.add("dummyR",45.3,y,{s:"rivet"});
+  /* 6 throwing things */
+  L.add("i_acid",41.5,15);L.add("dummyA",39.2,19.6,{s:"acid"});L.block(39,17,40,17,.6,"crate");
+  /* 7 heavy machinery */
+  L.hpress(31,17,32,18,[[34.5,17.9]]);L.add("dummyP",32,18,{s:"press"});
+  /* 8 a wall that is not a wall */
+  L.door(23,21,{t:"secret",secret:1});L.room(22,22,24,24,{c:2.4,w:"gold"});L.light(23.5,23.5,[1,.8,.3],5);L.add("key_b",23.5,24.2);L.add("tuna",22.5,23.4);
+  L.door(19,16,{key:"b"});
+  /* 9 the exam */
+  L.block(8,14,9,14,1,"crate");L.block(6,14,7,14,2,"rack","wood");L.add("tuna",6.6,14.5);L.block(9,19,10,20,.6,"crate");L.add("cushion",3.4,24.4);L.add("bowl",17.8,24.8);L.add("a_rivet",17.8,14.8);L.add("vac",5.5,20,{grp:"boss"});
+  const T=(a,b)=>()=>G.touch?a:b,left=s=>G.ents.some(e=>e.s===s&&!e.dead),near=(x,y,r=1)=>hyp(G.p.x-x,G.p.y-y)<r,at=s=>{const e=G.ents.filter(e=>e.s===s&&!e.dead).sort((a,b)=>hyp(a.x-G.p.x,a.y-G.p.y)-hyp(b.x-G.p.x,b.y-G.p.y))[0];return e?{x:e.x,y:e.y,z:1.7}:null;},C=()=>CATS[G.cat];
+  let turn=0,la=null,ab0=0,i=0,inn=0,saw=0;
+  const A=[2,4,10,12],B=[11,4,19,12],D=[20,4,28,12],E=[29,4,37,12],H=[38,4,46,12],J=[38,13,46,21],K=[29,13,37,21],M=[20,13,28,25],Z=[2,14,19,26];
+  /* o objective, k how to do it, b button to light up, s what the boss says, ok when it is done, d door it opens */
+  const S=[
+    {r:A,o:"Look around",k:T("Drag your RIGHT thumb to look around.","Move the MOUSE to look around. Arrow keys work too."),s:"Morning. You must be the new cat. I'm the Supervisor. Take a look around.",ok:()=>turn>2.4},
+    {r:A,o:"Walk to the food bowl",k:T("Push the round stick with your LEFT thumb to walk.","Walk with W A S D."),b:"stick",s:"Eyes work. Great. Now go find the food bowl. I assume you're motivated.",ok:()=>near(8.6,10.6,1.3),g:()=>({x:8.6,y:10.6,z:.6})},
+    {r:A,o:F?"Give Ray your paw, five times":"Shake Fatty's paw, five times",k:T("Stand close and tap USE, five times.","Stand close and press E, five times."),b:"tUse",s:F?"See Ray over there? He wants to meet you. Five shakes. He keeps count.":"That's Fatty. He's a visitor. Shake his paw five times. It's a whole thing with him.",ok:()=>G.ents.some(e=>e.pawT&&e.paid),g:()=>({x:8.2,y:5.6,z:1.3}),d:0},
+    {r:B,o:"Jump the crates and get the golden tuna",k:T("Tap JUMP while walking. Crate, shelf, tuna.","SPACE to jump. Crate, shelf, tuna."),b:"tJump",s:"There's golden tuna on that shelf. Every level hides three. The crooks can't climb. You can.",ok:()=>G.tuna>0,g:()=>({x:18.4,y:4.5,z:2.6}),d:1},
+    {r:D,o:"Claw the cardboard burglars",k:T("Get close and hold ATTACK.","Get close and hold CLICK."),b:"tFire",s:"These are our burglars. We could only afford cardboard. Claw them anyway.",ok:()=>!left("claw"),g:()=>at("claw")},
+    {r:D,o:"Pounce on the one in the hard hat",k:T("Hard hats stop claws. Climb the crate, then JUMP onto his head.","Hard hats stop claws. Climb the crate, then JUMP onto his head."),b:"tJump",on:()=>{const e=G.spawn("dummyH",24,10.6,{s:"stomp"});G.poof(e.x,e.y,.6,[.7,.6,.5],14);},s:"This one's wearing safety gear. Respect. Land on his head.",ok:()=>!left("stomp"),g:()=>at("stomp"),d:2},
+    {r:E,o:"Use your special skill",k:()=>`${G.touch?"Tap SKILL":"Press Q"}. ${C().skill}: ${C().skillText}`,b:"tSkill",on:()=>{G.p.ab=0;ab0=0;},s:"Everybody here has one weird talent. Show me yours.",ok:()=>(ab0+=G.p.ab>0?1/60:0)>1.6,g:()=>at("skill"),d:3},
+    {r:H,o:"Pick up the rivet gun",k:()=>"Walk over the rivet gun to pick it up.",s:"You get a rivet gun. The insurance people have questions. I don't.",ok:()=>G.p.own[1],g:()=>({x:40,y:7.5,z:.8})},
+    {r:H,o:"Rivet the three targets",k:T("Point at them and hold ATTACK. Aim help does the rest.","Aim and hold CLICK. Aim help does the rest."),b:"tFire",s:"See the ones with the plus on them? From here, please. That's the point of a gun.",ok:()=>!left("rivet"),g:()=>at("rivet")},
+    {r:H,o:"Switch to the arc welder",k:T("Tap NEXT to change weapons. Hold it to pick from a list.","Press 3, or roll the mouse wheel, to change weapons."),b:"tGun",on:()=>{G.p.own[2]=1;G.p.am.rod=90;G.note("Got the ARC WELDER","#ff9a50");},s:"Here's a welder too. Swap to it.",ok:()=>G.p.w===2},
+    {r:H,o:"Weld the steel burglar while the heat is GREEN",k:T("Get close and hold ATTACK. When the bar turns GREEN it hits twice as hard. Let go before it burns out.","Get close and hold CLICK. When the bar turns GREEN it hits twice as hard. Let go before it burns out."),b:"tFire",on:()=>{const e=G.spawn("dummyW",44,9.6,{s:"weld"});G.poof(e.x,e.y,.6,[.7,.75,.8],14);},s:"Watch the heat bar. Green is good. Red is a form I have to fill in.",ok:()=>!left("weld"),g:()=>at("weld"),d:4},
+    {r:J,o:"Pick up the acid and throw it at the target",k:()=>G.p.thr.acid?(G.touch?"Face the target and tap the green ACID button.":"Face the target and press G. T switches what you throw."):"Walk over the acid jars to pick them up.",b:"tThr",s:"You can throw things. Acid melts, zinc smoke chokes, and beer distracts raccoons. Don't ask how we know.",ok:()=>!left("acid"),g:()=>G.p.thr.acid?at("acid"):(q=>q?{x:q.x,y:q.y,z:.8}:at("acid"))(G.ents.find(e=>e.t==="i_acid")),d:5},
+    {r:K,o:"Pull the lever and press the burglar",k:T("Stand by the lever and tap USE. Not under the press.","Stand by the lever and press E. Not under the press."),b:"tUse",s:"Hydraulic press. Levers work for you, and they work for burglars. Stay out from under it.",ok:()=>!left("press"),g:()=>({x:34.5,y:17.9,z:1.2})},
+    {r:K,o:"Open the map",k:T("Tap MAP. Tap it again to close it.","Press M. Press it again to close it."),b:"tMap",on:()=>{L.mapSeen=0;},s:"Lost already? There's a map.",ok:()=>L.mapSeen&&!G.map,d:6},
+    {r:M,o:"Find the secret room and get the brass key",k:()=>G.p.keys.b?"The locked door opens by itself when you have the key.":`Some walls have a little door drawn on them. Stand close and ${G.touch?"tap USE":"press E"} to scratch.`,b:"tUse",s:"The next door needs a brass key. I hid it. Look for a wall that isn't a wall.",ok:()=>G.p.x<19,g:()=>G.p.keys.b?{x:19.5,y:16.5,z:1.4}:{x:23.5,y:near(23.5,23,1.6)?24.2:20.4,z:1}},
+    {r:Z,o:"Final exam: THE SHOP VAC",k:()=>{const e=G.bossE;return e&&e.st==="tell"?(e.mv==="slam"?"JUMP over the dust! Or claw it right now!":"Claw it RIGHT NOW to stop it, or get out of the way!"):e&&e.st==="rest"?"It's stuck. Hit it with everything!":"Words over a boss's head mean a big move is coming. Claw it then for a COUNTER.";},b:"tFire",on:()=>{G.boss("vac");G.p.hp=G.p.max;},s:"Final exam. It lives in the closet. It is loud. You already hate it. Good luck.",ok:()=>L.passed,g:()=>null},
+    {r:Z,o:"You passed! Go lie on the cushion",k:()=>"That's everything. Real shifts are the same, but the burglars aren't cardboard.",on:()=>{L.exit={x:3.4,y:24.4};G.spawn("diploma",4.6,25.4,{});},s:"You're hired. The pay is fish. Go lie down, you start tonight.",ok:()=>false,g:()=>({x:3.4,y:24.4,z:.9})}];
+  L.steps=S;L.stepN=()=>i;L.onClear.boss=()=>{L.passed=1;G.badge("grad");Save.set("tut",1);};
+  L.goalFn=()=>{const q=S[i],p=G.p;if(!inn){const d=dr[S[i-1]&&S[i-1].d];return d?{x:d.x+.5,y:d.y+.5,z:1.4}:null;}return q.g?q.g():null;};
+  L.tick=dt=>{const p=G.p,q=S[i];if(!q)return;if(la!==null)turn+=Math.abs(angDiff(p.a,la));la=p.a;
+    if(!inn&&p.x>=q.r[0]&&p.x<q.r[2]&&p.y>=q.r[1]&&p.y<q.r[3]){inn=1;if(q.on)q.on();if(i){G.msgs=[];}G.say("SUPERVISOR",q.s);G.obj(`${i+1} of ${S.length}. ${q.o}`);saw=0;}
+    G.tipT=.3;G.tipS=inn?q.k():"Door's open. Follow the marker.";UI.hl(inn&&G.touch?q.b:null);
+    /* nobody runs out of anything on their first day */
+    if(p.own[1])p.am.rivet=Math.max(p.am.rivet,40);if(p.own[2])p.am.rod=Math.max(p.am.rod,30);
+    if(inn&&q.r===J&&!p.thr.acid&&!G.ents.some(e=>e.t==="i_acid")&&!G.shots.some(s=>s.thr)&&(saw+=dt)>1.2){saw=0;G.spawn("i_acid",41.5,15,{});}
+    if(inn&&q.ok()){inn=0;Snd.play("win");G.word(p.x+Math.cos(p.a)*1.6,p.y+Math.sin(p.a)*1.6,p.z+.95,pick(["GOOD KITTY!","NAILED IT!","PURRFECT!","HIRED!"]),[125,255,154],1.2);G.score+=50;if(q.d!==undefined){const d=dr[q.d];d.lock=0;d.want=1;d.stay=1;}i++;}};
   return L;}}
 ];
 /* the order the story is played in (numbers are positions in the list above) */
@@ -1667,6 +1745,8 @@ const DEF={
   snowman:{hp:105,r:.36,h:1.2,img:1.5,sp:1.9,far:3.4,atk:"melee",dmg:13,reach:1.05,wind:.45,cd:1.1,score:180,scrap:6,step:.8},
   snowkid:{hp:16,r:.2,h:.45,img:.6,sp:3.4,far:14,atk:"melee",dmg:5,reach:.75,wind:.25,cd:.9,score:50,scrap:2,step:JUMP,spr:"snowman"},
   kev:{hp:2500,r:.46,h:1.5,img:1.95,sp:2.8,far:60,atk:"boss",dmg:17,score:3400,scrap:90,step:.35,boss:"KRINGLE KEV"},
+  dummy:{hp:30,r:.3,h:1.1,img:1.5,sp:0,far:0,atk:"none",dmg:0,reach:0,wind:1,cd:9,score:25,scrap:0,step:.3,still:1},dummyH:{hp:30,r:.3,h:1.1,img:1.5,sp:0,far:0,atk:"none",dmg:0,reach:0,wind:1,cd:9,score:25,scrap:0,step:.3,still:1,only:"stomp"},dummyR:{hp:40,r:.3,h:1.1,img:1.5,sp:0,far:0,atk:"none",dmg:0,reach:0,wind:1,cd:9,score:25,scrap:0,step:.3,still:1,only:"rivet"},dummyW:{hp:80,r:.3,h:1.1,img:1.5,sp:0,far:0,atk:"none",dmg:0,reach:0,wind:1,cd:9,score:25,scrap:0,step:.3,still:1,only:"green"},dummyA:{hp:30,r:.3,h:1.1,img:1.5,sp:0,far:0,atk:"none",dmg:0,reach:0,wind:1,cd:9,score:25,scrap:0,step:.3,still:1,only:"acid"},dummyP:{hp:30,r:.3,h:1.1,img:1.5,sp:0,far:0,atk:"none",dmg:0,reach:0,wind:1,cd:9,score:25,scrap:0,step:.3,still:1,only:"press",spr:"dummy"},
+  vac:{hp:430,r:.42,h:1.1,img:1.45,sp:1.9,far:60,atk:"boss",dmg:10,score:800,scrap:0,step:.35,boss:"THE SHOP VAC"},
   prof:{hp:1500,r:.32,h:1.55,img:1.8,sp:3.2,far:40,atk:"prof",dmg:7,score:3000,scrap:90,step:.35,boss:"THE PROFESSIONAL",spr:"pro"},
   tyrelle:{hp:1200,r:.36,h:.95,img:1.15,sp:3.5,far:40,atk:"boss",dmg:15,score:2000,scrap:70,step:JUMP,boss:"TYRELLE"},
   betty:{hp:2100,r:.36,h:1,img:1.25,sp:3.8,far:40,atk:"boss",dmg:14,score:2600,scrap:80,step:JUMP,boss:"BLACK BETTY"},
@@ -1720,7 +1800,7 @@ const TIPS={
   keys:{jump:"SPACE to jump. Table, then shelf. Dinner is up there.",claw:"Hold CLICK to swipe. Q is your special skill.",stomp:"Land on a burglar's head to stomp him. Swipe things off shelves.",press:"Run under when the press goes up.",arc:"Welder: keep the heat in the GREEN band for double damage. Red burns out.",slag:"SLAG CANNON lobs molten metal. Aim a little high, and not at your own feet.",laser:"Hold CLICK and shine the dot. They WILL chase it, straight into hot metal.",roof:"Mind the gaps. Falling costs you fluff.",bridge:"When the horn blows, get DOWN. Low bridges hit anyone tall.",weld:"Stand at a hole and hold E to weld it shut."}
 };
 const CALM=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const BADGES={first:["First shift","Knock somebody out"],stomp:["Paws first","Stomp 15 heads"],counter:["Read the tell","Claw a boss during the call"],pour:["Good casting","Use the pour lever on the crew"],press:["Pressing matters","Let a stamping press do the work"],anvil:["Special delivery","Knock someone out with a dispatched anvil"],dot:["Look, a dot","Lead someone to a bad end with the laser"],bossdot:["Still a cat","Distract a boss with the laser"],combo:["Busy night","Eight in a row"],tuna:["Nose for tuna","Find all the tuna in a level"],clean:["Not a hair","Finish a level without losing fluff"],rank:["Employee of the month","Earn an S rank"],win:["Foundry saved","Finish the game"],alley:["Nine lives, one shift","Finish the game on Alley cat"],wave:["Time and a half","Reach wave 10 in Overtime"],king:["Tuna Tuesdays","Beat the King of the rooftops"],train:["End of the line","Stop the night train"],bridge:["Low bridge","Let a bridge knock somebody out"],rewire:["Union transfer","Rewire a welding robot"],lever:["Quality control","Pull the big press on somebody"],happy:["Happy hour","Let a drunk raccoon knock somebody out"],stink:["Marked","Get sprayed"],chem:["Safety data sheet","Knock people out with acid and with zinc smoke"],ground:["Early spring","Catch three people with one burrow"],ray:["Good company","Talk to Ray"],turf:["Peace on the creek","End the marmot turf war"],rocket:["Return to sender","Knock someone out with a runaway propane tank"],wash:["Swept away","Shove somebody into the creek"],tummy:["Weapons-grade tummy","Charm three at once with Tummy Time"],spotless:["Not one hair out of place","Finish Fatty's visit at least 90% clean"],paw:["Good boy","Shake Fatty's paw five times"],xmas:["On the good list","Save Christmas at the foundry"],frozen:["Cold snap","Freeze somebody solid, then shatter them"],perks:["Fully staffed","Hold eight perks in one Overtime"],daily:["Reported for duty","Reach wave 5 in a daily shift"]};
+const BADGES={first:["First shift","Knock somebody out"],stomp:["Paws first","Stomp 15 heads"],counter:["Read the tell","Claw a boss during the call"],pour:["Good casting","Use the pour lever on the crew"],press:["Pressing matters","Let a stamping press do the work"],anvil:["Special delivery","Knock someone out with a dispatched anvil"],dot:["Look, a dot","Lead someone to a bad end with the laser"],bossdot:["Still a cat","Distract a boss with the laser"],combo:["Busy night","Eight in a row"],tuna:["Nose for tuna","Find all the tuna in a level"],clean:["Not a hair","Finish a level without losing fluff"],rank:["Employee of the month","Earn an S rank"],win:["Foundry saved","Finish the game"],alley:["Nine lives, one shift","Finish the game on Alley cat"],wave:["Time and a half","Reach wave 10 in Overtime"],king:["Tuna Tuesdays","Beat the King of the rooftops"],train:["End of the line","Stop the night train"],bridge:["Low bridge","Let a bridge knock somebody out"],rewire:["Union transfer","Rewire a welding robot"],lever:["Quality control","Pull the big press on somebody"],happy:["Happy hour","Let a drunk raccoon knock somebody out"],stink:["Marked","Get sprayed"],chem:["Safety data sheet","Knock people out with acid and with zinc smoke"],ground:["Early spring","Catch three people with one burrow"],ray:["Good company","Talk to Ray"],turf:["Peace on the creek","End the marmot turf war"],rocket:["Return to sender","Knock someone out with a runaway propane tank"],wash:["Swept away","Shove somebody into the creek"],tummy:["Weapons-grade tummy","Charm three at once with Tummy Time"],spotless:["Not one hair out of place","Finish Fatty's visit at least 90% clean"],paw:["Good boy","Shake Fatty's paw five times"],xmas:["On the good list","Save Christmas at the foundry"],frozen:["Cold snap","Freeze somebody solid, then shatter them"],grad:["Certified good kitty","Finish training day"],perks:["Fully staffed","Hold eight perks in one Overtime"],daily:["Reported for duty","Reach wave 5 in a daily shift"]};
 const EXTRA={throw:["G throws, T switches. Beer distracts raccoons, acid melts, zinc smoke chokes.","THROW lobs what you are carrying. Hold it to switch. Beer distracts raccoons, acid melts, zinc smoke chokes."],hpress:["That press has levers. You can pull them (E). So can they.","That press has levers. You can pull them (USE). So can they."],zinc:["Zinc smoke: do not breathe it. Wait for a gap.","Zinc smoke: do not breathe it. Wait for a gap."]};
 const THR={beer:["Beer","p_beer"],acid:["Acid","p_jar"],gas:["Zinc smoke","p_can"]};
 const WORDS=["POW!","BONK!","BAP!","CLANG!","WHAP!","KA-TONK!","BOP!"];
@@ -1730,7 +1810,7 @@ Object.assign(G,{
   stats:null,mods:{},pk:{},daily:0,
   /* ---------- starting a level ---------- */
   load(n,keep){
-    const p0=this.p,g0=n===8?2:n===9?3:n===10?0:n===11?3:n;this.lvl=n;const L=this.lv=Levels[n].build();L.def=Levels[n];
+    const p0=this.p,g0=n===8?2:n===9?3:n===10?0:n===11?3:n===12?0:n;this.lvl=n;const L=this.lv=Levels[n].build();L.def=Levels[n];
     R.bake(L);R.lit=1;R.tint=null;R.pain=0;
     this.ents=[];this.shots=[];this.parts=[];this.texts=[];this.puddles=[];this.anvils=[];this.msgs=[];this.bossE=null;this.shake=0;this.ts=1;this.wave=0;this.time=0;this.fade=1;this.later=[];this.flares=[];this.dark=0;this.tsT=0;this.tipT=0;this.noteT=0;this.fight=0;this.bonk=0;this.combo=0;this.comboT=0;
     this.tuna=0;this.tunaMax=L.spawns.filter(s=>s[0]==="tuna").length;this.objective=L.obj;
@@ -1820,6 +1900,9 @@ Object.assign(G,{
     if(e.dead||e.gone)return;
     if(e.prop){this.hitProp(e,o);return;}
     if(!e.foe||e.sleep)return;
+    /* each cardboard burglar only falls for the trick it is there to teach */
+    if(e.D.only){const p=this.p,k=e.D.only,ok=k==="green"?o.kind==="arc"&&p.heat>.45&&p.heat<.86:k==="press"?!!(o.lever||/SQU/.test(o.word||"")):o.kind===k;
+      if(!ok){e.flash=.08;if((e.noT||0)<this.time){e.noT=this.time+1.1;const w={stomp:"FROM ABOVE!",rivet:"RIVETS!",green:"WAIT FOR GREEN!",acid:"THROW IT!",press:"USE THE PRESS!"}[k];this.word(e.x,e.y,e.z+e.h+.45,w,[255,210,63],.9);}return;}}
     const p=this.p;
     if(e.t==="torch"&&o.kind==="rivet"&&!e.stun){d*=.5;if(Math.random()<.3)Snd.play("clank",e.x,e.y);}
     if(e.t==="mech"&&o.kind==="rivet")d*=.7;if(e.t==="mech"&&e.st==="dizzy")d*=1.6;
@@ -1858,7 +1941,7 @@ const pts=Math.round(D.score*(1+Math.min(9,this.combo-1)*.15));this.score+=pts;
     if(e.t==="snowman")for(const k of[-1,1]){const x=e.x+k*.3,y=e.y;this.later.push([.5,()=>{const q=this.spawn("snowkid",x,y,{});q.alert=1;q.st="chase";this.poof(x,y,q.z+.2,[1,1.1,1.2],8);}]);}
     if(e.t==="king")this.badge("king");if(e.boss&&this.bossE===e){const q=this.ents.find(q=>q.boss&&q!==e&&!q.dead&&!q.sleep);if(q)this.bossE=q;}if(e.boss){this.shake=1;R.flash=[.5,.4,.2];Snd.play("boom");Snd.play("win");R.lit=1;this.dark=0;this.ts=.25;this.tsT=.9;
       for(const q of this.ents)if(q.t==="clone"&&!q.dead)this.ko(q);for(let i=0;i<8;i++)this.drop("scrap",e,{n:Math.round(D.scrap/8)+2});if(!this.lv.def.endless)this.drop("feast",e);
-      const S={kev:["KRINGLE KEV","Okay, okay! I'm on the naughty list. I have ALWAYS been on the naughty list."],chiefA:["BARON VON WHISTLE","Enough! We shall SHARE the creek. Alternate Tuesdays."],chiefB:["MAMA CREEK","All right, all right. Everybody hug. Then everybody eats."],pete:["STINKY PETE","Fine! I was done marking this place anyway."],tyrelle:["TYRELLE","Okay! OKAY. Truce. There's a crew boss, he's after the vault. I'll... be around."],betty:["BLACK BETTY","Hm. You fight like someone who has been fed late. Go. I may drop by later."],duke:["DUKE","Duke will sit down now."],pickles:["PICKLES","I let you win. I LET you. Ugh."],king:["KING ROCCO","Fine. FINE. We'll share. Tuna Tuesdays. Shake on it."],prof:["THE PROFESSIONAL","I'm putting this on my resume as a lateral move."],mech:["CREW BOSS","My rig! My beautiful stolen rig! ...is that cat LAUGHING?"]}[e.t];if(S&&!this.lv.def.endless)this.say(...S);}
+      const S={vac:["THE SHOP VAC","*sad whirring noise*"],kev:["KRINGLE KEV","Okay, okay! I'm on the naughty list. I have ALWAYS been on the naughty list."],chiefA:["BARON VON WHISTLE","Enough! We shall SHARE the creek. Alternate Tuesdays."],chiefB:["MAMA CREEK","All right, all right. Everybody hug. Then everybody eats."],pete:["STINKY PETE","Fine! I was done marking this place anyway."],tyrelle:["TYRELLE","Okay! OKAY. Truce. There's a crew boss, he's after the vault. I'll... be around."],betty:["BLACK BETTY","Hm. You fight like someone who has been fed late. Go. I may drop by later."],duke:["DUKE","Duke will sit down now."],pickles:["PICKLES","I let you win. I LET you. Ugh."],king:["KING ROCCO","Fine. FINE. We'll share. Tuna Tuesdays. Shake on it."],prof:["THE PROFESSIONAL","I'm putting this on my resume as a lateral move."],mech:["CREW BOSS","My rig! My beautiful stolen rig! ...is that cat LAUGHING?"]}[e.t];if(S&&!this.lv.def.endless)this.say(...S);}
   },
   drop(t,e,o={}){const n=this.spawn(t,e.x,e.y,o),a=rnd(TAU),v=rnd(.6,1.9);n.z=e.z+.4;n.vx=Math.cos(a)*v;n.vy=Math.sin(a)*v;n.vz=rnd(1.5,3);n.toss=1;},
   boom(x,y,z,r,d,o={}){
@@ -1869,13 +1952,14 @@ const pts=Math.round(D.score*(1+Math.min(9,this.combo-1)*.15));this.score+=pts;
   },
   flares:[],
   /* badges are kept between games */
-  badge(id){const b=Save.get("badges",[]);if(b.includes(id)||!BADGES[id])return;b.push(id);Save.set("badges",b);this.badgeT=4;this.badgeS=BADGES[id];Snd.play("badge");},
+  badge(id){if(this.lv&&this.lv.def&&this.lv.def.tut&&id!=="grad")return;const b=Save.get("badges",[]);if(b.includes(id)||!BADGES[id])return;b.push(id);Save.set("badges",b);this.badgeT=4;this.badgeS=BADGES[id];Snd.play("badge");},
   hurtP(d,x,y){
     const p=this.p;if(p.dead||this.state!=="play"||p.god||p.burrow>0)return;d*=DIFF[this.diff].take*(this.mods.glass?3:1);if(p.nip>0)d*=.6;
     if(p.armor>0){const a=Math.min(p.armor,d*.55);p.armor-=a;d-=a;}
     p.hp-=d;this.stats.hurt+=d;if(d>3)this.dirty(Math.min(18,d*.7));R.pain=Math.min(1,R.pain+.25+d/40);this.shake=Math.max(this.shake,.12+d/70);p.hurtT=.6;this.combo=0;
     if(x!==undefined&&d>1)p.hitDir={a:Math.atan2(y-p.y,x-p.x),t:1};
     if(d>2)Snd.play(d>16?"yowl":"hurt");
+    if(p.hp<=0&&this.lv.safe){p.hp=p.max;R.flash=[.4,.5,.4];this.note("In training you get as many lives as you like.","#7dff9a");Snd.play("purr");return;}
     if(p.hp<=0){
       if(p.nine){p.nine=0;p.hp=p.max*.6;R.flash=[.6,.6,.3];this.note("NINTH LIFE! Get up!","#7dff9a");Snd.play("win");this.boom(p.x,p.y,p.z,3.4,60,{safe:1,me:1});return;}
       p.hp=0;p.dead=1;p.deadT=0;Snd.play("lose");Music.stop();
@@ -2147,6 +2231,7 @@ const pts=Math.round(D.score*(1+Math.min(9,this.combo-1)*.15));this.score+=pts;
     if(e.flash>0)e.flash-=dt;if(e.frz>0)e.frz-=dt;
     if(e.st==="ko"){e.tm-=dt;e.vx*=1-Math.min(1,dt*4);e.vy*=1-Math.min(1,dt*4);if(!D.fly)this.phys(e,dt);if(e.tm<=0){e.gone=1;this.poof(e.x,e.y,e.z+.3,[.75,.72,.68],e.boss?30:14);}return;}
     if(e.sleep)return;
+    if(D.still){if(e.stun>0)e.stun-=dt;e.vx=e.vy=0;return;}
     /* safety net: nobody stays inside a wall, and stragglers in Overtime get walked back in */
     if(L.solid[L.i(e.x,e.y)]||e.z>5&&!D.fly){e.x=L.start.x;e.y=L.start.y;e.z=this.span(e.x,e.y,.2);this.poof(e.x,e.y,e.z+.4,[.6,.6,.6],8);}
     if(L.def.endless&&!e.boss){e.far=e.sv?0:(e.far||0)+dt;if(e.far>25){e.far=0;const q=pick([[3.6,10.5],[30.4,10.5],[3.6,23.5],[30.4,23.5]]);e.x=q[0];e.y=q[1];e.z=0;e.vx=e.vy=0;}}
@@ -2284,6 +2369,19 @@ const pts=Math.round(D.score*(1+Math.min(9,this.combo-1)*.15));this.score+=pts;
   ai_chiefA(e,dt,d,dx,dy){this.ai_king(e,dt,d,dx,dy);},
   ai_chiefB(e,dt,d,dx,dy){this.ai_king(e,dt,d,dx,dy);},
   ai_kev(e,dt,d,dx,dy){this.ai_king(e,dt,d,dx,dy);},
+  /* every cat's oldest enemy. Teaches the two rules of bosses: claw the call, jump the wave */
+  ai_vac(e,dt,d,dx,dy){const p=this.p,l=d||1,stop=()=>{e.vx*=1-Math.min(1,dt*8);e.vy*=1-Math.min(1,dt*8);};e.tm-=dt;e.step+=hyp(e.vx,e.vy)*dt*2;
+    switch(e.st){
+      case"stalk":if(p.invis>0)stop();else if(d>1.6)this.chase(e,dt,e.D.sp,d<6);else stop();
+        if(d<5&&!p.dead){p.vx-=dx/l*dt*3;p.vy-=dy/l*dt*3;if(Math.random()<dt*16){const k=rnd(.3,1);this.part(lerp(e.x,p.x,k),lerp(e.y,p.y,k),rnd(.1,.6),-dx/l*3,-dy/l*3,0,.4,[.7,.66,.6],.03,0);}}
+        if(e.tm<=0){e.n=(e.n||0)+1;e.mv=e.n%3===0?"slam":"roll";e.st="tell";e.tm=1.05;e.label=e.mv==="slam"?["[ DUST! JUMP! ]",[255,90,50]]:["[ VROOOM! ]",[255,210,63]];Snd.play("low",e.x,e.y);}break;
+      case"tell":stop();if(e.tm<=0){e.label=null;e.hitd=0;if(e.mv==="slam"){e.st="wave";e.wv=.5;e.tm=1;Snd.play("press");this.shake=.5;}else{e.st="charge";e.tm=1.2;e.cx=dx/l;e.cy=dy/l;Snd.play("roar",e.x,e.y);}}break;
+      case"wave":stop();{const o=e.wv;e.wv+=dt*5;for(let i=0;i<10;i++){const a=rnd(TAU);this.part(e.x+Math.cos(a)*e.wv,e.y+Math.sin(a)*e.wv,.05,Math.cos(a),Math.sin(a),rnd(1,2),.35,[.8,.74,.62],.08,8);}if(!e.hitd&&d>=o-.35&&d<=e.wv+.35&&p.z<.28){e.hitd=1;this.hurtP(10,e.x,e.y);p.vz=3;p.ground=false;p.bounce=1;}}if(e.tm<=0){e.st="rest";e.tm=1.7;}break;
+      case"charge":{e.vx=e.cx*6;e.vy=e.cy*6;if(!e.hitd&&d<e.r+.45&&Math.abs(p.z-e.z)<.9){e.hitd=1;this.hurtP(12,e.x,e.y);p.vx+=e.cx*6;p.vy+=e.cy*6;p.vz=2.4;p.ground=false;}const x0=e.x,y0=e.y;this.phys(e,dt);if(hyp(e.x-x0,e.y-y0)<dt*2.5||e.tm<=0){const w=e.tm>.05;if(w){this.shake=.5;Snd.play("boom",e.x,e.y);this.word(e.x,e.y,e.z+1.6,"CLUNK!",[255,210,63],1);}e.st="rest";e.tm=w?2.8:1.6;}return;}
+      case"rest":stop();if(e.tm<=0){e.st="stalk";e.tm=rnd(1.4,2);}break;
+      default:stop();if(e.tm<=0){e.st="stalk";e.tm=1.4;}
+    }
+    this.phys(e,dt);},
   ai_duke(e,dt,d,dx,dy){this.ai_king(e,dt,d,dx,dy);},
   ai_king(e,dt,d,dx,dy){
     const p=this.p,l=d||1,ph=e.hp<e.max*.35?2:e.hp<e.max*.7?1:0,L=this.lv;e.tm-=dt;e.step+=hyp(e.vx,e.vy)*dt*1.6;this.bossDot(e,dt);if(e.t==="king"&&e.st==="stalk"&&(e.beerCd=(e.beerCd||0)-dt)<0){const b=this.ents.find(q=>q.t==="beer"&&!q.gone&&hyp(q.x-e.x,q.y-e.y)<7);if(b){b.gone=1;e.beerCd=15;e.st="rest";e.tm=3.2;this.word(e.x,e.y,e.z+2.2,"DON'T MIND IF I DO",[255,210,120],1.6);Snd.play("can");}}const stop=()=>{e.vx*=1-Math.min(1,dt*8);e.vy*=1-Math.min(1,dt*8);};
@@ -2446,7 +2544,7 @@ const pts=Math.round(D.score*(1+Math.min(9,this.combo-1)*.15));this.score+=pts;
       else if(e.knock)R.sprite(S[e.t],e.x,e.y,e.z,e.t==="anvil"?.45:.4,{glow:e.falling?0:.12+.12*Math.sin(t*4)});
       else if(e.item){const w=e.t[0]==="w"&&e.t[1]==="_",k=e.t.startsWith("key")||e.t==="tuna"||e.t==="gift"||w;R.sprite(S[e.skin||e.t],e.x,e.y,e.z+(k?.12+Math.sin(t*3+e.x)*.05:0),e.item.h,{glow:k?.35:.1,sx:k?Math.max(.25,Math.abs(Math.cos(t*2+e.x))):1});}
       else if(e.t==="tunas")R.sprite(S.tuna,e.x,e.y,e.z,.36,{glow:.3});
-      else{const H={firebarrel:1.05,cauldron:1.7,skull:.8,arrow:.8,trashcan:.75,vent:.9,oilpud:.3,cushion:.4,pine:2.7,snowmand:1.5,candy:1.3,kicks:.8,ray:1.55,pal1:1.5,pal2:1.6,tent:1.5,tree:4.2,mound:.55,npcA:1.6,npcB:1.6,npcP:1,beer:.32,crate6:.4}[e.t]||.8;if(S[e.t])R.sprite(S[e.t],e.x,e.y,e.z,H,{});}
+      else{const H={firebarrel:1.05,cauldron:1.7,skull:.8,arrow:.8,trashcan:.75,vent:.9,oilpud:.3,cushion:.4,diploma:.6,pine:2.7,snowmand:1.5,candy:1.3,kicks:.8,ray:1.55,pal1:1.5,pal2:1.6,tent:1.5,tree:4.2,mound:.55,npcA:1.6,npcB:1.6,npcP:1,beer:.32,crate6:.4}[e.t]||.8;if(S[e.t])R.sprite(S[e.t],e.x,e.y,e.z,H,{});}
     }
     for(const q of this.shots)R.sprite(Art.sp[q.t],q.x,q.y,q.z-q.s/2,q.s,{glow:q.c||q.slag?0:.3});
     for(const a of this.anvils){R.sprite(Art.sp.reticle,a.x,a.y,a.f+.02,.45,{glow:.8,near:.2});if(a.t<=0)R.sprite(a.big?Art.sp.piano:Art.sp.anvil,a.x,a.y,a.z,a.big?1.5:.85,{});}
@@ -2561,7 +2659,9 @@ function logo(){
 const time=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`;
 const stat=(b,t)=>`<div><b>${b}</b>${t}</div>`;
 
-UI.show=function(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));if(id&&UI.pick)UI.picker(false);$("hud").hidden=!!id;$("touch").classList.toggle("on",!id);if(id){$(id).scrollTop=0;UI.unlock();}};
+/* light up the button the lesson is about */
+UI.hl=function(id){if(UI.hlOn===id)return;if(UI.hlOn)$(UI.hlOn).classList.remove("hl");UI.hlOn=id||null;if(id)$(id).classList.add("hl");};
+UI.show=function(id){if(id)UI.hl(null);document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));if(id&&UI.pick)UI.picker(false);$("hud").hidden=!!id;$("touch").classList.toggle("on",!id);if(id){$(id).scrollTop=0;UI.unlock();}};
 UI.unlock=()=>{if(document.pointerLockElement)document.exitPointerLock();for(const k in Keys)Keys[k]=false;I.fire=false;I.fwd=I.side=0;stickId=null;};
 UI.lock=()=>{if(G.touch)return;try{const q=$("view").requestPointerLock();if(q&&q.catch)q.catch(()=>{});}catch(e){}};
 
@@ -2574,10 +2674,10 @@ UI.title=function(){
   for(const s of G.lv.spawns)if(["cauldron","skull","barrel","thug","torch","cinder","lookout","firebarrel"].includes(s[0]))G.spawn(...s);
   $("bSite").hidden=!/night-shift/.test(location.pathname);
   UI.cards();const run=Save.get("run",null),best=Save.get("open",0);
-  $("bCont").hidden=!run;$("bNew").className=run?"quiet":"main";$("bNew").textContent=run?"New game":"Clock in";
+  $("bCont").hidden=!run;$("bNew").className=run?"quiet":"main";$("bNew").textContent=run?"New game":"Clock in";$("bTut").textContent=Save.get("tut",0)||run?"Training":"New here? Start with training";
   if(run)$("bCont").textContent=`Continue: ${Levels[run.lvl].name.toLowerCase().replace(/^./,c=>c.toUpperCase())}`;
   const ov=Save.get("wave",0);$("bOver").textContent=ov?`Overtime (best: wave ${ov})`:"Overtime (endless)";
-  $("lvls").innerHTML=`<h3>Pick a level</h3><div class="seg"><button data-l="11">Holiday special. SILENT NIGHT SHIFT<small>${Save.get("best11",null)?`Rank ${Save.get("best11").rank}, ${time(Save.get("best11").t)}, tuna ${Save.get("best11").tuna}/3`:"Somebody stole the presents"}</small></button><button data-l="9">Side job. TURF WAR<small>${Save.get("best9",null)?`Rank ${Save.get("best9").rank}, ${time(Save.get("best9").t)}, tuna ${Save.get("best9").tuna}/3`:"Marmots. Two gangs. Play any time"}</small></button><button data-l="10">Side job. FATTY'S VISIT<small>${Save.get("best10",null)?`Rank ${Save.get("best10").rank}, ${time(Save.get("best10").t)}, tuna ${Save.get("best10").tuna}/3`:"Six dinners. Zero stains"}</small></button>${!best?"":STORY.slice(0,Math.min(6,best+1)).map((i,k)=>{const l=Levels[i],b=Save.get("best"+i,null);return`<button data-l="${i}">${k+1}. ${l.name}<small>${b?`Rank ${b.rank}, ${time(b.t)}, tuna ${b.tuna}/3`:"Not finished yet"}</small></button>`;}).join("")}${Save.get("won",0)?`<button data-l="6">Bonus. MIDNIGHT RAID<small>${Save.get("best6",null)?`Rank ${Save.get("best6").rank}, ${time(Save.get("best6").t)}, tuna ${Save.get("best6").tuna}/3`:"The rooftops. New!"}</small></button>`:""}${Save.get("best6",null)?`<button data-l="7">Bonus. NIGHT TRAIN<small>${Save.get("best7",null)?`Rank ${Save.get("best7").rank}, ${time(Save.get("best7").t)}, tuna ${Save.get("best7").tuna}/3`:"Westbound. New!"}</small></button>`:""}</div>`;
+  $("lvls").innerHTML=`<h3>Pick a level</h3><div class="seg"><button data-l="12">Training. FIRST DAY ON THE JOB<small>${Save.get("tut",0)?"Passed. Take it again any time":"Learn everything, one room at a time"}</small></button><button data-l="11">Holiday special. SILENT NIGHT SHIFT<small>${Save.get("best11",null)?`Rank ${Save.get("best11").rank}, ${time(Save.get("best11").t)}, tuna ${Save.get("best11").tuna}/3`:"Somebody stole the presents"}</small></button><button data-l="9">Side job. TURF WAR<small>${Save.get("best9",null)?`Rank ${Save.get("best9").rank}, ${time(Save.get("best9").t)}, tuna ${Save.get("best9").tuna}/3`:"Marmots. Two gangs. Play any time"}</small></button><button data-l="10">Side job. FATTY'S VISIT<small>${Save.get("best10",null)?`Rank ${Save.get("best10").rank}, ${time(Save.get("best10").t)}, tuna ${Save.get("best10").tuna}/3`:"Six dinners. Zero stains"}</small></button>${!best?"":STORY.slice(0,Math.min(6,best+1)).map((i,k)=>{const l=Levels[i],b=Save.get("best"+i,null);return`<button data-l="${i}">${k+1}. ${l.name}<small>${b?`Rank ${b.rank}, ${time(b.t)}, tuna ${b.tuna}/3`:"Not finished yet"}</small></button>`;}).join("")}${Save.get("won",0)?`<button data-l="6">Bonus. MIDNIGHT RAID<small>${Save.get("best6",null)?`Rank ${Save.get("best6").rank}, ${time(Save.get("best6").t)}, tuna ${Save.get("best6").tuna}/3`:"The rooftops. New!"}</small></button>`:""}${Save.get("best6",null)?`<button data-l="7">Bonus. NIGHT TRAIN<small>${Save.get("best7",null)?`Rank ${Save.get("best7").rank}, ${time(Save.get("best7").t)}, tuna ${Save.get("best7").tuna}/3`:"Westbound. New!"}</small></button>`:""}</div>`;
   UI.badges();UI.rules();
   $("lvls").querySelectorAll("button").forEach(b=>b.onclick=()=>{G.up={};G.scrap=0;G.score=0;UI.play(+b.dataset.l);});
   UI.show("title");
@@ -2602,7 +2702,7 @@ UI.perk=function(){const P=G.pk,k=Object.keys(PERKS).filter(k=>!(PERKS[k][2]&&(P
   $("pkN").textContent=`Wave ${G.wave} cleared`;$("pkL").innerHTML=k.map(i=>`<button class="card" data-p="${i}"><b>${PERKS[i][0]}</b><small>${PERKS[i][1]}</small>${P[i]?`<em>You have ${P[i]}</em>`:""}</button>`).join("");$("pkH").textContent=Object.keys(P).length?"So far: "+Object.keys(P).map(i=>PERKS[i][0]+(P[i]>1?" x"+P[i]:"")).join(", "):"";
   $("pkL").querySelectorAll("button").forEach(b=>b.onclick=()=>UI.takePerk(b.dataset.p));UI.show("perk");};
 UI.takePerk=function(k){const p=G.p;G.pk[k]=(G.pk[k]||0)+1;if(k==="hp"){p.max+=30;p.hp=p.max;}if(k==="nap")p.abMax*=.75;if(k==="armor")p.armor=100;if(k==="ammo")for(const a in p.am)p.am[a]=G.cap(a);if(Object.values(G.pk).reduce((a,b)=>a+b,0)>=8)G.badge("perks");Snd.play("buy");G.state="play";G.last=0;edge=0;UI.show(null);UI.lock();G.note(PERKS[k][0].toUpperCase()+"!","#7dffea");};
-UI.play=function(n,keep){if(Levels[n].cat&&G.cat!==Levels[n].cat){UI.wasCat=G.cat;G.cat=Levels[n].cat;}G.map=false;UI.mapUI(false);Snd.init();G.load(n,keep);G.state="play";G.last=0;edge=0;UI.show(null);UI.lock();
+UI.play=function(n,keep){UI.hl(null);if(Levels[n].cat&&G.cat!==Levels[n].cat){UI.wasCat=G.cat;G.cat=Levels[n].cat;}G.map=false;UI.mapUI(false);Snd.init();G.load(n,keep);G.state="play";G.last=0;edge=0;UI.show(null);UI.lock();
   if(!Levels[n].endless){if(!Levels[n].side)Save.set("run",{lvl:n,cat:G.cat,diff:G.diff,up:G.up,scrap:G.scrap,score:G.score,own:G.p.own,am:G.p.am,armor:G.p.armor,thr:G.p.thr});G.check={own:G.p.own.slice(),am:{...G.p.am},w:G.p.w,armor:G.p.armor,thr:{...G.p.thr},scrap:G.scrap,score:G.score};}else G.check=null;};
 /* where you wake up if a boss knocks you out: right outside the door */
 const CHECK={1:[39.5,22.5,0],2:[37.5,8.5,0],3:[20,27.5,-1.57],4:[28.6,23.5,0],6:[45.6,9.4,1.2],7:[68.4,8.5,0],8:[45.8,17.5,0],11:[31.5,31.5,-1.57]};
@@ -2632,7 +2732,7 @@ UI.clear=function(){
   if(n===4){UI.win();return;}
   $("cN").textContent=`${G.lv.def.name}, ${CATS[G.cat].name}, ${DIFF[G.diff].name}`;$("rank").textContent=rank;
   $("cS").innerHTML=stat(`${s.ko}`,"knocked out")+stat(time(s.t),"on the clock")+stat(`${G.tuna}/${G.tunaMax}`,G.tuna?`golden tuna, +${G.tuna*15} scrap`:"golden tuna")+(n===10?stat(`${Math.round(100-G.p.filth)}%`,"clean"):stat(Math.round(s.hurt),"fluff lost"))+stat(G.score,"points");
-  if(n===6||n===7)Save.set("run",null);$("bNext").textContent=Levels[n].side?"Back to the title":n===7?"Go home with the copper":n===6?(Save.get("best6",null)?"One more thing: the train":"Go home with the tuna"):`Next: ${Levels[STORY[STORY.indexOf(n)+1]].place.split(",")[0]}`;$("gusT").textContent=pick({S:["\"Not bad. I have seen worse. I have BEEN worse.\"","\"Clean work. Suspiciously clean.\""],A:["\"You fight like I did, before the eye thing.\"","\"Good shift. Buy something.\""],B:["\"You will want an upgrade. Trust old Gus.\"","\"I lost this eye in a sale. Prices were THAT good.\""],C:["\"Rough night, kid?\"","\"Everything here fell off a truck. I pushed it.\""],D:["\"Yikes. Here, look at the nice shiny things.\"","\"You are alive. That is the main thing.\""]}[rank]);$("gusP").innerHTML=ascii(Art.sp.gus_si,26);$("gus").hidden=$("ups").hidden=$("cShop").hidden=n===7||!!Levels[n].side;UI.shop();UI.show("clear");
+  if(n===6||n===7)Save.set("run",null);$("bNext").textContent=Levels[n].tut?"Start the first shift":Levels[n].side?"Back to the title":n===7?"Go home with the copper":n===6?(Save.get("best6",null)?"One more thing: the train":"Go home with the tuna"):`Next: ${Levels[STORY[STORY.indexOf(n)+1]].place.split(",")[0]}`;$("gusT").textContent=pick({S:["\"Not bad. I have seen worse. I have BEEN worse.\"","\"Clean work. Suspiciously clean.\""],A:["\"You fight like I did, before the eye thing.\"","\"Good shift. Buy something.\""],B:["\"You will want an upgrade. Trust old Gus.\"","\"I lost this eye in a sale. Prices were THAT good.\""],C:["\"Rough night, kid?\"","\"Everything here fell off a truck. I pushed it.\""],D:["\"Yikes. Here, look at the nice shiny things.\"","\"You are alive. That is the main thing.\""]}[rank]);$("gusP").innerHTML=ascii(Art.sp.gus_si,26);$("gus").hidden=$("ups").hidden=$("cShop").hidden=n===7||!!Levels[n].side;UI.shop();UI.show("clear");
 };
 UI.shop=function(){
   $("cScrap").textContent=G.scrap;
@@ -2671,7 +2771,7 @@ UI.hud=function(dt){
 };
 
 /* the frame around the map: title, objective, legend */
-UI.mapUI=function(on){if(UI.mapOn!==on){UI.mapOn=on;document.body.classList.toggle("mapopen",on);$("mapui").hidden=!on;$("tMap").textContent=on?"CLOSE":"MAP";if(on){$("mapN").textContent=G.lv.def.name;$("mapO").textContent=G.objective||"";$("mapH").textContent=G.touch?"Paused. Tap anywhere to close.":"Paused. Press M or click to close.";}}
+UI.mapUI=function(on){if(on&&G.lv)G.lv.mapSeen=1;if(UI.mapOn!==on){UI.mapOn=on;document.body.classList.toggle("mapopen",on);$("mapui").hidden=!on;$("tMap").textContent=on?"CLOSE":"MAP";if(on){$("mapN").textContent=G.lv.def.name;$("mapO").textContent=G.objective||"";$("mapH").textContent=G.touch?"Paused. Tap anywhere to close.":"Paused. Press M or click to close.";}}
   if(on){G.mapTop=$("mapHead").getBoundingClientRect().bottom;G.mapBot=$("mapLeg").getBoundingClientRect().top;}};
 
 /* ---------- keyboard and mouse ---------- */
@@ -2774,6 +2874,7 @@ G.titleDraw=function(t,dt){
   const on=(id,f)=>$(id).onclick=()=>{Snd.init();Snd.play("ui");f();};
   on("bNew",()=>{G.up={};G.scrap=0;G.score=0;UI.play(0);});
   on("bCont",()=>{const r=Save.get("run",null);if(!r)return;G.cat=r.cat;G.diff=r.diff;G.up=r.up||{};G.scrap=r.scrap;G.score=r.score;G.p={own:r.own,am:r.am,w:r.own[1]?1:0,armor:r.armor||0,thr:r.thr};UI.play(r.lvl,true);});
+  on("bTut",()=>{G.up={};G.scrap=0;G.score=0;UI.play(12);});
   on("bXmas",()=>{G.up={};G.scrap=0;G.score=0;UI.play(11);});
   on("bOver",()=>{G.up={};G.scrap=0;G.score=0;UI.play(5);});
   on("bHelp",()=>{$("pT").textContent="Controls and settings";$("pB").hidden=true;$("hB").hidden=false;UI.help();UI.show("pause");$("hud").hidden=true;});
@@ -2781,7 +2882,7 @@ G.titleDraw=function(t,dt){
   on("bRes",()=>{if(G.state!=="pause")return;G.state="play";G.last=0;edge=0;UI.show(null);UI.lock();});
   on("bRe",()=>UI.retry(true));on("bTry",()=>UI.retry());$("sAuto").onchange=e=>{UI.auto=e.target.checked;Save.set("auto",UI.auto);};$("sWay").onchange=e=>{G.wayOff=!e.target.checked;Save.set("wayOff",G.wayOff);};UI.auto=Save.get("auto",false);G.wayOff=Save.get("wayOff",false);
   for(const b of["bQuit","bDQ","bWT"])on(b,()=>UI.title());
-  on("bNext",()=>G.lvl===7||Levels[G.lvl].side?UI.title():UI.play(G.lvl===6?7:STORY[STORY.indexOf(G.lvl)+1],true));on("bWB",()=>{G.p.armor=0;UI.play(6,true);});on("bWO",()=>{G.up={};G.scrap=0;G.score=0;UI.play(5);});
+  on("bNext",()=>Levels[G.lvl].tut?(G.up={},G.scrap=0,G.score=0,UI.play(0)):G.lvl===7||Levels[G.lvl].side?UI.title():UI.play(G.lvl===6?7:STORY[STORY.indexOf(G.lvl)+1],true));on("bWB",()=>{G.p.armor=0;UI.play(6,true);});on("bWO",()=>{G.up={};G.scrap=0;G.score=0;UI.play(5);});
   $("sVol").oninput=e=>Snd.setVol(+e.target.value);$("sMus").oninput=e=>Snd.setMus(+e.target.value);
   $("sSen").oninput=e=>{Set0.sens=+e.target.value;Save.set("sens",Set0.sens);};$("sCell").oninput=e=>{R.cellPx=+e.target.value;Save.set("cell",R.cellPx);R.resize();if(G.state==="pause")G.draw();};
   $("sAim").onchange=e=>{Set0.aim=G.aimHelp=e.target.checked;Save.set("aim",Set0.aim);};
