@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Night Shift: The Landis Foundry</title>
-<meta name="claude:search" content="Night Shift, a first-person 3D ASCII action game set in a foundry at night. You play a cat or a raccoon defending it from a burglar crew: jump on shelves, stomp heads, fire a rivet gun and arc welder, pour molten metal and drop anvils. Five levels with bosses plus an endless mode. Retro shooter look, coloured text characters on black, orange glow.">
-<meta name="description" content="A 3D ASCII game. The foundry is being robbed. You are the cat.">
+<meta name="claude:search" content="Night Shift, a first-person 3D action game set in a foundry at night. You play a cat or a raccoon defending it from a burglar crew: jump on shelves, stomp heads, fire a rivet gun and arc welder, pour molten metal and drop anvils. Five levels with bosses plus an endless mode. Retro shooter look, coloured text characters on black, orange glow.">
+<meta name="description" content="A 3D game. The foundry is being robbed. You are the cat.">
 <style>
 :root{--bg:#0d0a09;--panel:#171110;--line:#4a342a;--ink:#f0e6da;--dim:#a8988c;--orange:#ff8a1f;--hot:#ffd23f;--red:#ff5a3c;--green:#5fe08a;--cool:#7dffea}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -45,6 +45,7 @@ button:disabled{opacity:.42;cursor:default;transform:none}
 #scene{background:#0d0a09}#scene>div{max-width:640px;min-height:calc(100% - 20px);display:flex;flex-direction:column;justify-content:center}#scP{font-size:clamp(5px,1.55vw,9px);line-height:1;font-weight:bold;margin:0 0 14px;max-height:52vh;overflow:hidden}#scX{font-size:18px;min-height:5.6em}#scW{min-height:1.2em;margin:0 0 4px}@media(max-height:480px){#scP{font-size:4.4px}#scX{font-size:15px;min-height:4em}}
 #scene #scP.flyer{font-size:16px;max-height:none;overflow:visible;white-space:normal;font-weight:normal;padding:4px}
 .bsh{width:min(100%,460px);image-rendering:pixelated;display:block}
+#mapMe{position:absolute;margin:0;transform:translate(-50%,-50%);background:#7dffea;display:grid;place-items:center;animation:mapMe .9s steps(1) infinite;box-shadow:0 0 0 2px #04211f}#mapMe b{display:block;width:min(74%,26px);aspect-ratio:1;background:#04211f;clip-path:polygon(100% 50%,8% 4%,30% 50%,8% 96%)}@keyframes mapMe{0%{opacity:1}65%{opacity:.25}}
 .pxi{display:block;image-rendering:pixelated;max-width:100%;height:auto;margin:auto}#scP .pxi{margin:0;max-height:50vh;width:auto!important;height:46vh}.pix #face img{height:46px;image-rendering:pixelated;display:block;margin:auto}.pix #logo{font:900 clamp(38px,11vw,104px)/1 "Arial Black",Impact,system-ui,sans-serif;white-space:normal;letter-spacing:-.02em}@media(max-height:480px){.pix #logo{font-size:44px}}
 .fly{width:min(100%,340px);background:#fbf6e6;color:#16181f;text-align:center;transform:rotate(-1.2deg);box-shadow:0 6px 0 #0006;padding-bottom:12px;line-height:1.35}.fly p{margin:10px 14px 0;max-width:none;color:inherit}.fh{background:#a82038;color:#fff;font-weight:bold;font-size:25px;line-height:1.15;padding:10px 6px}.fh small{display:block;font-size:14px;letter-spacing:2px}.fly .fn{font-size:46px;font-weight:bold;line-height:1;margin-top:4px}.fly .fs{background:#a82038;color:#fff;font-weight:bold;font-size:20px;padding:7px 2px}.fly .fa{font-size:16px}.fly .ff{font-size:14px;color:#4a4c56}
 @media(max-height:480px){.fly p{margin-top:5px}.fh{font-size:18px;padding:4px}.fh small{display:inline;margin-left:8px;font-size:12px}.fly .fn{font-size:30px}.fly .fs{font-size:16px;padding:3px}.fly .fa{font-size:14px}.fly{padding-bottom:6px;width:430px}#scene #scP.flyer{margin-bottom:4px}#scP.flyer+div #scX{min-height:0}#scP.flyer+div #scW{display:none}}
@@ -138,7 +139,8 @@ kbd{background:#2a1d17;padding:2px 7px;color:var(--hot);font:inherit}
 
 <div id="mapui" hidden>
   <div id="mapHead"><b id="mapN"></b><span id="mapO"></span></div>
-  <div id="mapLeg"><div><i style="background:#7dffea"></i>You</div><div><i style="background:#ffe150"></i>Key or item</div><div><i style="background:#e62822"></i>Enemy</div><div><i style="background:#4696aa"></i>Door</div><div><i style="background:#ebb41e"></i>Needs key</div><div><i style="background:#c83224"></i>Sealed</div><div><i style="background:#3cd26e"></i>Exit</div><div><i style="background:#d65410"></i>Hot metal</div><p id="mapH"></p></div>
+  <div id="mapMe" aria-hidden="true"><b></b></div>
+  <div id="mapLeg"><div><i style="background:#7dffea"></i>You (arrow = facing)</div><div><i style="background:#ffe150"></i>Key or item</div><div><i style="background:#e62822"></i>Enemy</div><div><i style="background:#4696aa"></i>Door</div><div><i style="background:#ebb41e"></i>Needs key</div><div><i style="background:#c83224"></i>Sealed</div><div><i style="background:#3cd26e"></i>Exit</div><div><i style="background:#d65410"></i>Hot metal</div><p id="mapH"></p></div>
 </div>
 
 <div class="scr" id="title"><div>
@@ -148,7 +150,7 @@ kbd{background:#2a1d17;padding:2px 7px;color:var(--hot);font:inherit}
   <div class="cats" id="cats" role="radiogroup" aria-label="Choose your character"></div>
   <div class="row"><button class="main" id="bCont" hidden></button><button class="main" id="bNew">Clock in</button><button class="main" id="bP2">Part 2: The Snip</button><button class="main" id="bDSC" hidden></button><button class="main" id="bDS">Double Shift</button><button class="quiet" id="bTut">Training</button><button class="quiet" id="bNY">New Year's special</button><button class="quiet" id="bXmas">Christmas special</button><button class="quiet" id="bGrave">Graveyard Shift</button><button class="quiet" id="bOver">Overtime (endless)</button></div>
   <h3>Picture</h3>
-  <div class="seg" role="radiogroup" aria-label="Picture style"><button role="radio" data-pic="0" aria-checked="true">ASCII art<small>Everything is drawn with letters</small></button><button role="radio" data-pic="1" aria-checked="false">Regular<small>Normal graphics, no letters</small></button></div>
+  <div class="seg" role="radiogroup" aria-label="Picture style"><button role="radio" data-pic="1" aria-checked="true">Regular<small>Normal graphics, no letters</small></button><button role="radio" data-pic="0" aria-checked="false">ASCII art<small>Everything is drawn with letters</small></button></div>
   <h3>Side jobs</h3>
   <div class="ups" id="jobs"></div>
   <h3>How tough?</h3>
@@ -172,7 +174,7 @@ kbd{background:#2a1d17;padding:2px 7px;color:var(--hot);font:inherit}
   <label class="sl" for="sMus">Music <input id="sMus" type="range" min="0" max="1" step=".05"></label>
   <label class="sl" for="sSen">Look speed <input id="sSen" type="range" min=".3" max="2.5" step=".1"></label>
   <h3>Picture</h3>
-  <div class="seg" role="radiogroup" aria-label="Picture style"><button role="radio" data-pic="0" aria-checked="true">ASCII art<small>Everything is drawn with letters</small></button><button role="radio" data-pic="1" aria-checked="false">Regular<small>Normal graphics, no letters</small></button></div>
+  <div class="seg" role="radiogroup" aria-label="Picture style"><button role="radio" data-pic="1" aria-checked="true">Regular<small>Normal graphics, no letters</small></button><button role="radio" data-pic="0" aria-checked="false">ASCII art<small>Everything is drawn with letters</small></button></div>
   <label class="sl" for="sCell">Letter size <input id="sCell" type="range" min="5" max="14" step=".5"></label>
   <label class="sl" for="sAim">Aim help <span><input id="sAim" type="checkbox" style="width:24px;height:24px;accent-color:var(--orange)"></span></label>
   <label class="sl" for="sWay">Objective marker <span><input id="sWay" type="checkbox" class="ck"></span></label>
@@ -985,6 +987,7 @@ Art.build=function(){
   /* the Sheriff's 42s, Landis's black minifridge, and the cooler in the corner */
   S("p_big",24,46,c=>{Rr(c,3,14,18,30,3,"#8a4a14");Rr(c,8,2,8,15,2,"#8a4a14");B(c,7,1,10,4,"#e8c040");B(c,3,20,18,16,"#f4ecd8");Tx(c,"42",12,28,12,"#a02818");B(c,5,15,2.4,28,"#c88030");});
   S("cooler42",66,108,c=>{Rr(c,3,3,60,102,4,"#2a3038");B(c,6,5,54,17,"#ffd23f");Tx(c,"42 OZ BEER",33,14,8.6,"#20180c");Rr(c,7,25,52,68,2,"#cfe8f4");for(let r=0;r<2;r++){for(let i=0;i<4;i++){const x=10+i*12.4,y=28+r*33;Rr(c,x,y+9,10,20,2,"#8a4a14");Rr(c,x+3,y,4,11,1,"#8a4a14");B(c,x,y+13,10,9,"#f4ecd8");Tx(c,"42",x+5,y+17.6,6.6,"#a02818");}B(c,7,57+r*33,52,3,"#7a8a96");}Ln(c,[12,90,30,28],"rgba(255,255,255,.45)",3);B(c,55,48,3,22,"#8a96a2");},c=>{B(c,6,5,54,17,"#ffd23f");Tx(c,"42 OZ BEER",33,14,8.6,"#20180c");});
+  S("beersign",110,120,c=>{Pg(c,[16,86,26,86,16,119,5,119],"#6a4a2a");Pg(c,[84,86,94,86,105,119,94,119],"#6a4a2a");Rr(c,2,2,106,92,5,"#a82818");B(c,7,7,96,82,"#ffd23f");Tx(c,"42 OZ",44,24,25,"#20180c");Tx(c,"BEER",41,50,27,"#a02818");Tx(c,"INSIDE",44,76,19,"#20180c");c.save();c.translate(80,18);c.scale(1,1.35);Rr(c,3,12,17,33,3,"#8a4a14");Rr(c,8,0,7,14,2,"#8a4a14");B(c,3,20,17,14,"#f4ecd8");Tx(c,"42",11.5,27,11,"#a02818");c.restore();});
   S("minifridge",50,60,c=>{Rr(c,3,3,44,52,4,"#15161b");Rr(c,5,5,40,14,3,"#24262e");Rr(c,5,21,40,32,3,"#1e2027");B(c,8,6,30,2,"#4a4e5c");B(c,8,22,30,2,"#40444f");B(c,39,9,3,8,"#9aa2ae");B(c,39,25,3,14,"#9aa2ae");B(c,7,55,6,4,"#0a0a0c");B(c,37,55,6,4,"#0a0a0c");E(c,33,12,3,3,"#4a90e0");});
   /* by the front door. He means it */
   S("shitsign",120,136,c=>{Pg(c,[18,100,28,100,18,135,7,135],"#6a4a2a");Pg(c,[92,100,102,100,113,135,102,135],"#6a4a2a");Rr(c,2,2,116,108,4,"#c8281e");B(c,7,7,106,98,"#ffffff");c.save();c.scale(1,1.15);Tx(c,"DON'T",60,20,31,"#000");Tx(c,"TOUCH",60,48,31,"#000");Tx(c,"MY SHIT",60,76,24.5,"#c81414");c.restore();},c=>{});
@@ -1447,7 +1450,7 @@ function town(L){
   /* the famous barrel */
   L.add("tybarrel",40,37.4);
   /* the gas station */
-  bld(L,45,30,56,38,"brick",{c:3,w:"tile",ft:"tile"});L.door(45,34);L.lamp(48,33,[1,1,.9],6);L.lamp(53,35,[1,1,.9],6);L.block(51,36,54,36,.8,"wood");L.block(47,31,49,31,1.6,"rack","wood");L.tex(45,32,"window");L.tex(45,36,"window");L.tex(49,30,"neon");L.tex(52,30,"window");for(const[x,y]of[[47,23.5],[51.4,23.5]])L.add("gpump",x,y);L.light(49,23.5,[1,.95,.8],7);shop42(L,55.3,32.6);
+  bld(L,45,30,56,38,"brick",{c:3,w:"tile",ft:"tile"});L.door(45,34);L.lamp(48,33,[1,1,.9],6);L.lamp(53,35,[1,1,.9],6);L.block(51,36,54,36,.8,"wood");L.block(47,31,49,31,1.6,"rack","wood");L.tex(45,32,"window");L.tex(45,36,"window");L.tex(49,30,"neon");L.tex(52,30,"window");for(const[x,y]of[[47,23.5],[51.4,23.5]])L.add("gpump",x,y);L.light(49,23.5,[1,.95,.8],7);shop42(L,55.3,32.6,1);L.add("beersign",44,32.2);
   /* the neighbours */
   for(const[a,b,w]of[[4,12,"cityC"],[15,22,"cityB"],[36,43,"cityA"],[48,55,"cityC"]]){L.block(a,14,b,18,2.7,w,"roof");}
   L.block(25,23,26,24,.85,"truck","roof");L.block(38,25,39,26,.85,"truck","roof");for(const[x,y]of[[21,22],[33,28],[42,20],[12,22],[46,41],[28,38]])L.light(x,y,[.9,.8,.6],6);
@@ -2063,7 +2066,7 @@ const Levels=[
   town(L);L.start=ty?{x:41.4,y:39,a:Math.PI*.9}:G.cat==="willy"?{x:7.4,y:34.7,a:.35}:{x:8.5,y:31,a:0};
   L.add("bowl",6.5,28);L.add("feast",15.4,37.4);L.add("tuna",15.5,28.6);L.add("tuna",55.5,6.6);L.add("tuna",22,42.4);if(!ty)L.add("poster",40.9,37,FLYER);if(ty)L.add("willy_si",6.6,34.6,{name:"Willy",who:"WILLY",lines:["Willy lives in the office. It is heated. Your barrel is not heated. Think about that.","Willy did not save you a spot. That spot is just empty. For no reason.","Do not even look at the couch."]});
   if(G.cat!=="fatty")L.add("npcF",9.6,28.6,{pawT:1});
-  const guy=L.add("gasguy",52.6,35.4,{name:"the Sheriff",who:"THE SHERIFF",lines:["Hey, little dude. They call me the Sheriff. Well, I call me the Sheriff. Yeah, I saw it. White van, creepy scissors on the side. They parked it over the creek by the tracks.","Slushie? On the house. Around here you see a guy in a ski mask run by twice a day, but a VET? That's messed up.","Your buddy in the barrel is good people. He pays in mice, but he pays.","Mind the train. It does not mind you."]});
+  const guy=L.add("gasguy",52.6,35.4,{name:"the Sheriff",who:"THE SHERIFF",lines:["Hey, little dude. They call me the Sheriff. Well, I call me the Sheriff. Yeah, I saw it. White van, creepy scissors on the side. They parked it over the creek by the tracks.","Thirsty? The 42s are in the cooler, right over there. First one's on me. Throw it at some raccoons and watch what happens.","Slushie? On the house. Around here you see a guy in a ski mask run by twice a day, but a VET? That's messed up.","Your buddy in the barrel is good people. He pays in mice, but he pays.","Mind the train. It does not mind you."]});
   for(const[x,y]of[[46.5,21.6],[52,21.6]])L.add("barrel",x,y);L.add("propane",56.4,29);L.add("a_rivet",56.6,39.6);L.add("a_rod",22,25);L.add("bowl",54.4,31.4);L.add("a_powder",19,41);L.add("a_slag",35,20.4);L.add("i_beer",3.4,41.6);L.add("hat",3.6,20);L.add("cocoa",48,36.6);L.add("landis",13.6,29.4,{name:"Landis",who:"LANDIS",lines:["I'd go myself, but if I leave the furnace it sulks.","I offered Tyrone a bed. I BUILT him a bed. Welded frame and everything. He looked at it, walked out, and went back to his drum.","Willy had four kittens last spring, right there behind the parts washer. One morning they were gone. I looked for weeks.","Who's the father? I have a theory. My theory lives in a barrel."]});L.add("a_rivet",24,6.4);L.add("bowl",35,6.6);L.add("feast",20,6.8);
   for(const[t,x,y]of[["raccoon",34,38],["raccoon",44,41],["dog",26,20]])L.add(t,x,y);
   let st=0,n=0;const go=(pts,grp)=>pts.forEach(([t,x,y])=>{const e=G.spawn(t,x,y,{grp});e.alert=1;e.st="chase";e.cd=1.2;G.poof(x,y,e.z+.6,[.7,.9,.9],12);});
@@ -2143,7 +2146,7 @@ const Levels=[
   const L=new Level(60,46,{song:3,day:1,outdoor:true,wall:"brickdk",wallH:4,amb:[.42,.4,.46],amb2:[.6,.56,.62],fog:[.5,.44,.5],view:44,skyk:.86,obj:"It's Groundhog Day."});
   town(L);L.start=G.cat==="willy"?{x:7.4,y:34.7,a:.35}:{x:8.5,y:31,a:0};L.block(29,22,31,23,.4,"wood","wood");if(G.cat==="tyrone")L.add("willy_si",6.6,34.6,{name:"Willy",who:"WILLY",lines:["Willy lives in the office. It is heated. Today it has been heated for forty days.","Willy remembers every loop. Willy just did not feel like mentioning it."]});
   if(G.cat!=="gordy")L.add("carol",30.5,22.9,{c:"gordy",hat:"none"});
-  L.add("tuna",15.5,28.6);L.add("tuna",3.5,6.6);L.add("tuna",40.6,42.6);L.add("gasguy",52.6,35.4,{name:"the Sheriff",who:"THE SHERIFF",lines:["Sheriff here. Dude. Is it just me or did we do this already?","Bakery, laundromat, pawn shop, me, then your shop. Same order every time. I started writing it down. Then the paper was gone.","The last one hops the train. Every. Single. Time.","Slushie machine resets too, so. Silver lining."]});
+  L.add("tuna",15.5,28.6);L.add("tuna",3.5,6.6);L.add("tuna",40.6,42.6);L.add("gasguy",52.6,35.4,{name:"the Sheriff",who:"THE SHERIFF",lines:["Sheriff here. Dude. Is it just me or did we do this already?","Thirsty? The 42s are in the cooler, right over there. First one's on me. Throw it at some raccoons and watch what happens.","Bakery, laundromat, pawn shop, me, then your shop. Same order every time. I started writing it down. Then the paper was gone.","The last one hops the train. Every. Single. Time.","Slushie machine resets too, so. Silver lining."]});
   const RN=[{n:"BAKERY GUY",t:5,p:[[7.6,19.7],[13,21],[28,21],[30.5,13],[30.5,7],[56,6.7]],l:"donuts"},{n:"LAUNDRY GUY",t:15,p:[[18.6,19.7],[20,24],[20.6,29],[20.6,41.4],[3.4,41.6]],l:"socks"},{n:"PAWN SHOP GUY",t:17,p:[[39.6,19.7],[34,26],[21.4,28.8],[21.6,33],[38.6,33],[42.6,41.4],[56,41.6]],l:"a saxophone"},{n:"SHERIFF'S SLUSHIE MACHINE",t:34,p:[[43.8,34.5],[41.6,28.4],[31,27.6],[19.5,24],[3.4,23]],l:"a slushie machine"},{n:"SAFE GUY",t:37,p:[[19,32.5],[20,24.6],[28,20.6],[30.5,13],[30.5,6.6],[31,5]],l:"the petty cash"}];
   L.add("landis",13.6,29.4,{name:"Landis",who:"LANDIS",lines:["Morning. Coffee's on. ...Why do I feel like I've said that forty times?","I welded the safe shut yesterday. Or I'm going to. It keeps being today.","If you see me tomorrow, tell me I'm handsome. If there IS a tomorrow."]});
   let loop=1,t=0,stage=0,msg="",act=[],resetting=0;const know=[0,0,0,0,0],kept=[0,0,0,0,0];L.know=know;L.loopN=()=>loop;
@@ -2171,7 +2174,7 @@ const Levels=[
   for(const[id,x,y]of[["b0",5.6,37.6],["b1",35.6,31.5],["b2",54.4,37.4],["b3",52.5,6.7]])L.add("lever",x,y,{id});
   for(const[t,x,y]of[["nv",20,30],["nv",26,33],["nv",30.5,32.6],["darter",40,29],["nv",48,33],["nv",53,33],["darter",47,24],["nv",51,24.4],["nv",36,22],["drone",28,22],["nv",22,20],["nv",14,20],["darter",30.5,14],["nv",27,6.6],["nv",44,6.8],["drone",49,6],["nv",41,40],["dog",25,40],["barrel",47,21.6],["barrel",52,21.6],["propane",56.4,29],["bowl",6.5,28],["a_rivet",15.4,28.4],["a_rod",15.4,37.4],["a_powder",13,38.4],["bowl",54.4,31.4],["a_rivet",56.6,40],["a_slag",35,20.4],["feast",22,41.6],["a_rod",37,6.6],["bowl",47,6.6],["a_rivet",3.4,20],["nip",3.4,41.6],["firebarrel",20,37],["firebarrel",40.6,24.6]])L.add(t,x,y);
   L.add("tuna",40.8,36.4);L.add("tuna",3.5,6.6);L.add("tuna",56.6,20);
-  L.add("gasguy",49.6,36.6,{name:"the Sheriff",who:"THE SHERIFF",lines:["Sheriff's on duty. Power's out, but the slushies are still cold for like ten minutes. Take one.","Those green pajama dudes have night goggles. They can't see far, but shooting lights you up like Christmas.","Breaker's in the back corner, little dude.","This little guy? That's Diesel. Showed up last spring in a box. He runs the register."]});L.add("kit3npc",50.8,36.9);
+  L.add("gasguy",49.6,36.6,{name:"the Sheriff",who:"THE SHERIFF",lines:["Sheriff's on duty. Power's out, but the slushies are still cold for like ten minutes. Take one.","Thirsty? The 42s are in the cooler, right over there. First one's on me. Throw it at some raccoons and watch what happens.","Those green pajama dudes have night goggles. They can't see far, but shooting lights you up like Christmas.","Breaker's in the back corner, little dude.","This little guy? That's Diesel. Showed up last spring in a box. He runs the register."]});L.add("kit3npc",50.8,36.9);
   L.add("landis",13.6,29.4,{name:"Landis",who:"LANDIS",lines:["I've got a flashlight, a wrench, and a very bad attitude. Go. I'll hold the shop.","He wants to mess with my cats? In MY block? In the DARK? I weld in the dark for FUN.","Breakers are the big levers. Righty tighty. Wait, no. Just pull 'em."]});
   let n=0,said=0,stage=0;
   const flip=(name,txt)=>()=>{n++;L.litT=[.36,.46,.6,.78,.95][n];Snd.play("ignite");G.shake=.3;G.word(G.p.x+Math.cos(G.p.a),G.p.y+Math.sin(G.p.a),G.p.z+.9,"CLUNK!",[255,240,160],1.1);G.obj(`Breakers: ${n} of 4`);if(txt)G.say(...txt);if(n===4){stage=1;setTimeoutG(()=>{const e=G.spawn("thermo",30.5,21,{grp:"boss"});G.poof(30.5,21,.8,[1.6,.3,.3],26);G.boss("thermo");G.obj("You know where it goes. Do NOT let it.");G.say("THE THERMOMETER","PATIENT LOCATED. PLEASE LIFT YOUR TAIL.");},1.4);}};
@@ -2357,11 +2360,11 @@ const EXTRA={cone:["The Cone of Shame! It wears off. Look straight ahead and kee
 const THR={beer:["Beer","p_beer"],acid:["Acid","p_jar"],gas:["Zinc smoke","p_can"],big:["42 oz beer","p_big"]};
 /* things you can walk up to and use: the Sheriff's cooler, the minifridge, and the little memorial */
 const FRIDGE=["Mustard. Three kinds. That's the whole top shelf.","One pickle in a very large jar. It has been there a while.","A can of tuna with a sticky note: FOR WILLY. SHE KNOWS WHY.","It hums. It's a good hum.","A note from Landis: I KNOW HOW MANY SANDWICHES THERE WERE."];
-const shop42=(L,x,y)=>L.add("cooler42",x,y,{price:20,act:e=>G.scrap<e.price&&G.cat!=="landis"?`42 oz beer: ${e.price} scrap. You have ${G.scrap}`:G.cat==="landis"?"Grab a 42":`Buy a 42 oz beer: ${e.price} scrap`,on:e=>{const p=G.p;
+const shop42=(L,x,y,free)=>L.add("cooler42",x,y,{price:15,free,act:e=>e.free&&G.cat!=="landis"?"Grab a 42 oz beer: first one's free":G.scrap<e.price&&G.cat!=="landis"?`42 oz beer: ${e.price} scrap. You have ${G.scrap}`:G.cat==="landis"?"Grab a 42":`Buy a 42 oz beer: ${e.price} scrap`,on:e=>{const p=G.p;
   if(G.cat==="landis"){if(e.had){G.say("LANDIS","One's plenty. I still have to weld today.");return;}e.had=1;p.hp=Math.min(p.max,p.hp+50);Snd.play("can");G.say("THE SHERIFF","On the house, big man. You fixed my door.");G.note("+50 health","#7dff9a");return;}
-  if(G.scrap<e.price){Snd.play("locked");G.say("THE SHERIFF",pick(["Little short there, little dude. Come back with some scrap.","The Sheriff doesn't do tabs. Not since the marmots."]));return;}
+  if(!e.free&&G.scrap<e.price){Snd.play("locked");G.say("THE SHERIFF",pick(["Little short there, little dude. Come back with some scrap.","The Sheriff doesn't do tabs. Not since the marmots."]));return;}
   if((p.thr.big|0)>=6){G.note("You can't carry any more of these","#ff8070");return;}
-  G.scrap-=e.price;p.thr.big=(p.thr.big|0)+1;p.thk="big";Snd.play("can");Snd.play("tuna");G.badge("big42");G.note("42 oz beer. Throw it and get out of the way","#ffd23f");e.n=(e.n||0)+1;if(e.n<5)G.say("THE SHERIFF",["Forty-two ounces. That's two more than the other guy's.","I'm gonna need to see some ID. ...That's a paw. Okay, that checks out.","Big one takes four raccoons to finish. I've seen it.","Those ski mask dudes can't walk past one either. Just saying."][e.n-1]);}});
+  const fr=e.free;e.free=0;if(!fr)G.scrap-=e.price;p.thr.big=(p.thr.big|0)+1;p.thk="big";Snd.play("can");Snd.play("tuna");G.badge("big42");G.note("42 oz beer. Throw it and get out of the way","#ffd23f");e.n=(e.n||0)+1;if(fr)G.say("THE SHERIFF",`First one's on me. After that it's ${e.price} scrap. The Sheriff runs a business.`);else if(e.n<5)G.say("THE SHERIFF",["Forty-two ounces. That's two more than the other guy's.","I'm gonna need to see some ID. ...That's a paw. Okay, that checks out.","Big one takes four raccoons to finish. I've seen it.","Those ski mask dudes can't walk past one either. Just saying."][e.n-1]);}});
 const minifridge=(L,x,y)=>L.add("minifridge",x,y,{act:()=>"Open the minifridge",on:e=>{const p=G.p;Snd.play("door",e.x,e.y);if(!e.n){e.n=1;p.hp=Math.min(p.max,p.hp+40);Snd.play("crunch");G.badge("fridge");G.note(G.cat==="landis"?"Half a sandwich. Right where you left it. +40":"Half of Landis's sandwich. +40","#7dff9a");return;}G.note(FRIDGE[(e.n++-1)%FRIDGE.length],"#cfe0ec");}});
 /* for the raccoon who got stuck in the can cooler. Every visit leaves a candle, and they stay lit */
 const memorial=(L,x,y)=>{L.light(x,y-.7,L.day?[.4,.26,.12]:[.8,.52,.26],2.8);return L.add("cancooler",x,y,{act:e=>e.n?"Stay a minute":"Light a candle for him",on:e=>{if(e.n){G.note(["Rest easy, little guy.","The candles are warm.","Somebody left him a fresh can."][e.n++%3],"#ffd9a0");return;}e.n=1;const k=Math.min(9,Save.get("candles",0)+1);Save.set("candles",k);Snd.play("purr");G.badge("candle");for(let i=0;i<22;i++)G.part(e.x+rnd(-.7,.7),e.y-.4+rnd(-.2,.2),rnd(.2,1.2),rnd(-.08,.08),rnd(-.08,.08),rnd(.25,.7),2.6,[1.5,1.1,.5],.03,-.05);
@@ -3255,7 +3258,7 @@ if(this.lv.onKO)this.lv.onKO(e,o);const pts=Math.round(D.score*(1+Math.min(9,thi
       else if(e.knock)R.sprite(S[e.t],e.x,e.y,e.z,e.t==="anvil"?.45:.4,{glow:e.falling?0:.12+.12*Math.sin(t*4)});
       else if(e.item){const w=e.t[0]==="w"&&e.t[1]==="_",k=e.t.startsWith("key")||e.t==="tuna"||e.t==="gift"||e.t==="digit"||w;R.sprite(S[e.skin||e.t],e.x,e.y,e.z+(k?.12+Math.sin(t*3+e.x)*.05:0),e.item.h,{glow:k?.35:.1,sx:k?Math.max(.25,Math.abs(Math.cos(t*2+e.x))):1});}
       else if(e.t==="tunas")R.sprite(S.tuna,e.x,e.y,e.z,.36,{glow:.3});
-      else{const H={firebarrel:1.05,cauldron:1.7,skull:.8,arrow:.8,trashcan:.75,vent:.9,oilpud:.3,cushion:.4,diploma:.6,landis:1.85,heater:.62,willy_si:.75,kit3npc:.5,tybarrel:1.12,gpump:1.35,suds:.4,shitsign:1.9,cooler42:1.7,minifridge:.85,gasguy:1.62,filebox:.5,kit1:.5,van:2.1,poster:.9,bigdonut:.7,bigmilk:.8,bigfish:.6,time_si:1.9,fwcrate:.7,cured:1.62,mini:.8,pine:2.7,snowmand:1.5,candy:1.3,kicks:.8,ray:1.55,pal1:1.5,pal2:1.6,tent:1.5,tree:4.2,mound:.55,npcA:1.6,npcB:1.6,npcP:1,beer:.32,crate6:.4}[e.t]||.8;if(S[e.t])R.sprite(e.big?S.p_big:S[e.t],e.x,e.y,e.z,e.big?.62:H,e.t==="cooler42"?{glow:.15}:e.t==="shitsign"?{glow:.18}:{});}
+      else{const H={firebarrel:1.05,cauldron:1.7,skull:.8,arrow:.8,trashcan:.75,vent:.9,oilpud:.3,cushion:.4,diploma:.6,landis:1.85,heater:.62,willy_si:.75,kit3npc:.5,tybarrel:1.12,gpump:1.35,suds:.4,shitsign:1.9,cooler42:1.7,beersign:1.5,minifridge:.85,gasguy:1.62,filebox:.5,kit1:.5,van:2.1,poster:.9,bigdonut:.7,bigmilk:.8,bigfish:.6,time_si:1.9,fwcrate:.7,cured:1.62,mini:.8,pine:2.7,snowmand:1.5,candy:1.3,kicks:.8,ray:1.55,pal1:1.5,pal2:1.6,tent:1.5,tree:4.2,mound:.55,npcA:1.6,npcB:1.6,npcP:1,beer:.32,crate6:.4}[e.t]||.8;if(S[e.t])R.sprite(e.big?S.p_big:S[e.t],e.x,e.y,e.z,e.big?.62:H,e.t==="cooler42"?{glow:.15}:e.t==="shitsign"||e.t==="beersign"?{glow:.18}:{});}
     }
     for(const q of this.shots)R.sprite(Art.sp[q.t],q.x,q.y,q.z-q.s/2,q.s,{glow:q.c||q.slag?0:.3});
     for(const a of this.anvils){R.sprite(Art.sp.reticle,a.x,a.y,a.f+.02,.45,{glow:.8,near:.2});if(a.t<=0)R.sprite(a.big?Art.sp.piano:Art.sp.anvil,a.x,a.y,a.z,a.big?1.5:.85,{});}
@@ -3345,8 +3348,8 @@ if(this.lv.onKO)this.lv.onKO(e,o);const pts=Math.round(D.score*(1+Math.min(9,thi
     for(const e of this.ents)if(L.seen[L.i(e.x,e.y)]){if(e.foe&&e.alert&&!e.dead)cell(e.x,e.y,[230,40,34],"!",[255,220,210]);else if(e.t.startsWith("key")||e.t.startsWith("w_")||e.t==="dinner"||e.t==="gift"||e.t==="digit"||e.t==="plever"||e.t==="lever"&&!e.on)cell(e.x,e.y,[255,225,80],"$",[60,40,0]);}
     if(L.flags){for(const e of this.ents)if(e.war&&!e.dead&&!(e.foe&&this.side))cell(e.x,e.y,e.fac==="A"?[190,70,60]:[70,110,200]," ");for(const f of L.flags)for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)cell(f.x+a,f.y+b,f.own<0?[216,52,42]:f.own>0?[42,106,216]:[184,180,172],a||b?" ":"F",[20,14,10]);}
     if(L.exit&&L.seen[L.i(L.exit.x,L.exit.y)])cell(L.exit.x,L.exit.y,[60,210,110],"E",[0,40,14]);
-    if(Math.floor(performance.now()/350)%3)cell(p.x+Math.cos(p.a)*1.45,p.y+Math.sin(p.a)*1.45,[60,150,150],"+",[190,255,250]);
-    cell(p.x,p.y,[125,255,234],"@",[0,50,46]);
+    /* you: one blinking box, with an arrow in it for the way you're facing. It never gets too small to see */
+    const M=$("mapMe"),w0=2*z/c*R.pw,h0=z/r*R.ph,sz=Math.max(20,Math.min(w0,h0));M.style.cssText=`left:${((sx+((p.x|0)-ox+.5)*2*z)/c*100).toFixed(2)}%;top:${((sy+((p.y|0)-oy+.5)*z)/r*100).toFixed(2)}%;width:${Math.max(sz,w0).toFixed(1)}px;height:${Math.max(sz,h0).toFixed(1)}px`;M.firstElementChild.style.transform=`rotate(${(p.a*180/Math.PI).toFixed(0)}deg)`;
   }
 });
 const setTimeoutG=(f,t)=>G.later.push([t,f]);
@@ -4575,7 +4578,7 @@ const pics={};
 const picURL=sp=>{const c=document.createElement("canvas");c.width=sp.w;c.height=sp.h;const x=c.getContext("2d"),im=x.createImageData(sp.w,sp.h);for(let k=0;k<sp.w*sp.h*4;k++)im.data[k]=(k&3)===3?(sp.d[k]>1?255:0):sp.d[k];x.putImageData(im,0,0);return c.toDataURL();};
 const picOf=sp=>sp.url||(sp.url=picURL(sp));
 /* switch between letters and the plain picture */
-UI.pic=function(v){R.pix=v?1:0;Save.set("pic",R.pix);document.body.classList.toggle("pix",!!v);H.face=null;R.resize(true);document.querySelectorAll("[data-pic]").forEach(b=>b.setAttribute("aria-checked",+b.dataset.pic===R.pix));$("sCell").parentNode.hidden=!!v;logo();if(G.state==="title")UI.cards();else if(G.state==="pause")G.draw();};
+UI.pic=function(v){R.pix=v?1:0;document.body.classList.toggle("pix",!!v);H.face=null;R.resize(true);document.querySelectorAll("[data-pic]").forEach(b=>b.setAttribute("aria-checked",+b.dataset.pic===R.pix));$("sCell").parentNode.hidden=!!v;logo();if(G.state==="title")UI.cards();else if(G.state==="pause")G.draw();};
 function ascii(sp,cols){
   if(R.pix)return`<img class="pxi" alt="" src="${picOf(sp)}" style="width:${(cols*.6).toFixed(1)}em">`;
   const rows=Math.round(cols*sp.h/sp.w/1.72),L=[];let h="";
@@ -4844,7 +4847,7 @@ G.titleDraw=function(t,dt){
 
 /* ---------- start ---------- */
 const boot=function(){
-  G.touch=false;Art.build();R.init($("view"));R.pix=Save.get("pic",0);R.sub=2;R.cellPx=Save.get("cell",0)||UI.autoCell();R.resize();
+  G.touch=false;Art.build();R.init($("view"));R.pix=Save.get("look",1);R.sub=2;R.cellPx=Save.get("cell",0)||UI.autoCell();R.resize();
   if(matchMedia("(pointer:coarse)").matches)useTouch();
   G.aimHelp=Set0.aim;G.diff=Save.get("diff",1);const c=Save.siteCat(),c2=Save.get("cat",null);if(CATS[c])G.cat=c;if(CATS[c2]&&!["willy","tyrone","raccoon"].includes(c2)&&(!CATS[c2].lock||Save.get("won",0)))G.cat=c2;
   /* a new level slid in at number 3, so move saved progress along by one */
@@ -4870,7 +4873,7 @@ const boot=function(){
   $("sVol").oninput=e=>Snd.setVol(+e.target.value);$("sMus").oninput=e=>Snd.setMus(+e.target.value);
   $("sSen").oninput=e=>{Set0.sens=+e.target.value;Save.set("sens",Set0.sens);};$("sCell").oninput=e=>{R.cellPx=+e.target.value;Save.set("cell",R.cellPx);R.resize();if(G.state==="pause")G.draw();};
   $("sAim").onchange=e=>{Set0.aim=G.aimHelp=e.target.checked;Save.set("aim",Set0.aim);};
-  document.querySelectorAll("[data-pic]").forEach(b=>b.onclick=()=>{Snd.init();Snd.play("ui");UI.pic(+b.dataset.pic);});UI.pic(R.pix);
+  document.querySelectorAll("[data-pic]").forEach(b=>b.onclick=()=>{Snd.init();Snd.play("ui");UI.pic(+b.dataset.pic);Save.set("look",R.pix);});UI.pic(R.pix);
   UI.title();requestAnimationFrame(frame);
 };
 /* ---------- the side jobs board, and the page after each one ---------- */
