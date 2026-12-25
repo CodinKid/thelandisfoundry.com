@@ -59,7 +59,7 @@ button:disabled{opacity:.42;cursor:default;transform:none}
 .tbar{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(62px + env(safe-area-inset-top));display:flex;gap:8px}.tbar .tb{position:static;width:44px;height:44px;font-size:13px}
 .touch #bar{gap:14px;padding:5px 12px}.touch #bar .big{font-size:19px}.touch #slots{display:none}.touch #hud{font-size:13px}
 .touch #radio{bottom:auto;top:30%}
-@media(orientation:portrait){.touch #bar{bottom:calc(228px + env(safe-area-inset-bottom))}.touch #radio{top:26%}.touch #note{top:50%}.touch #jm{margin-top:52px}.touch #jm+#tip{margin-top:0}.touch #hint{top:55%}#tUse{right:calc(112px + env(safe-area-inset-right));bottom:calc(172px + env(safe-area-inset-bottom));width:60px;height:60px}#tSkill{bottom:calc(136px + env(safe-area-inset-bottom))}}
+@media(orientation:portrait){.touch #bar{bottom:calc(228px + env(safe-area-inset-bottom))}.touch #radio{top:26%}.touch #note{top:50%}.touch #jm{margin-top:52px}.touch #tip{margin-top:44px}.touch #jm:not([hidden])+#tip{margin-top:0}.touch #hint{top:55%}#tUse{right:calc(112px + env(safe-area-inset-right));bottom:calc(172px + env(safe-area-inset-bottom));width:60px;height:60px}#tSkill{bottom:calc(136px + env(safe-area-inset-bottom))}}
 
 .ck{width:24px;height:24px;accent-color:var(--orange)}
 #gus{display:flex;gap:16px;align-items:center;background:#1a1310;border:3px solid var(--line);padding:10px 14px;margin-top:14px;max-width:620px}#gus pre{font-size:4.6px;line-height:1;font-weight:bold;flex:none}#gus pre>span{display:inline-block}#gus b{color:var(--hot)}#gus p{margin:4px 0 0}
@@ -423,6 +423,8 @@ const Ln=(c,p,f,w)=>{c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(p[0],p
 const Tx=(c,s,x,y,z,f,al="center")=>{c.fillStyle=f;c.font=`bold ${z}px monospace`;c.textAlign=al;c.textBaseline="middle";c.fillText(s,x,y);};
 const Rr=(c,x,y,w,h,r,f)=>{c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill();};
 
+/* swap the cat on his shoulder everywhere at once */
+Art.shoulder=function(who){Art.perch=who;for(const p of["si","hu"])Art.sp["landis_"+p]=Art.sp[`landis_${p}_${who}`];Art.sp.landis=Art.sp.landis_si;};
 Art.build=function(){
   const T=Art.T,S=Art.S;
   /* ---------------- walls and floors ---------------- */
@@ -823,7 +825,14 @@ Art.build=function(){
     E(c,42,28,14,15,"#a8744a");E(c,42,37,11,7,"#2a1c14");E(c,42,34,6,2.6,"#a8744a");Ln(c,[37,34,43,36.4,48,33],"#fff",2);Rr(c,28,22,28,8,3,"#101014");B(c,31,23.4,8,2,"rgba(255,255,255,.5)");Pg(c,[27,20,29,8,42,4,55,8,57,20],"#24262e");Rr(c,24,17,24,5,2,"#24262e");});
   for(const k of[0,1])S("railcar"+k,260,96,c=>{if(k){Rr(c,20,14,200,62,6,"#c85a28");B(c,20,48,200,8,"#ffd23f");Rr(c,176,2,40,40,4,"#a8441c");Rr(c,184,10,24,16,2,"#ffe8a0");Pg(c,[220,40,250,66,250,78,220,78],"#a8441c");Tx(c,"LANDIS CREEK RR",98,34,15,"#fff");}else{B(c,8,10,240,66,"#6a4438");for(let i=0;i<14;i++)B(c,12+i*17,10,2,66,"#54342a");B(c,100,14,52,58,"#7a5244");Tx(c,"CREEKSIDE FREIGHT",128,30,10,"#e8d8c0");}B(c,4,76,250,5,"#22222a");for(const x of[34,62,196,224]){E(c,x,84,10,10,"#1a1a20");E(c,x,84,4.4,4.4,"#7a828c");}});
   /* Landis. Owns the shop. Ball cap, hoodie, jeans, bald under there, enormous, likes cats */
-  for(const pose of["si","hu"])S("landis_"+pose,116,132,c=>{const K="#d8a07c",K1="#b8805c",H="#5a6472",H1="#474f5c",J="#4a6ea8";
+  /* the cat on his shoulder: fur, ears, eyes, tail, tail tip */
+  const perch=(c,who)=>{const[f,er,ey,tl,tp]={willy:["#23232e","#23232e","#a8ff3f","#1c1c24","#1c1c24"],tyrone:["#f6f3ec","#f6f3ec","#b5803f","#1c1c24","#f6f3ec"],fatty:["#f4efe6","#7f8796","#5ab8ff","#7f8796","#7f8796"],any:["#e08a3c","#e08a3c","#3a1c08","#c06a24","#c06a24"]}[who],F=who==="fatty",k=F?1.22:1,X=F?96:98,Y=F?24:26;
+    c.strokeStyle=tl;c.lineWidth=F?6.5:4.6;c.beginPath();c.moveTo(88,42);c.quadraticCurveTo(79,50,84,64);c.stroke();if(tp!==tl){c.strokeStyle=tp;c.beginPath();c.moveTo(81.6,57);c.lineTo(84,64);c.stroke();}
+    E(c,95,39,F?14.5:10.5,F?10.5:9,f);if(who==="willy")E(c,99,41,5,6,"#f3efe7");for(const x of[90,101])E(c,x,F?48:46,3.6,2.8,who==="willy"||F?"#f3efe7":f);
+    for(const d of[-1,1]){Pg(c,[X+d*8.4*k,Y-1,X+d*7.8*k,Y-13*k,X+d*1.6*k,Y-6*k],er);}E(c,X,Y,9.6*k,8.4*k,f);
+    if(F)E(c,X,Y+1,7.6,7.4,"#8a93a3");if(who==="willy"){Pg(c,[X,Y-5,X-2.6,Y+3,X+2.6,Y+3],"#f3efe7");E(c,X,Y+4.4,4.8,3.2,"#f3efe7");Pg(c,[X-10,Y-12,X-4,Y-9,X-10,Y-5],"#ff4f9a");Pg(c,[X+1,Y-12,X-4,Y-9,X+1,Y-5],"#ff4f9a");}
+    for(const d of[-1,1]){E(c,X+d*3.9*k,Y-.6,2.7*k,2.7*k,ey);E(c,X+d*3.9*k,Y-.6,1,2,"#08080a");}Pg(c,[X-1.7,Y+2.4,X+1.7,Y+2.4,X,Y+4.2],"#ff7aa8");};
+  for(const who of["willy","tyrone","fatty","any","none"])for(const pose of["si","hu"])S("landis_"+pose+"_"+who,116,132,c=>{const K="#d8a07c",K1="#b8805c",H="#5a6472",H1="#474f5c",J="#4a6ea8";
     /* jeans and boots */for(const x of[45,71]){Rr(c,x-12,88,24,36,4,J);Ln(c,[x,92,x,118],"#6a8cc0",3);B(c,x-12,116,24,3,"#365488");Rr(c,x-13,120,26,12,4,"#6a4a2a");}B(c,56,92,4,20,"#2c4470");
     /* hoodie, hood down */E(c,58,45,25,10,H1);Pg(c,[22,50,94,50,87,98,29,98],H);E(c,30,54,15,14,H);E(c,86,54,15,14,H1);Rr(c,29,93,58,7,2,H1);Pg(c,[42,97,46,80,70,80,74,97],H1);
     Tx(c,"LANDIS",58,60,9.5,"#ffb347");
@@ -832,8 +841,8 @@ Art.build=function(){
     E(c,58,25,17,19,K);E(c,41,27,3.4,5,K1);E(c,75,27,3.4,5,K1);
     for(const x of[51,65]){E(c,x,25,4.2,pose==="hu"?1.6:3.6,"#fff");E(c,x+.2,25.2,2.9,pose==="hu"?1.4:3.1,"#2fae48");E(c,x+.2,25.2,1.1,1.3,"#0c2010");Ln(c,[x-5,20,x+5,x<58?20.6:19.4],"#5a3a24",2.4);}Pg(c,[56,27,60,27,61,32,55,32],K1);Ln(c,[51,36.4,58,38.6,65,36],"#6a2a20",2.2);E(c,58,41,10,2.6,"rgba(90,60,40,.35)");
     /* the cap */Pg(c,[41,17,42,8,49,2,58,0.6,67,2,74,8,75,17],"#24262e");Pg(c,[48,17,49,5,58,2,67,5,68,17],"#30333d");Tx(c,"LF",58,11,9,"#f0ece0");Pg(c,[39,16,77,16,80,20.5,58,18.6,36,20.5],"#2f62b8");
-    /* there is always a cat */E(c,95,38,10,8,"#e08a3c");E(c,99,29,7.4,6.6,"#e08a3c");Pg(c,[93,26,94,18,98,23],"#e08a3c");Pg(c,[101,23,105,18,106,27],"#e08a3c");Ln(c,[96,29,98,30.4],"#3a1c08",1.4);Ln(c,[101,30.4,103,29],"#3a1c08",1.4);Ln(c,[87,42,82,52,86,58],"#c06a24",4);});
-  Art.sp.landis=Art.sp.landis_si;
+    /* whoever is free sits up here */if(who!=="none")perch(c,who);});
+  Art.shoulder("willy");
   S("filebox",46,40,c=>{Rr(c,3,8,40,30,2,"#c8a868");Rr(c,3,4,18,8,2,"#c8a868");B(c,7,2,30,10,"#fff");Tx(c,"WILLY",23,25,11,"#a82038");});
   S("notepad",40,44,c=>{B(c,3,3,34,38,"#fff6c8");for(let i=0;i<5;i++)B(c,7,12+i*6,26,1.4,"#8ab0d8");B(c,3,3,34,5,"#d8342a");});
   S("fp_cone",240,150,c=>{c.fillStyle="#cfdde2";c.beginPath();c.rect(0,0,240,150);c.ellipse(120,74,66,56,0,0,TAU,true);c.fill();c.strokeStyle="#f4fafc";c.lineWidth=7;c.beginPath();c.ellipse(120,74,69,59,0,0,TAU);c.stroke();for(let i=0;i<12;i++){const a=i/12*TAU+.2;Ln(c,[120+Math.cos(a)*76,74+Math.sin(a)*66,120+Math.cos(a)*170,74+Math.sin(a)*140],"#a8bcc6",2.4);}});
@@ -2324,8 +2333,13 @@ Object.assign(G,{
     for(const s of L.spawns)this.spawn(...s);
     this.stats={t:0,ko:0,foes:this.ents.filter(e=>e.foe&&!e.boss).length,hurt:0,scrap:0,score0:this.score};
     this.flowT=0;this.flowA=new Int16Array(L.w*L.h);this.flowB=new Int16Array(L.w*L.h);
-    this.banner(L.def.name,L.def.place);Music.start(L.song);Music.heat=0;if(L.begin)L.begin();
+    this.banner(L.def.name,L.def.place);Music.start(L.song);Music.heat=0;if(L.begin)L.begin();this.shoulder(this.catsHere());
   },
+  /* which cats are already somewhere in this level */
+  catsHere(){const h=new Set([this.cat]),add=n=>{for(const c of["willy","tyrone","fatty"])if(typeof n==="string"&&(n===c||n.startsWith(c+"_")))h.add(c);};if(this.lvl===15||this.lvl===16)h.add("tyrone");/* he is missing, that is the whole plot */
+    for(const e of this.ents){if(e.gone)continue;if(e.t==="npcF")h.add("fatty");add(e.t);add(e.c);add(e.ally);add(e.k);add(e.s);add(e.wake);add(e.who2);if(e.D&&e.D.spr)add(e.D.spr);}return h;},
+  /* Landis carries somebody who is not busy. Willy rides if you are Fatty, Fatty rides if you are Willy */
+  shoulder(here,keep){if(keep&&Art.perch!=="any"&&Art.perch!=="none"&&!here.has(Art.perch))return;const L={willy:["fatty","tyrone"],fatty:["willy","tyrone"]}[this.cat]||["willy","fatty","tyrone"],w=L.find(c=>!here.has(c))||"any";if(w!==Art.perch)Art.shoulder(w);},
   spawn(t,x,y,o={}){
     const L=this.lv,e={t,x,y,z:Math.max(L.fl[L.i(x,y)],-2),vx:0,vy:0,vz:0,a:0,tm:rnd(1),...o},D=DEF[t];
     if(D){const k=DIFF[this.diff].hp*(o.hpk||1);Object.assign(e,{foe:1,D,r:D.r,h:D.h,hp:D.hp*k,max:D.hp*k,st:"idle",cd:rnd(.3,1),stun:0,flash:0,step:rnd(9),boss:!!D.boss});if(D.fly)e.z=1;if(D.boss&&!o.awake)e.sleep=1;if(t==="tanker")e.tank=1;if(o.D2)e.D={...e.D,...o.D2};if(t==="fumer"&&!o.up&&Math.random()<.2)e.D={...D,sp:2.9};
@@ -3105,6 +3119,7 @@ if(this.lv.onKO)this.lv.onKO(e,o);const pts=Math.round(D.score*(1+Math.min(9,thi
     this.parts=this.parts.filter(q=>q.t>0);
     for(const t of this.texts){t.t-=real;t.z+=real*.5;}this.texts=this.texts.filter(t=>t.t>0);
     for(const t of this.later)t[0]-=dt;const due=this.later.filter(t=>t[0]<=0);this.later=this.later.filter(t=>t[0]>0);due.forEach(t=>t[1]());
+    if((this.shT=(this.shT||0)-real)<0){this.shT=.4;this.shoulder(this.catsHere(),1);}
     if(this.comboT>0&&(this.comboT-=dt)<=0)this.combo=0;
     this.shake=Math.max(0,this.shake-real*2.2);R.pain=Math.max(p.hp<p.max*.25?.22+.1*Math.sin(this.time*5):0,R.pain-real*1.4);R.flash=R.flash.map(v=>Math.max(0,v-real*1.6));this.fade=Math.max(0,this.fade-real*1.1);
     if(this.hitT>0)this.hitT-=real;if(this.dark>0){this.dark-=dt;R.lit=lerp(R.lit,.22,dt*3);}else R.lit=lerp(R.lit,L.litT!==undefined?L.litT:this.mods.dark?.24:1,dt*2);
@@ -4190,7 +4205,7 @@ const LANDIS=addLevel({name:"LANDIS MODE",place:"",job:"landis",build(){
     L.xt=dt=>{const op=L.breaches.filter(b=>!b.done),foes=G.ents.filter(e=>e.foe&&!e.dead).length;t-=dt;if(t<=0&&op.length&&foes<7){t=2.6;const b=pick(op),e=spawnAt(pick(M.t<40?["thug","raccoon","thug"]:["thug","lookout","raccoon","dog","thug","torch"]),b.x,b.y);G.poof(b.x,b.y,.6,[.6,.6,.6],6);}
       G.objective=op.length?`Weld the holes shut: ${4-op.length} of 4`:`Now throw out the rest: ${foes}`;if(!op.length&&!foes&&!M.end){M.end=1;G.later.push([1,()=>L.finish(1)]);}};}
   if(n===1){const C=[["tyrone",40.6,39.4,"TYRONE!",[["tech",38,40],["tech",43,41],["darter",40,35.8]],"There's my big guy. Come on."],["willy",52.4,34.6,"WILLY!",[["thug",50,33],["lookout",48,35],["thug",47,32]],"She's not scared. She's never scared. She's just waiting for a ride."],["fatty",29.5,32.6,"FATTY!",[["raccoon",27,33],["raccoon",31,32],["raccoon",33,33],["cousin",26,32]],"Fatty is in the CAR WASH. He looks amazing."],["gordy",9,20.5,"GORDY!",[["dog",12,20],["thug",7,22],["thug",13,23]],"Gordy! That's not even a cat! I love that guy!"],["tyrelle",44,6.6,"TYRELLE!",[["thug",40,6.5],["pro",47,6.6],["lookout",42,7]],"Tyrelle was winning. That's what he says. He was not winning."]];
-    C.forEach((c,i)=>grp("c"+i,c[4]));L.begin=()=>{base();G.banner("WHERE ARE THE CATS?","Somebody left the back door open.");G.say("LANDIS","Okay. Nobody panic. It was open for TWO minutes. How far can five cats GET?");M.C=C.map(c=>({c,e:G.spawn("lost",c[1],c[2],{draw:(e,t)=>{spr(c[0]+(G.ents.some(q=>q.grp==="c"+C.indexOf(c)&&!q.dead)?"_hu":"_si"),e.x,e.y,Math.abs(Math.sin(t*3))*.04,c[0]==="fatty"?1.1:.95,{glow:.15});}}),i:C.indexOf(c)}));};
+    C.forEach((c,i)=>grp("c"+i,c[4]));L.begin=()=>{base();G.banner("WHERE ARE THE CATS?","Somebody left the back door open.");G.say("LANDIS","Okay. Nobody panic. It was open for TWO minutes. How far can five cats GET?");M.C=C.map(c=>({c,e:G.spawn("lost",c[1],c[2],{who2:c[0],draw:(e,t)=>{spr(c[0]+(G.ents.some(q=>q.grp==="c"+C.indexOf(c)&&!q.dead)?"_hu":"_si"),e.x,e.y,Math.abs(Math.sin(t*3))*.04,c[0]==="fatty"?1.1:.95,{glow:.15});}}),i:C.indexOf(c)}));};
     L.xt=dt=>{townTick(L,dt);G.train(L,dt,24);const p=G.p;for(const q of M.C)if(!q.ok){const busy=G.ents.some(e=>e.grp==="c"+q.i&&!e.dead);if(!busy&&hyp(q.e.x-p.x,q.e.y-p.y)<1.7){q.ok=1;q.e.gone=1;cat(q.c[0],q.e.x,q.e.y);Snd.play("meow");Snd.play("purr");G.heart(q.e.x,q.e.y,1.4);G.word(q.e.x,q.e.y,1.6,q.c[3],[255,180,210],1.4);G.say("LANDIS",q.c[5]);p.hp=Math.min(p.max,p.hp+40);}}
       const k=M.C.filter(q=>q.ok).length;G.objective=`Cats found: ${k} of 5`;if(k===5&&!M.end){if(!M.rs){M.rs=1;for(const[t,x,y]of[["thug",20,30],["thug",20,33],["torch",21,25],["dog",19,22],["lookout",24,24],["thug",22,28]])spawnAt(t,x,y);G.banner("TAKE THEM HOME","They followed you to the shop.");G.say("LANDIS","All five. Now get out of my PARKING LOT.");}G.objective=`Clear the way home: ${G.ents.filter(e=>e.foe&&!e.dead).length}`;if(!G.ents.some(e=>e.foe&&!e.dead)){M.end=1;G.later.push([1,()=>L.finish(1)]);}}};
     L.goalFn=()=>{const p=G.p;if(M.rs){const e=G.ents.find(e=>e.foe&&!e.dead);return e?{x:e.x,y:e.y,z:1.8}:null;}const q=(M.C||[]).filter(q=>!q.ok).sort((a,b)=>hyp(a.e.x-p.x,a.e.y-p.y)-hyp(b.e.x-p.x,b.e.y-p.y))[0];return q?{x:q.e.x,y:q.e.y,z:1.4}:null;};L.xd=()=>townDraw(L);}
@@ -4454,10 +4469,10 @@ const SC={
   19:t=>[["","kit2_si","He'd been riding the freight train since spring. All white, black tail, white tip. The engineer calls him CHOO-CHOO."],["LANDIS","landis_si","That's two! And that is a LOT of black tails with white tips. Tyrone, do you want to say anything?"],["TYRONE","tyrone_hu","Tyrone would like to go sit in his barrel and think about his life."],["DR. SNIPPS","snip_at","They're putting the family back TOGETHER? Nurse. Cut the power. The WHOLE block. And release... the THERMOMETER."]],
   20:t=>[["GAS STATION GUY","gasguy","So yeah, somebody left a box of kittens at pump two last spring. Three got picked up before I could stop it. Diesel hid in the slushie machine."],["DIESEL","kit3_si","*rings up a pack of gum. Gives correct change*"],["GAS STATION GUY","gasguy","I figured his folks would come by eventually. I kept his spot warm. That's just what you do, man."],["LANDIS","landis_si","That's three. The last one, he kept. Dr. Snipps is in OUR furnace hall with OUR crane and he built something. I can hear it snipping."],[t?"WILLY":"TYRONE",t?"willy_at":"tyrone_at",t?"Get up, Tyrone. We are going to get our kitten. ...Willy's kitten. Willy said WILLY'S.":"Tyrone was scared of the snip. Tyrone is not scared now. That is a KITTEN up there."]]};
 const FIN=t=>[["DR. SNIPPS","snip_ko","All I wanted... was responsible... pet ownership..."],["LANDIS","landis_si","Buddy, you had a BLIMP."],["","kit4_si","Her name is SPROCKET. She slept through the entire fight."],["LANDIS","filebox","Four kittens. Bubbles, Choo-Choo, Diesel and Sprocket. Every single one has a black tail with a little white tip."],["TYRONE","tyrone_si","Tyrone wonders who the father is."],["WILLY","willy_si","..."],["TYRONE","tyrone_hu","OH."],["WILLY","willy_si","Willy did not say yes. Willy did not say no. Willy moved over, and there was exactly one barrel cat of space next to her."],["GAS STATION GUY","gasguy","Bubbles got the car wash. Choo-Choo's still on the train, but he waves. Diesel made assistant manager. Sprocket sleeps in the barrel."],["","jbells","As for the jingle bells: still there. Still jingling. Landis would like everyone to know the appointment has been 'rescheduled.'"],["","tybarrel","THE END. (There's a second bowl next to the barrel now. It says WILLY. She will deny it.)"]];
-UI.scene=function(list,then){let i=0;G.state="scene";Music.stop();const el=$("scene"),draw=()=>{const[w,s,x]=list[i];const sp=Art.sp[s]||Art.sp.fatty_roll;$("scP").innerHTML=ascii(sp,46);$("scW").textContent=w;$("scX").textContent=x;$("scN").textContent=`${i+1} of ${list.length}`;$("scGo").textContent=i<list.length-1?"Next":"Go";};
+UI.scene=function(list,then){{const h=new Set([G.cat]);for(const q of list)for(const c of["willy","tyrone","fatty"])if(q[1]&&q[1].startsWith(c)||q[0]===c.toUpperCase())h.add(c);if(UI.sceneOut)h.add(UI.sceneOut);G.shoulder(h);}let i=0;G.state="scene";Music.stop();const el=$("scene"),draw=()=>{const[w,s,x]=list[i];const sp=Art.sp[s]||Art.sp.fatty_roll;$("scP").innerHTML=ascii(sp,46);$("scW").textContent=w;$("scX").textContent=x;$("scN").textContent=`${i+1} of ${list.length}`;$("scGo").textContent=i<list.length-1?"Next":"Go";};
   const end=()=>{$("scGo").onclick=$("scSk").onclick=null;then();};$("scGo").onclick=()=>{Snd.play("ui");if(++i<list.length)draw();else end();};$("scSk").onclick=end;UI.show("scene");draw();$("scGo").focus({preventScroll:true});};
 /* start a chapter, with its cutscene if it has one */
-UI.start=function(n,keep){const t=(UI.wasCat||G.cat)==="tyrone";if(SC[n])UI.scene(SC[n](t),()=>UI.play(n,keep));else UI.play(n,keep);};
+UI.start=function(n,keep){const t=(UI.wasCat||G.cat)==="tyrone";UI.sceneOut=n>14&&n<17?"tyrone":null;if(SC[n])UI.scene(SC[n](t),()=>UI.play(n,keep));else UI.play(n,keep);};
 UI.win2=function(){const t=(UI.wasCat||G.cat)==="tyrone";G.badge("snip");Save.set("won2",1);Save.set("run",null);UI.scene(FIN(t),()=>UI.title());};
 UI.play=function(n,keep){UI.hl(null);if(UI.wasCat&&Levels[n].cat!==G.cat){G.cat=UI.wasCat;UI.wasCat=null;}if(Levels[n].cat&&G.cat!==Levels[n].cat){UI.wasCat=G.cat;G.cat=Levels[n].cat;}G.map=false;UI.mapUI(false);Snd.init();G.load(n,keep);UI.btns();G.state="play";G.last=0;edge=0;UI.show(null);UI.lock();
   if(!Levels[n].endless){if(!Levels[n].side)Save.set("run",{lvl:n,cat:UI.wasCat||G.cat,diff:G.diff,up:G.up,scrap:G.scrap,score:G.score,own:G.p.own,am:G.p.am,armor:G.p.armor,thr:G.p.thr});G.check={own:G.p.own.slice(),am:{...G.p.am},w:G.p.w,armor:G.p.armor,thr:{...G.p.thr},scrap:G.scrap,score:G.score};}else G.check=null;};
