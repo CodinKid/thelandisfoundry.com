@@ -62,7 +62,7 @@ button:disabled{opacity:.42;cursor:default;transform:none}
 #tGun{width:62px;height:62px;right:calc(112px + env(safe-area-inset-right));bottom:calc(104px + env(safe-area-inset-bottom))}
 #tSkill{width:62px;height:62px;right:calc(30px + env(safe-area-inset-right));bottom:calc(138px + env(safe-area-inset-bottom));border-color:var(--cool);color:var(--cool)}
 #tUse{width:78px;height:78px;right:calc(200px + env(safe-area-inset-right));bottom:calc(70px + env(safe-area-inset-bottom));border-color:var(--green);color:var(--green)}
-#tThr{width:68px;height:68px;left:calc(18px + env(safe-area-inset-left));bottom:calc(170px + env(safe-area-inset-bottom));border-color:#b8e04a;color:#d8ff7a;white-space:pre}#thrT{color:#d8ff7a;font-size:13px}
+#tThr{width:68px;height:68px;left:calc(18px + env(safe-area-inset-left));bottom:calc(170px + env(safe-area-inset-bottom));border-color:#b8e04a;color:#d8ff7a;white-space:pre}#thrT{color:#d8ff7a;font-size:13px;white-space:pre-line;max-width:230px}
 .tbar{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(62px + env(safe-area-inset-top));display:flex;gap:8px}.tbar .tb{position:static;width:44px;height:44px;font-size:13px}
 .touch #bar{gap:14px;padding:5px 12px}.touch #bar .big{font-size:19px}.touch #slots{display:none}.touch #hud{font-size:13px}
 .touch #radio{bottom:auto;top:30%}
@@ -986,14 +986,15 @@ Art.build=function(){
   S("p_jar",24,30,c=>{Rr(c,3,7,18,21,4,"#6ad03a");B(c,6,2,12,5,"#5a4a3a");Pg(c,[12,12,17,22,7,22],"#ffe04a");},c=>{E(c,8,13,1.8,3,"#e0ffc0");});
   /* the Sheriff's 42s, Landis's black minifridge, and the cooler in the corner */
   S("p_big",24,46,c=>{Rr(c,3,14,18,30,3,"#8a4a14");Rr(c,8,2,8,15,2,"#8a4a14");B(c,7,1,10,4,"#e8c040");B(c,3,20,18,16,"#f4ecd8");Tx(c,"42",12,28,12,"#a02818");B(c,5,15,2.4,28,"#c88030");});
-  S("cooler42",66,108,c=>{Rr(c,3,3,60,102,4,"#2a3038");B(c,6,5,54,17,"#ffd23f");Tx(c,"42 OZ BEER",33,14,8.6,"#20180c");Rr(c,7,25,52,68,2,"#cfe8f4");for(let r=0;r<2;r++){for(let i=0;i<4;i++){const x=10+i*12.4,y=28+r*33;Rr(c,x,y+9,10,20,2,"#8a4a14");Rr(c,x+3,y,4,11,1,"#8a4a14");B(c,x,y+13,10,9,"#f4ecd8");Tx(c,"42",x+5,y+17.6,6.6,"#a02818");}B(c,7,57+r*33,52,3,"#7a8a96");}Ln(c,[12,90,30,28],"rgba(255,255,255,.45)",3);B(c,55,48,3,22,"#8a96a2");},c=>{B(c,6,5,54,17,"#ffd23f");Tx(c,"42 OZ BEER",33,14,8.6,"#20180c");});
+  S("cooler42",132,216,c=>{c.scale(2,2);Rr(c,3,3,60,102,4,"#2a3038");B(c,6,5,54,17,"#ffd23f");Tx(c,"42 OZ BEER",33,14,8.6,"#20180c");Rr(c,7,25,52,68,2,"#cfe8f4");for(let r=0;r<2;r++){for(let i=0;i<4;i++){const x=10+i*12.4,y=28+r*33;Rr(c,x,y+9,10,20,2,"#8a4a14");Rr(c,x+3,y,4,11,1,"#8a4a14");B(c,x,y+13,10,9,"#f4ecd8");Tx(c,"42",x+5,y+17.6,6.6,"#a02818");}B(c,7,57+r*33,52,3,"#7a8a96");}Ln(c,[12,90,30,28],"rgba(255,255,255,.45)",3);B(c,55,48,3,22,"#8a96a2");},c=>{c.scale(2,2);B(c,6,5,54,17,"#ffd23f");Tx(c,"42 OZ BEER",33,14,8.6,"#20180c");});
   S("beersign",110,120,c=>{Pg(c,[16,86,26,86,16,119,5,119],"#6a4a2a");Pg(c,[84,86,94,86,105,119,94,119],"#6a4a2a");Rr(c,2,2,106,92,5,"#a82818");B(c,7,7,96,82,"#ffd23f");Tx(c,"42 OZ",44,24,25,"#20180c");Tx(c,"BEER",41,50,27,"#a02818");Tx(c,"INSIDE",44,76,19,"#20180c");c.save();c.translate(80,18);c.scale(1,1.35);Rr(c,3,12,17,33,3,"#8a4a14");Rr(c,8,0,7,14,2,"#8a4a14");B(c,3,20,17,14,"#f4ecd8");Tx(c,"42",11.5,27,11,"#a02818");c.restore();});
   S("minifridge",50,60,c=>{Rr(c,3,3,44,52,4,"#15161b");Rr(c,5,5,40,14,3,"#24262e");Rr(c,5,21,40,32,3,"#1e2027");B(c,8,6,30,2,"#4a4e5c");B(c,8,22,30,2,"#40444f");B(c,39,9,3,8,"#9aa2ae");B(c,39,25,3,14,"#9aa2ae");B(c,7,55,6,4,"#0a0a0c");B(c,37,55,6,4,"#0a0a0c");E(c,33,12,3,3,"#4a90e0");});
   /* by the front door. He means it */
   S("shitsign",120,136,c=>{Pg(c,[18,100,28,100,18,135,7,135],"#6a4a2a");Pg(c,[92,100,102,100,113,135,102,135],"#6a4a2a");Rr(c,2,2,116,108,4,"#c8281e");B(c,7,7,106,98,"#ffffff");c.save();c.scale(1,1.15);Tx(c,"DON'T",60,20,31,"#000");Tx(c,"TOUCH",60,48,31,"#000");Tx(c,"MY SHIT",60,76,24.5,"#c81414");c.restore();},c=>{});
-  S("cancooler",92,112,c=>{Rr(c,8,3,64,106,4,"#8a2a30");Rr(c,11,6,58,14,2,"#a83a40");Tx(c,"COLD CANS",40,13.4,9,"#f0dcc8");Rr(c,12,23,40,50,2,"#1c2026");for(let y=0;y<4;y++)for(let x=0;x<4;x++)Rr(c,15+x*9,26+y*11.6,7,9,1.5,["#5a7a9a","#8a9a5a","#9a7a5a"][(x+y)%3]);Rr(c,15,84,34,12,2,"#15171c");for(let i=0;i<4;i++)Rr(c,56,26+i*8,10,5,1,"#d8ccb8");
-    /* his picture, taped where the light gets it */Rr(c,20,30,32,36,1,"#fffaf0");B(c,23,33,26,24,"#a8c0cc");E(c,36,53,10,7,"#82838e");Pg(c,[27,41,28,34,34,38],"#5a5a68");Pg(c,[45,41,44,34,38,38],"#5a5a68");E(c,36,44,9.5,8,"#9a9ba6");E(c,32,44,3.6,3,"#2a2a34");E(c,40,44,3.6,3,"#2a2a34");E(c,32,43.6,1.1,1.1,"#fff");E(c,40,43.6,1.1,1.1,"#fff");E(c,36,48,3.4,2.4,"#e8e8ec");E(c,36,47,1.3,1,"#16161c");Tx(c,"REST EASY",36,61.6,5,"#3a3428");
-    /* flowers */for(const[x,y,k]of[[68,92,"#ffd23f"],[76,86,"#f4f0ff"],[83,93,"#ff9ac4"],[74,97,"#a8c8ff"]]){Ln(c,[x,y,76,109],"#4a8a4a",2);for(let i=0;i<5;i++)E(c,x+Math.cos(i*TAU/5)*3,y+Math.sin(i*TAU/5)*3,2.4,2.4,k);E(c,x,y,1.8,1.8,"#c88a20");}Pg(c,[69,99,83,99,80,110,72,110],"#e8dcc0");});
+  S("cancooler",184,224,c=>{c.scale(2,2);Rr(c,8,3,64,106,4,"#8a2a30");Rr(c,11,6,58,14,2,"#a83a40");Tx(c,"COLD CANS",40,13.4,9,"#f0dcc8");Rr(c,12,23,40,50,2,"#1c2026");for(let y=0;y<4;y++)for(let x=0;x<4;x++)Rr(c,15+x*9,26+y*11.6,7,9,1.5,["#5a7a9a","#8a9a5a","#9a7a5a"][(x+y)%3]);Rr(c,15,84,34,12,2,"#15171c");for(let i=0;i<4;i++)Rr(c,56,26+i*8,10,5,1,"#d8ccb8");
+    /* his picture, taped where the light gets it */Rr(c,20,30,32,36,1,"#fffaf0");B(c,23,33,26,24,"#a8c0cc");E(c,36,53,10,7,"#82838e");Pg(c,[27,41,28,34,34,38],"#5a5a68");Pg(c,[45,41,44,34,38,38],"#5a5a68");E(c,36,44,9.5,8,"#9a9ba6");E(c,32,44,3.6,3,"#2a2a34");E(c,40,44,3.6,3,"#2a2a34");E(c,32,43.6,1.1,1.1,"#fff");E(c,40,43.6,1.1,1.1,"#fff");E(c,36,48,3.4,2.4,"#e8e8ec");E(c,36,47,1.3,1,"#16161c");Tx(c,"REST EASY",36,61.6,5.4,"#1c1814");
+    });
+  S("flowers",80,68,c=>{c.scale(2,2);c.translate(-61,-79);/* flowers */for(const[x,y,k]of[[68,92,"#ffd23f"],[76,86,"#f4f0ff"],[83,93,"#ff9ac4"],[74,97,"#a8c8ff"]]){Ln(c,[x,y,76,109],"#4a8a4a",2);for(let i=0;i<5;i++)E(c,x+Math.cos(i*TAU/5)*3,y+Math.sin(i*TAU/5)*3,2.4,2.4,k);E(c,x,y,1.8,1.8,"#c88a20");}Pg(c,[69,99,83,99,80,110,72,110],"#e8dcc0");});
   S("candle",16,34,c=>{Rr(c,4,14,8,18,2,"#f6eeda");B(c,4,15,2.5,16,"#fffaf0");Ln(c,[8,14,8,10],"#2a2418",1.4);},c=>{E(c,8,7,3,5.4,"#ffb040");E(c,8,8.4,1.6,3,"#fff2c0");});
   S("p_beer",20,30,c=>{Rr(c,3,4,14,24,3,"#d8a030");B(c,3,11,14,9,"#f4ecd8");Tx(c,"BEER",10,16,5.5,"#a02818");B(c,4,3,12,3,"#c8ccd0");});
   const I3=(n,s)=>{Art.sp[n]=Art.sp[s];};I3("i_gas","p_can");I3("i_acid","p_jar");I3("i_beer","p_beer");I3("beer","p_beer");
@@ -1268,7 +1269,7 @@ R.sprite=function(sp,x,y,z,ht,o){if(!sp)return;
   const x0=p.x-pw/2,y0=p.y-ph,xa=Math.max(0,Math.ceil(x0-.5)),xb=Math.min(W-1,Math.floor(x0+pw-.5)),ya=Math.max(0,Math.ceil(y0-.5)),yb=Math.min(H-1,Math.floor(y0+ph-.5));
   if(xa>xb||ya>yb)return;
   const lx=clamp((x*LM)|0,0,lv.lw-1),ly=clamp((y*LM)|0,0,lv.lh-1),l=(ly*lv.lw+lx)*3,T=lv.lt,F=Math.max(0,1-(d/(lv.view||26))**2),nf=1-F;
-  const lc=v=>{v=v*1.3+.16;return v>1?1+(v-1)*.18:v;},L0=lc(T[l]),L1=lc(T[l+1]),L2=lc(T[l+2]),fl=o.flash||0,gl=o.glow||0,D=sp.d,gh=o.ghost||0,zd=d-(o.near||0),tn=o.tint,fg=lv.fog,flip=o.flip;
+  const lc=v=>{v=v*1.3+.16;return v>1?1+(v-1)*.18:v;},cp=o.cap||9,L0=Math.min(cp,lc(T[l])),L1=Math.min(cp,lc(T[l+1])),L2=Math.min(cp,lc(T[l+2])),fl=o.flash||0,gl=o.glow||0,D=sp.d,gh=o.ghost||0,zd=d-(o.near||0),tn=o.tint,fg=lv.fog,flip=o.flip;
   for(let yy=ya;yy<=yb;yy++){
     const v=Math.min(sp.h-1,((yy+.5-y0)/ph*sp.h)|0)*sp.w;
     for(let xx=xa;xx<=xb;xx++){
@@ -1282,6 +1283,28 @@ R.sprite=function(sp,x,y,z,ht,o){if(!sp)return;
       if(fl){r+=fl;g+=fl;b+=fl;}
       fb[k]=r*F+fg[0]*nf;fb[k+1]=g*F+fg[1]*nf;fb[k+2]=b*F+fg[2]*nf;zb[zi]=d;
     }
+  }
+};
+/* furniture: a real box that stays put. The picture goes on the front, plain sides and a top on the rest.
+   b: x0,y0,x1,y1,z0,z1, face (0 east, 1 west, 2 south, 3 north), side colour, crop. A flat sign is a box with no depth */
+R.box=function(sp,b,o){
+  const c=this.cam,lv=G.lv,{W,H,fb,zb,S,hor,th,dx,dy}=this,px=c.x,py=c.y,eye=c.z,{x0,y0,x1,y1,z0,z1,face}=b,flat=b.flat;
+  const mx=(x0+x1)/2,my=(y0+y1)/2,far=hyp(mx-px,my-py),V=lv.view||26;if(far>V)return;
+  let sa=W,sb=-1,behind=0;for(const[x,y]of[[x0,y0],[x1,y0],[x0,y1],[x1,y1]]){const q=this.project(x,y,z0);if(!q){behind++;continue;}sa=Math.min(sa,q.x);sb=Math.max(sb,q.x);}
+  if(behind===4)return;if(behind){sa=0;sb=W-1;}sa=Math.max(0,Math.floor(sa));sb=Math.min(W-1,Math.ceil(sb));
+  const nx=face===0?1:face===1?-1:0,ny=face===2?1:face===3?-1:0,fx=mx+nx*((x1-x0)/2+.25),fy=my+ny*((y1-y0)/2+.25);
+  const l=(clamp((fy*LM)|0,0,lv.lh-1)*lv.lw+clamp((fx*LM)|0,0,lv.lw-1))*3,T=lv.lt,cp=o.cap||9,lc=v=>{v=v*1.3+.16;return Math.min(cp,v>1?1+(v-1)*.18:v);},L=[lc(T[l]),lc(T[l+1]),lc(T[l+2])],gl=o.glow||0,fg=lv.fog,D=sp.d,cr=b.crop||[0,0,1,1],sc=b.side||[80,80,80];
+  for(let x=sa;x<=sb;x++){
+    const cx=2*(x+.5)/W-1,rx=dx-dy*th*cx,ry=dy+dx*th*cx;let dn,df,sf;
+    if(flat){dn=nx?(mx-px)/rx:(my-py)/ry;if(!(dn>.05))continue;const a=nx?py+ry*dn:px+rx*dn;if(nx?a<y0||a>y1:a<x0||a>x1)continue;df=dn;sf=face;}
+    else{let a0=(x0-px)/rx,a1=(x1-px)/rx,b0=(y0-py)/ry,b1=(y1-py)/ry;if(a0>a1)[a0,a1]=[a1,a0];if(b0>b1)[b0,b1]=[b1,b0];dn=Math.max(a0,b0);df=Math.min(a1,b1);if(!(dn<=df)||dn<.05)continue;sf=a0>b0?(rx>0?1:0):(ry>0?3:2);}
+    const X=px+rx*dn,Y=py+ry*dn,front=sf===face;let u=face===0?(y1-Y)/(y1-y0):face===1?(Y-y0)/(y1-y0):face===2?(X-x0)/(x1-x0):(x1-X)/(x1-x0);
+    const ui=clamp(((cr[0]+clamp(u,0,.9999)*(cr[2]-cr[0]))*sp.w)|0,0,sp.w-1),ya=Math.max(0,Math.ceil(hor-(z1-eye)*S/dn-.5)),yb=Math.min(H-1,Math.floor(hor-(z0-eye)*S/dn-.5)),k=dn/V,F=k>1?0:1-k*k,n=1-F,sh=sf<2?.62:.76;
+    for(let y=ya;y<=yb;y++){const zi=y*W+x;if(zb[zi]<=dn)continue;const z=eye+(hor-y-.5)*dn/S;let r,g,bl,e=gl,m=1;
+      if(front){const v=(z1-z)/(z1-z0),q=(clamp(((cr[1]+clamp(v,0,.9999)*(cr[3]-cr[1]))*sp.h)|0,0,sp.h-1)*sp.w+ui)*4,a=D[q+3];if(a<2){if(flat)continue;r=sc[0]*.5;g=sc[1]*.5;bl=sc[2]*.5;}else{r=D[q];g=D[q+1];bl=D[q+2];if(a===255)e+=1;}}
+      else{r=sc[0];g=sc[1];bl=sc[2];m=sh;if(z1-z<.03||z-z0<.04)m*=.7;}
+      const i=zi*3;fb[i]=r*(L[0]*m+e)/255*F+fg[0]*n;fb[i+1]=g*(L[1]*m+e)/255*F+fg[1]*n;fb[i+2]=bl*(L[2]*m+e)/255*F+fg[2]*n;zb[zi]=dn;}
+    if(!flat&&eye>z1){const t0=Math.max(0,Math.ceil(hor+(eye-z1)*S/df-.5));for(let y=t0;y<ya;y++){const zi=y*W+x,d=(eye-z1)*S/(y+.5-hor);if(d<dn||d>df||zb[zi]<=d)continue;const i=zi*3;fb[i]=sc[0]*L[0]/255*F+fg[0]*n;fb[i+1]=sc[1]*L[1]/255*F+fg[1]*n;fb[i+2]=sc[2]*L[2]/255*F+fg[2]*n;zb[zi]=d;}}
   }
 };
 R.dot=function(x,y,z,c,sz){
@@ -1442,7 +1465,7 @@ function town(L){
   /* Landis's office, home of the pee couch */
   L.each(5,33,11,38,(i,x,y)=>{if((y===33||x===11)&&!(x===11&&(y===35||y===36))){L.solid[i]=1;L.fl[i]=4;L.ce[i]=9;L.wt[i]=L.ut[i]=Art.id.brickdk;}});L.tex(11,34,"offsign");
   L.block(5,35,5,36,.75,"wood");L.block(6,38,9,38,.85,"couch","couch");L.block(6,37,6,37,.6,"couch","couch");L.block(9,37,9,37,.6,"couch","couch");L.block(7,37,8,37,.38,"couchp","couchp");L.lamp(8,35,[.6,.52,.38],6);L.add("diploma",5.6,35.6);L.add("heater",5.7,34.4);if(G.cat!=="willy"&&G.cat!=="tyrone")L.add("willy_si",6.6,34.6,{name:"Willy",who:"WILLY",lines:["Willy lives in the office. It is heated. The rest of the shop is not Willy's problem.","Willy does not sit on that couch. Willy has standards.","Close the door. You are letting the heat out."]});
-  minifridge(L,10.4,34.4);memorial(L,12.8,37.8);bottleShelf(L,7.9,27.3);L.add("shitsign",18.9,30.4,{name:"the sign",who:"SIGN",lines:["DON'T TOUCH MY SHIT. - Landis"]});
+  minifridge(L,10.4,34.4);memorial(L,13.6,38.4);bottleShelf(L,7.9,27.3);L.add("shitsign",18.9,30.4,{name:"the sign",who:"SIGN",lines:["DON'T TOUCH MY SHIT. - Landis"]});
   L.trig(8,34,10,36,()=>G.say("LANDIS",G.cat==="tyrone"?"That's my office. That's the pee couch. Tyrone. Why won't you look at the couch, Tyrone?":G.cat==="willy"?"Morning, Willy. You're always in my office. I know, I know, it's the only room with heat. And I know about the couch. I have a LIST, Willy.":G.cat==="fatty"?"That's my office. That's the pee couch. Do NOT nap on it, Fatty. You JUST got clean.":"That's my office. That's the pee couch. It was a couch once. Do not sit down."));
   L.trig(6,37,9,38,()=>{const p=G.p;if(p.z<.3||(L.peeT||0)>G.time)return;L.peeT=G.time+14;p.stink=Math.max(p.stink,8);G.dirty(20);Snd.play("splash");G.note(G.cat==="tyrone"?"Squish. It's still warm. Tyrone says nothing.":"Squish. You stepped on the PEE COUCH.","#e6d23a");G.poof(p.x,p.y,p.z+.1,[.9,.8,.15],12);G.badge("couch");},1);
   /* the car wash, open at both ends */
@@ -1466,7 +1489,7 @@ const Levels=[
   /* break room: table, then shelf, then dinner */
   L.room(2,30,9,37,{c:2.8,ft:"tile",w:"lockers"});L.block(2,31,2,35,1.75,"rack","wood");L.block(4,32,5,33,.8,"wood");L.block(7,36,9,37,.4,"crate","crate");
   L.lamp(6,33,[1,.85,.6],7);L.tex(5,29,"sign0");L.tex(6,29,"sign1");
-  L.add("bowl",2.5,32.5);L.add("tuna",2.5,35.4);L.add("scrap",8.5,37.2);L.add("i_beer",8.6,30.7);memorial(L,4.6,37.3);if(G.cat!=="fatty")L.add("npcF",9.5,36.5,{pawT:1});L.add("scrap",8,36.5);
+  L.add("bowl",2.5,32.5);L.add("tuna",2.5,35.4);L.add("scrap",8.5,37.2);L.add("i_beer",8.6,30.7);memorial(L,4.6,37.5);if(G.cat!=="fatty")L.add("npcF",9.5,36.5,{pawT:1});L.add("scrap",8,36.5);
   L.trig(2,30,9,37,()=>G.say("LANDIS",{willy:"Willy hears glass break. Willy was asleep. Someone is going to pay for that.",tyrone:"Tyrone hears glass break. Somebody walked into the wrong shop.",raccoon:"Bandit hears a break-in. Bandit is offended. This is HIS break-in spot."}));
   L.trig(3,31,5,35,()=>G.tip("jump"));
   L.door(10,33);L.room(11,32,24,34,{c:2.5,w:"pipes",ft:"grate",ct:"beam"});L.lamp(14,33,[1,.6,.3],5);L.lamp(21,33,[1,.6,.3],5);
@@ -2358,6 +2381,19 @@ const BM={
   thermo:{mv:[["charge","[ TEMPERATURE! ]",.6,{v:9}],["wave","[ FEVER! JUMP! ]",.6,{n:3}],["fan","[ HOT FLASH! ]",.6,{t:"p_fire",v:6.6,d:8,s:.4,n:3,da:.28,rep:2,gap:.45,c:[1.4,.4,.1]}]],say:["TEMPERATURE RISING.","PLEASE. BEND. OVER."],mob:["nv","nv"]}};
 const EXTRA={cone:["The Cone of Shame! It wears off. Look straight ahead and keep moving.","The Cone of Shame! It wears off. Look straight ahead and keep moving."],net:["Netted! Mash SPACE to wriggle out.","Netted! Mash JUMP to wriggle out."],hvof:["HVOF: hold fire to light it. It plates people in metal, then claw them for a strike. Aim it at the floor to fly.","HVOF: hold ATTACK to light it. It plates people in metal, then claw them for a strike. Look down and fire to fly."],tank:["Propane tank overhead? SHOOT IT before he throws. Claws make him drop it.","Propane tank overhead? SHOOT IT before he throws. Claws make him drop it."],throw:["G throws, T switches. Beer distracts raccoons, acid melts, zinc smoke chokes.","THROW lobs what you are carrying. Hold it to switch. Beer distracts raccoons, acid melts, zinc smoke chokes."],hpress:["That press has levers. You can pull them (E). So can they.","That press has levers. You can pull them (USE). So can they."],zinc:["Zinc smoke: do not breathe it. Wait for a gap.","Zinc smoke: do not breathe it. Wait for a gap."]};
 const THR={beer:["Beer","p_beer"],acid:["Acid","p_jar"],gas:["Zinc smoke","p_can"],big:["42 oz beer","p_big"]};
+/* furniture: sprite, height, depth, side colour, the part of the picture that is the front, light. Depth 0 is a sign */
+const FURN={
+  bshelf:{h:1.75,d:.34,c:[92,58,32],r:[2,2,190,148,192,150],o:{cap:.95,glow:.05}},
+  cancooler:{h:1.6,d:.7,c:[120,36,42],r:[8,3,72,109,92,112],o:{cap:.92}},
+  cooler42:{h:1.7,d:.62,c:[48,54,64],r:[3,3,63,105,66,108],o:{cap:.9,glow:.08}},
+  minifridge:{h:.85,d:.56,c:[34,36,44],r:[3,3,47,55,50,60],o:{cap:.95}},
+  shitsign:{h:1.9,d:0,r:[0,0,120,136,120,136],o:{glow:.18}},
+  beersign:{h:1.5,d:0,r:[0,0,110,120,110,120],o:{glow:.18}}};
+/* back it up against the nearest wall, facing out */
+const furnish=e=>{const f=FURN[e.t],L=G.lv,r=f.r,w=f.h*(r[2]-r[0])/(r[3]-r[1]),isD=i=>L.doors.some(d=>d.i===i);let face=2,hit=0;
+  for(const n of[1,2]){for(const[a,b,q]of[[0,-1,2],[0,1,3],[-1,0,0],[1,0,1]]){const i=L.i(e.x+a*n,e.y+b*n);if(L.solid[i]&&!isD(i)){face=q;const gap=(f.d?f.d/2+.02:.3);if(b)e.y=b<0?(e.y|0)-n+1+gap:(e.y|0)+n-gap;else e.x=a<0?(e.x|0)-n+1+gap:(e.x|0)+n-gap;hit=1;break;}}if(hit)break;}
+  const v=face>1,hw=w/2,hd=f.d/2;return e.bx={x0:e.x-(v?hw:hd),x1:e.x+(v?hw:hd),y0:e.y-(v?hd:hw),y1:e.y+(v?hd:hw),z0:e.z,z1:e.z+f.h,face,flat:!f.d,side:f.c,crop:[r[0]/r[4],r[1]/r[5],r[2]/r[4],r[3]/r[5]],nx:face===0?1:face===1?-1:0,ny:face===2?1:face===3?-1:0};};
+const drawFurn=e=>R.box(Art.sp[e.t],e.bx||furnish(e),FURN[e.t].o);
 /* things you can walk up to and use: the Sheriff's cooler, the minifridge, and the little memorial */
 const FRIDGE=["Mustard. Three kinds. That's the whole top shelf.","One pickle in a very large jar. It has been there a while.","A can of tuna with a sticky note: FOR WILLY. SHE KNOWS WHY.","It hums. It's a good hum.","A note from Landis: I KNOW HOW MANY SANDWICHES THERE WERE."];
 const shop42=(L,x,y,free)=>L.add("cooler42",x,y,{price:15,free,act:e=>e.free&&G.cat!=="landis"?"Grab a 42 oz beer: first one's free":G.scrap<e.price&&G.cat!=="landis"?`42 oz beer: ${e.price} scrap. You have ${G.scrap}`:G.cat==="landis"?"Grab a 42":`Buy a 42 oz beer: ${e.price} scrap`,on:e=>{const p=G.p;
@@ -2369,7 +2405,7 @@ const minifridge=(L,x,y)=>L.add("minifridge",x,y,{act:()=>"Open the minifridge",
 /* for the raccoon who got stuck in the can cooler. Every visit leaves a candle, and they stay lit */
 const memorial=(L,x,y)=>{L.light(x,y-.7,L.day?[.4,.26,.12]:[.8,.52,.26],2.8);return L.add("cancooler",x,y,{act:e=>e.n?"Stay a minute":"Light a candle for him",on:e=>{if(e.n){G.note(["Rest easy, little guy.","The candles are warm.","Somebody left him a fresh can."][e.n++%3],"#ffd9a0");return;}e.n=1;const k=Math.min(9,Save.get("candles",0)+1);Save.set("candles",k);Snd.play("purr");G.badge("candle");for(let i=0;i<22;i++)G.part(e.x+rnd(-.7,.7),e.y-.4+rnd(-.2,.2),rnd(.2,1.2),rnd(-.08,.08),rnd(-.08,.08),rnd(.25,.7),2.6,[1.5,1.1,.5],.03,-.05);
     if(G.cat==="landis")G.say("LANDIS","Hey, buddy. Just checking in.");else G.say("LANDIS","A little raccoon got stuck in that cooler once. By the time anybody knew, he was gone. I unplugged it for good. I keep a light on for him.");if(G.cat==="raccoon")G.say("BANDIT","Bandit knew him. He was a good one.");},
-  draw:(e,t)=>{R.sprite(Art.sp.cancooler,e.x,e.y,e.z,1.6,{glow:.12});const n=2+Math.min(9,Save.get("candles",0));for(let i=0;i<n;i++){const a=(i%2?1:-1)*Math.ceil(i/2)/5.5;R.sprite(Art.sp.candle,e.x+Math.sin(a*1.25)*1.05,e.y-.34-Math.cos(a*1.25)*.32,e.z,.24+(i*7%3)*.05,{glow:.3+.08*Math.sin(t*7+i*2)});}}});};
+  draw:(e,t)=>{drawFurn(e);const B=e.bx,along=B.nx?0:1;R.sprite(Art.sp.flowers,e.x+B.nx*.5+(along?-B.ny*.78:0),e.y+B.ny*.5+(along?0:B.nx*.78),e.z,.42,{cap:.95});const n=2+Math.min(9,Save.get("candles",0));for(let i=0;i<n;i++){const a=(i%2?1:-1)*Math.ceil(i/2)/5.5;{const s=Math.sin(a*1.25)*.95,q=.55+Math.cos(a*1.25)*.3;R.sprite(Art.sp.candle,e.x+(along?s:B.nx*q),e.y+(along?B.ny*q:s),e.z,.24+(i*7%3)*.05,{glow:.3+.08*Math.sin(t*7+i*2)});}}}});};
 const WORDS=["POW!","BONK!","BAP!","CLANG!","WHAP!","KA-TONK!","BOP!"];
 
 Object.assign(G,{
@@ -2623,7 +2659,7 @@ if(this.lv.onKO)this.lv.onKO(e,o);const pts=Math.round(D.score*(1+Math.min(9,thi
     if(e.boss){if(e.cold>=7&&["stalk","tell"].includes(e.st)){e.cold=0;e.label=null;e.st="rest";e.tm=2.4;Snd.play("freeze",e.x,e.y);this.word(e.x,e.y,e.z+e.h+.6,"BRAIN FREEZE!",[150,220,255],1.4);}}
     else if(e.cold>=3){e.cold=0;e.frz=5;e.stun=5;Snd.play("freeze",e.x,e.y);this.word(e.x,e.y,e.z+e.h+.3,"FROZEN!",[150,220,255],1.2);}},
   thing(k){const t=this.p.thr;if(k==="beer"&&this.cat==="raccoon"&&!this.p.tipsy){this.p.tipsy=12;Snd.play("hic");return"Bandit drinks it. Hic. Hits 50% harder, walks funny.";}if(t[k]>=6)return false;t[k]=Math.min(6,t[k]+2);if(!t[this.p.thk]||t[this.p.thk]===0)this.p.thk=k;if(!this.thTip){this.thTip=1;this.tip("throw");}return THR[k][0]+" x2";},
-  swapThr(){const p=this.p,k=Object.keys(THR);for(let n=1;n<=k.length;n++){const q=k[(k.indexOf(p.thk)+n)%k.length];if(p.thr[q]>0){p.thk=q;Snd.play("ui");return;}}},
+  swapThr(){const p=this.p,k=Object.keys(THR);for(let n=1;n<=k.length;n++){const q=k[(k.indexOf(p.thk)+n)%k.length];if(p.thr[q]>0&&q!==p.thk){p.thk=q;Snd.play("ui");this.note(`Throwing: ${THR[q][0]} (${p.thr[q]})`,"#d8ff7a");return;}}if(!this.lv.job&&!this.lv.snow&&!this.lv.fw&&!this.lv.cars)this.note(p.thr[p.thk]>0?`${THR[p.thk][0]} is all you have to throw`:"Nothing to throw yet. Look for beer cans and acid jars","#ff8070");},
   toss(){const p=this.p;if(p.burrow>0||p.thCd>0)return;if(this.lv.cars){p.thCd=.8;const A=this.aim(.16),v=12;Snd.play("throw");this.shots.push({x:p.x+A.x*.4,y:p.y+A.y*.4,z:p.ez-.02,vx:A.x*v,vy:A.y*v,vz:A.z*v+1.6,g:6,t:"p_car",s:.44,r:.2,mine:1,life:4});return;}if(this.lv.fw){p.thCd=.9;const A=this.aim(.14),v=8.5;Snd.play("throw");this.shots.push({x:p.x+A.x*.4,y:p.y+A.y*.4,z:p.ez-.02,vx:A.x*v+p.vx*.3,vy:A.y*v+p.vy*.3,vz:A.z*v+2,g:9,t:"p_crack",s:.28,r:.12,mine:1,life:4});return;}if(this.lv.snow){p.thCd=.38;const A=this.aim(.14),v=11;Snd.play("throw");this.shots.push({x:p.x+A.x*.4,y:p.y+A.y*.4,z:p.ez-.02,vx:A.x*v+p.vx*.3,vy:A.y*v+p.vy*.3,vz:A.z*v+1.5,g:7,t:"p_snow",s:.26,r:.14,mine:1,life:4,thr:"snow"});return;}if(!p.thr[p.thk])this.swapThr();if(!p.thr[p.thk]){this.note("Nothing to throw","#ff8070");return;}p.thr[p.thk]--;p.thCd=.45;const A=this.aim(.14),v=8.4;Snd.play("throw");this.shots.push({x:p.x+A.x*.4,y:p.y+A.y*.4,z:p.ez-.02,vx:A.x*v+p.vx*.3,vy:A.y*v+p.vy*.3,vz:A.z*v+2.5,g:9.5,t:THR[p.thk][1],s:p.thk==="big"?.5:.3,r:.12,mine:1,life:5,thr:p.thk});if(!p.thr[p.thk])this.swapThr();},
   spill(x,y,r,t){const L=this.lv,i=L.i(x,y);if(L.solid[i]||L.kind[i])return;Snd.play("sizzle",x,y);this.puddles.push({x,y,z:L.fl[i],t,k:0,acid:1,r});for(let n=0;n<14;n++)this.part(x,y,L.fl[i]+.2,rnd(-2,2),rnd(-2,2),rnd(1,3),.5,[.5,1.5,.3],.05,9);},
   cloud(x,y,z,r,t){this.gas.push({x,y,z,r,t,m:t,k:0,s:rnd(9)});if(this.gas.length>9)this.gas.shift();},
@@ -2722,7 +2758,9 @@ if(this.lv.onKO)this.lv.onKO(e,o);const pts=Math.round(D.score*(1+Math.min(9,thi
     if(p.ground&&!L.kind[i]&&(this.safeT=(this.safeT||0)-dt)<0){this.safeT=.15;let ok=true;for(const[a,b]of[[.6,0],[-.6,0],[0,.6],[0,-.6]]){const j=L.i(p.x+a,p.y+b);if(L.kind[j]||Math.abs(L.fl[j]-L.fl[i])>.3)ok=false;}if(ok)this.safe=[p.x,p.y];}
     if(p.z<-3.2&&this.safe){[p.x,p.y]=this.safe;p.z=L.fl[L.i(p.x,p.y)];p.ez=p.z+.44;p.vx=p.vy=p.vz=0;p.flop=0;this.fade=.8;this.hurtP(12);if(!p.dead)this.note("Cats land on their feet. Eventually.","#ff8070");}},
   use(dt,I){
-    const p=this.p,L=this.lv;this.hint=null;p.weld=0;
+    const p=this.p,L=this.lv;this.hint=null;this.canUse=false;p.weld=0;
+    for(const e of this.ents)if(FURN[e.t]&&!e.gone){const b=e.bx||furnish(e),r=p.r;if(b.flat||L.rogue||p.z>b.z1-.15||p.x<=b.x0-r||p.x>=b.x1+r||p.y<=b.y0-r||p.y>=b.y1+r)continue;
+      const c=[[b.x0-r,p.y],[b.x1+r,p.y],[p.x,b.y0-r],[p.x,b.y1+r]].sort((m,n)=>hyp(m[0]-p.x,m[1]-p.y)-hyp(n[0]-p.x,n[1]-p.y)).find(q=>this.fits(q[0],q[1],r*.9,p.z,p.h,.35));if(c){p.x=c[0];p.y=c[1];}}
     for(const d of L.doors){const D=hyp(d.x+.5-p.x,d.y+.5-p.y);if(d.open>.1||D>1.5)continue;
       if(d.secret){if(D<1.25){this.hint="Scratch at the wall";if(I.use){d.want=1;d.stay=1;this.note("Secret room!","#ffe070");Snd.play("tuna");}}continue;}
       if(d.lock){if(d.lock===1&&D<1.2)this.hint="Sealed";continue;}
@@ -2731,8 +2769,8 @@ if(this.lv.onKO)this.lv.onKO(e,o);const pts=Math.round(D.score*(1+Math.min(9,thi
     for(const e of this.ents)if(e.t==="lever"&&!e.on&&hyp(e.x-p.x,e.y-p.y)<1.3&&Math.abs(e.z-p.z)<.8){this.hint="Pull the lever";if(I.use){e.on=1;Snd.play("lever");L.levers[e.id]();}}
     for(const q of L.hps)for(const l of q.levers)if(hyp(l[0]-p.x,l[1]-p.y)<1.3){this.hint=q.st==="up"?"Pull the press lever":"The press is resetting";if(I.use&&q.st==="up"){this.slam(q,1);}}
     for(const e of this.ents)if(e.pawT&&hyp(e.x-p.x,e.y-p.y)<1.9&&Math.abs(e.z-p.z)<1){this.hint=e.paid?"":(this.cat==="fatty"?"Give paw":"Shake Fatty's paw")+` (${e.n||0} of 5)`;if(I.use)this.paw(e);}
-    else if((e.t==="ray"||e.lines)&&hyp(e.x-p.x,e.y-p.y)<1.7){this.hint=(e.t==="poster"||e.t==="shitsign"?"Read ":"Talk to ")+(e.name||"Ray");if(I.use)this.talk(e);}else if(e.join&&!this.side&&hyp(e.x-p.x,e.y-p.y)<2.2){this.hint="Talk: side with "+e.name;if(I.use)L.join(e.join);}
-    for(const e of this.ents)if(e.act&&hyp(e.x-p.x,e.y-p.y)<1.6&&Math.abs(e.z-p.z)<1.2){this.hint=e.act(e);if(I.use){I.use=false;e.on(e);}break;}
+    else if((e.t==="ray"||e.lines)&&hyp(e.x-p.x,e.y-p.y)<(e.t==="shitsign"?2.2:1.7)){this.hint=(e.t==="poster"||e.t==="shitsign"?"Read ":"Talk to ")+(e.name||"Ray");this.canUse=true;if(I.use)this.talk(e);}else if(e.join&&!this.side&&hyp(e.x-p.x,e.y-p.y)<2.2){this.hint="Talk: side with "+e.name;if(I.use)L.join(e.join);}
+    for(const e of this.ents)if(e.act&&hyp(e.x-p.x,e.y-p.y)<1.6&&Math.abs(e.z-p.z)<1.2){this.hint=e.act(e);this.canUse=true;if(I.use){I.use=false;e.on(e);}break;}
     if(L.near)L.near();
     for(const b of L.breaches){if(b.done)continue;if(hyp(b.x-p.x,b.y-p.y)<2.1){this.hint="Hold to weld it shut";if(I.useHeld){p.weld=1;b.prog+=dt/4.2;Snd.play("weld");const ox=b.x+(b.x<4?-.55:b.x>35?.55:0),oy=b.y+(b.y<4?-.55:b.y>35?.55:0),k=b.prog*TAU;this.sparks(ox+Math.cos(k)*.25,oy+Math.sin(k)*.25,.6+Math.sin(k*2)*.5,3,[1.7,1.8,2],2.4);this.flares.push([b.x,b.y,4,[.7,.9,1.5],.001]);b.t=Math.max(b.t,1.2);
         if(b.prog>=1){b.done=true;L.wt[b.i]=L.ut[b.i]=Art.id.welded;this.word(b.x,b.y,1.4,"SEALED!",[90,255,150],1.6);Snd.play("anvil");this.score+=500;const n=L.breaches.filter(b=>!b.done).length;if(n)this.obj(`Clean bead. ${n} hole${n>1?"s":""} left.`);}}}}
@@ -3258,7 +3296,7 @@ if(this.lv.onKO)this.lv.onKO(e,o);const pts=Math.round(D.score*(1+Math.min(9,thi
       else if(e.knock)R.sprite(S[e.t],e.x,e.y,e.z,e.t==="anvil"?.45:.4,{glow:e.falling?0:.12+.12*Math.sin(t*4)});
       else if(e.item){const w=e.t[0]==="w"&&e.t[1]==="_",k=e.t.startsWith("key")||e.t==="tuna"||e.t==="gift"||e.t==="digit"||w;R.sprite(S[e.skin||e.t],e.x,e.y,e.z+(k?.12+Math.sin(t*3+e.x)*.05:0),e.item.h,{glow:k?.35:.1,sx:k?Math.max(.25,Math.abs(Math.cos(t*2+e.x))):1});}
       else if(e.t==="tunas")R.sprite(S.tuna,e.x,e.y,e.z,.36,{glow:.3});
-      else{const H={firebarrel:1.05,cauldron:1.7,skull:.8,arrow:.8,trashcan:.75,vent:.9,oilpud:.3,cushion:.4,diploma:.6,landis:1.85,heater:.62,willy_si:.75,kit3npc:.5,tybarrel:1.12,gpump:1.35,suds:.4,shitsign:1.9,cooler42:1.7,beersign:1.5,minifridge:.85,gasguy:1.62,filebox:.5,kit1:.5,van:2.1,poster:.9,bigdonut:.7,bigmilk:.8,bigfish:.6,time_si:1.9,fwcrate:.7,cured:1.62,mini:.8,pine:2.7,snowmand:1.5,candy:1.3,kicks:.8,ray:1.55,pal1:1.5,pal2:1.6,tent:1.5,tree:4.2,mound:.55,npcA:1.6,npcB:1.6,npcP:1,beer:.32,crate6:.4}[e.t]||.8;if(S[e.t])R.sprite(e.big?S.p_big:S[e.t],e.x,e.y,e.z,e.big?.62:H,e.t==="cooler42"?{glow:.15}:e.t==="shitsign"||e.t==="beersign"?{glow:.18}:{});}
+      else{const H={firebarrel:1.05,cauldron:1.7,skull:.8,arrow:.8,trashcan:.75,vent:.9,oilpud:.3,cushion:.4,diploma:.6,landis:1.85,heater:.62,willy_si:.75,kit3npc:.5,tybarrel:1.12,gpump:1.35,suds:.4,shitsign:1.9,cooler42:1.7,beersign:1.5,minifridge:.85,gasguy:1.62,filebox:.5,kit1:.5,van:2.1,poster:.9,bigdonut:.7,bigmilk:.8,bigfish:.6,time_si:1.9,fwcrate:.7,cured:1.62,mini:.8,pine:2.7,snowmand:1.5,candy:1.3,kicks:.8,ray:1.55,pal1:1.5,pal2:1.6,tent:1.5,tree:4.2,mound:.55,npcA:1.6,npcB:1.6,npcP:1,beer:.32,crate6:.4}[e.t]||.8;if(FURN[e.t])drawFurn(e);else if(S[e.t])R.sprite(e.big?S.p_big:S[e.t],e.x,e.y,e.z,e.big?.62:H,{});}
     }
     for(const q of this.shots)R.sprite(Art.sp[q.t],q.x,q.y,q.z-q.s/2,q.s,{glow:q.c||q.slag?0:.3});
     for(const a of this.anvils){R.sprite(Art.sp.reticle,a.x,a.y,a.f+.02,.45,{glow:.8,near:.2});if(a.t<=0)R.sprite(a.big?Art.sp.piano:Art.sp.anvil,a.x,a.y,a.z,a.big?1.5:.85,{});}
@@ -4359,7 +4397,7 @@ const TYL=addLevel({name:"OPEN FOR BUSINESS",place:"",job:"tycoon",build(){
   L.room(3,3,24,18,{c:4,w:"brick",ft:"conc",ct:"beam"});for(const[x,y]of[[7,7],[14,7],[20,7],[7,14],[14,14],[20,14]])L.lamp(x,y,[1,.88,.68],6.5);wallArt(L,[[9,2,"window",[.5,.5,.55,0,1.5]],[13,2,"sign0"],[17,2,"window",[.5,.5,.55,0,1.5]],[2,8,"offsign"],[2,14,"window",[.5,.5,.55,1.5,0]],[12,19,"sign2"]]);L.start={x:13,y:12.5,a:-Math.PI/2};
   const Q=L.Q={t:rush?300:150,hand:null,st:[],or:[],made:0,earn:0,tips:0,lost:0,perf:0,next:2.5,ev:rnd(35,60),cats:[],wall:0,streak:0};
   const add=(k,x,y,o={})=>{const s={k,x,y,it:null,pr:0,...o};Q.st.push(s);const i=L.i(x,y);L.fl[i]=.6;L.wt[i]=L.ft[i]=Art.id.steel;L.ft[i]=Art.id.plat;return s;};
-  add("scrap",4.5,5.5);add("furn",7.5,3.5,{n:0,rd:0,m:0});if(up.f2)add("furn",10.5,3.5,{n:0,rd:0,m:0});for(let i=0;i<2+(up.mold||0);i++)add("mold",13.5+i*2,3.5+(i>3?0:0));add("grind",23.5,6.5);add("weld",23.5,10.5);add("dip",23.5,14.5);for(let i=0;i<1+(up.table||0);i++)add("table",11.5+i*3,11.5);add("ship",8.5,18.4);add("can",4.5,16.5);L.add("bshelf",17.5,18.6,{draw:e=>spr("bshelf",e.x,e.y,0,1.7,{glow:.12})});
+  add("scrap",4.5,5.5);add("furn",7.5,3.5,{n:0,rd:0,m:0});if(up.f2)add("furn",10.5,3.5,{n:0,rd:0,m:0});for(let i=0;i<2+(up.mold||0);i++)add("mold",13.5+i*2,3.5+(i>3?0:0));add("grind",23.5,6.5);add("weld",23.5,10.5);add("dip",23.5,14.5);for(let i=0;i<1+(up.table||0);i++)add("table",11.5+i*3,11.5);add("ship",8.5,18.4);add("can",4.5,16.5);L.add("bshelf",17.5,18.6);
   const has=k=>TY.cats[k];const cspot={tyrone:[6,5.6],willy:[10.4,16.6],gordy:[21.8,7.4],tyrelle:[21.8,11.4],fatty:[12.4,17.6],raccoon:[4.6,12.4]};
   const hold=t=>Q.hand=t,itemName=h=>!h?"":h.k==="scrap"?"scrap":h.k==="melt"?"molten metal":(h.step<GOODS[h.p].st.length?"unfinished ":"")+GOODS[h.p].n.toLowerCase(),fin=h=>h&&h.k==="cast"&&h.step>=GOODS[h.p].st.length,needs=h=>h&&h.k==="cast"?GOODS[h.p].st[h.step]:null;
   const melt=()=>9*Math.pow(.7,up.heat||0),cool=()=>up.quench?3:6.5,work=()=>2.4*Math.pow(.67,up.tool||0);
@@ -4503,8 +4541,8 @@ Art.more.push((T,S)=>{
 const gotBottle=(k,from)=>{const h=bottles();if(h.includes(k))return false;h.push(k);Save.set("bottles",h);Art.shelf();const b=BOTTLES.find(b=>b.k===k);Snd.play("badge");Snd.play("clank");G.note(`Bottle ${h.length} of ${BOTTLES.length}: ${b.n}`,"#ffd890");
   if(h.length===1)G.say("LANDIS","Ooh. Hold on. That's a GOOD one. People leave their empties outside the shop all the time, and some of them are works of art. That goes on the shelf.");else if(h.length===BOTTLES.length)G.say("LANDIS","That's all of them. The whole shelf. ...I need a minute.");else if(!from)G.say("LANDIS",pick(["Nice find. On the shelf it goes.","Look at that label! Who throws that away?","Oh, I don't have that one!","Rinse it first. Then shelf."]));
   G.badge("bottle");if(h.length>=BOTTLES.length)G.badge("bottles");return true;};
-{const load0=G.load;G.load=function(n,keep){const r=load0.call(this,n,keep);const h=bottles();for(const b of BOTTLES)if(b.l===n&&!h.includes(b.k))this.spawn("bottle",b.x,b.y,{draw:(e,t)=>{spr("bt_"+b.k,e.x,e.y,e.z,.56,{glow:.22+.12*Math.sin(t*3)});if(Math.random()<.05)G.part(e.x+rnd(-.15,.15),e.y+rnd(-.15,.15),e.z+rnd(.2,.6),0,0,.25,.7,[1.6,1.5,1.1],.03,0);},tickX:e=>{const p=this.p;if(!p.dead&&hyp(p.x-e.x,p.y-e.y)<.85&&Math.abs(p.z-e.z)<1){e.gone=1;gotBottle(b.k);this.word(e.x,e.y,e.z+.9,b.n.toUpperCase(),[255,216,144],1.4);}return true;}});return r;};}
-const bottleShelf=(L,x,y)=>{L.light(x,y-.8,L.day?[.3,.24,.14]:[.7,.52,.3],2.6);return L.add("bshelf",x,y,{act:()=>"Look at the bottles",on:e=>{const h=bottles();Snd.play("clank");if(!h.length){G.say("LANDIS","That shelf's for bottles. The cool ones. If you see one lying around out there, grab it.");return;}const k=h[(e.n||0)%h.length],b=BOTTLES.find(q=>q.k===k);e.n=(e.n||0)+1;G.msgs=[];G.say("LANDIS",`${b.n}. ${b.t}`);G.note(`${h.length} of ${BOTTLES.length} bottles`,"#ffd890");},draw:e=>spr("bshelf",e.x,e.y,e.z,1.75,{glow:.12})});};
+{const load0=G.load;G.load=function(n,keep){const r=load0.call(this,n,keep);for(const e of this.ents)if(FURN[e.t])furnish(e);const h=bottles();for(const b of BOTTLES)if(b.l===n&&!h.includes(b.k))this.spawn("bottle",b.x,b.y,{draw:(e,t)=>{spr("bt_"+b.k,e.x,e.y,e.z,.56,{glow:.22+.12*Math.sin(t*3)});if(Math.random()<.05)G.part(e.x+rnd(-.15,.15),e.y+rnd(-.15,.15),e.z+rnd(.2,.6),0,0,.25,.7,[1.6,1.5,1.1],.03,0);},tickX:e=>{const p=this.p;if(!p.dead&&hyp(p.x-e.x,p.y-e.y)<.85&&Math.abs(p.z-e.z)<1){e.gone=1;gotBottle(b.k);this.word(e.x,e.y,e.z+.9,b.n.toUpperCase(),[255,216,144],1.4);}return true;}});return r;};}
+const bottleShelf=(L,x,y)=>{L.light(x,y-.8,L.day?[.3,.24,.14]:[.7,.52,.3],2.6);return L.add("bshelf",x,y,{act:()=>"Look at the bottles",on:e=>{const h=bottles();Snd.play("clank");if(!h.length){G.say("LANDIS","That shelf's for bottles. The cool ones. If you see one lying around out there, grab it.");return;}const k=h[(e.n||0)%h.length],b=BOTTLES.find(q=>q.k===k);e.n=(e.n||0)+1;G.msgs=[];G.say("LANDIS",`${b.n}. ${b.t}`);G.note(`${h.length} of ${BOTTLES.length} bottles`,"#ffd890");}});};
 /* ============================================================
    cleaning up out front
    ============================================================ */
@@ -4748,8 +4786,9 @@ UI.hud=function(dt){
   G.noteT=(G.noteT||0)-dt;setT("no",$("note"),G.noteT>0?G.noteS:"");if(G.noteT>0&&H.nc!==G.noteC){H.nc=G.noteC;$("note").style.color=G.noteC;}
   G.badgeT=(G.badgeT||0)-dt;setHid($("badge"),!(G.badgeT>0));if(G.badgeT>0)setT("bg",$("badge"),`[*] Badge: ${G.badgeS[0]}`);
   const wy=!p.dead&&G.way,we=$("way");setHid(we,!wy);if(wy){we.style.transform=`translate(${(wy.x*R.pw).toFixed(1)}px,${(wy.y*R.ph).toFixed(1)}px) translate(${wy.s<0?0:wy.s>0?-100:-50}%,-100%)`;setT("wy",we,wy.s<0?`<< ${Math.round(wy.d)}m`:wy.s>0?`${Math.round(wy.d)}m >>`:`${Math.round(wy.d)}m\nV`);}
-  const h=G.hint||"",can=G.lv.useAll||/^Pull|weld|Scratch|Talk|paw|^Buy|^Search/.test(h);setT("hi",$("hint"),h&&can&&!G.touch?`[E] ${h}`:h);if(G.touch)setHid($("tUse"),!can);
-  const fw=G.lv.fw,cr=G.lv.cars,sn=G.lv.snow||fw||cr,tn=p.thr[p.thk]||0,any=sn||p.thr.beer+p.thr.acid+p.thr.gas+(p.thr.big|0),ts=cr?(G.touch?"THROW\nCAR":"[G] Throw a car"):fw?(G.touch?"CRACK\nERS":"[G] Firecrackers"):sn?(G.touch?"SNOW\nBALL":"[G] Snowballs"):any?(G.touch?`${{beer:"BEER",acid:"ACID",gas:"ZINC",big:"42 OZ"}[p.thk]}\n${tn}`:`[G] ${THR[p.thk][0]} ${tn}`):"";const jb=G.lv.job;setT("th",G.touch?$("tThr"):$("thrT"),jb?(G.lv.btn&&G.lv.btn.thr?(G.touch?G.lv.btn.thr:"[G] "+G.lv.btn.thr.replace("\n"," ")):""):ts);if(G.touch)setHid($("tThr"),jb?!(G.lv.btn&&G.lv.btn.thr):!any);if(G.lv.hud)G.lv.hud(setT);
+  const h=G.hint||"",can=G.lv.useAll||G.canUse||/^Pull|weld|Scratch|Talk|paw|^Buy|^Search/.test(h);setT("hi",$("hint"),h&&can&&!G.touch?`[E] ${h}`:h);if(G.touch)setHid($("tUse"),!can);
+  const fw=G.lv.fw,cr=G.lv.cars,sn=G.lv.snow||fw||cr,tn=p.thr[p.thk]||0,oth=Object.keys(THR).filter(k=>k!==p.thk&&p.thr[k]>0),any=sn||p.thr.beer+p.thr.acid+p.thr.gas+(p.thr.big|0),ts=cr?(G.touch?"THROW\nCAR":"[G] Throw a car"):fw?(G.touch?"CRACK\nERS":"[G] Firecrackers"):sn?(G.touch?"SNOW\nBALL":"[G] Snowballs"):any?(G.touch?`${{beer:"BEER",acid:"ACID",gas:"ZINC",big:"42 OZ"}[p.thk]}\n${tn}`:`[G] throw: ${THR[p.thk][0]} ${tn}`+(oth.length?`\n[T] switch: ${oth.map(k=>THR[k][0]+" "+p.thr[k]).join(", ")}`:"")):"";const jb=G.lv.job;setT("th",G.touch?$("tThr"):$("thrT"),jb?(G.lv.btn&&G.lv.btn.thr?(G.touch?G.lv.btn.thr:"[G] "+G.lv.btn.thr.replace("\n"," ")):""):ts);if(G.touch)setHid($("tThr"),jb?!(G.lv.btn&&G.lv.btn.thr):!any);if(oth.length&&!sn&&!jb&&!G.swTip&&tn){G.swTip=1;G.later.push([2.6,()=>G.note(G.touch?"Hold the green throw button to switch what you throw":"Press T to switch what you throw, G to throw it","#d8ff7a")]);}
+  if(G.lv.hud)G.lv.hud(setT);
 };
 
 /* the frame around the map: title, objective, legend */
