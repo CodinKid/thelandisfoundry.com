@@ -5120,7 +5120,7 @@ UI.title=function(){
   if(G.daily){G.daily=0;G.mods={};}
   if(JOB.on){JOB.on=0;G.mods=JOB.um||{};if(JOB.cat){G.cat=JOB.cat;JOB.cat=null;}}
   if(DS.on){DS.on=0;G.mods=DS.um||{};G.up={};}
-  G.state="title";Music.stop();
+  G.state="title";Music.stop();UI.fresh();
   G.lv=Levels[1].build();R.bake(G.lv);G.ents=[];G.shots=[];G.parts=[];R.lit=1;R.tint=null;R.pain=0;G.demo=0;
   for(const s of G.lv.spawns)if(["cauldron","skull","barrel","thug","torch","cinder","lookout","firebarrel"].includes(s[0]))G.spawn(...s);
   $("bSite").hidden=!/night-shift/.test(location.pathname);
@@ -5183,7 +5183,9 @@ UI.scene=function(list,then){{const h=new Set([G.cat]);for(const q of list)for(c
 /* start a chapter, with its cutscene if it has one */
 UI.start=function(n,keep){const t=(UI.wasCat||G.cat)==="tyrone";UI.sceneOut=n>14&&n<17?"tyrone":null;if(SC[n])UI.scene(SC[n](t),()=>UI.play(n,keep));else UI.play(n,keep);};
 UI.win2=function(){const t=(UI.wasCat||G.cat)==="tyrone";G.badge("snip");Save.set("won2",1);Save.set("run",null);UI.scene(FIN(t),()=>UI.title());};
-UI.play=function(n,keep){UI.hl(null);if(UI.wasCat&&Levels[n].cat!==G.cat){G.cat=UI.wasCat;UI.wasCat=null;}if(Levels[n].cat&&G.cat!==Levels[n].cat){UI.wasCat=G.cat;G.cat=Levels[n].cat;}G.map=false;UI.mapUI(false);Snd.init();G.load(n,keep);UI.btns();G.state="play";G.last=0;edge=0;UI.show(null);UI.lock();
+/* paint the new level before the browser shows anything, or the old one flashes up for a frame */
+UI.fresh=()=>Promise.resolve().then(()=>{slow=.016;frames=0;if(G.state==="play"&&G.p){G.fade=Math.max(G.fade,1);G.draw();UI.hud(0);}else if(G.state==="title")G.titleDraw(G.demo*.09,0);});
+UI.play=function(n,keep){UI.hl(null);if(UI.wasCat&&Levels[n].cat!==G.cat){G.cat=UI.wasCat;UI.wasCat=null;}if(Levels[n].cat&&G.cat!==Levels[n].cat){UI.wasCat=G.cat;G.cat=Levels[n].cat;}G.map=false;UI.mapUI(false);Snd.init();G.load(n,keep);UI.btns();G.state="play";G.last=0;edge=0;UI.show(null);UI.lock();UI.fresh();
   if(!Levels[n].endless){if(!Levels[n].side)Save.set("run",{lvl:n,cat:UI.wasCat||G.cat,diff:G.diff,up:G.up,scrap:G.scrap,score:G.score,own:G.p.own,am:G.p.am,armor:G.p.armor,thr:G.p.thr});G.check={own:G.p.own.slice(),am:{...G.p.am},w:G.p.w,armor:G.p.armor,thr:{...G.p.thr},scrap:G.scrap,score:G.score};}else G.check=null;};
 /* where you wake up if a boss knocks you out: right outside the door */
 const CHECK={1:[39.5,22.5,0],2:[37.5,8.5,0],3:[20,27.5,-1.57],4:[28.6,23.5,0],6:[45.6,9.4,1.2],7:[68.4,8.5,0],8:[45.8,17.5,0],11:[31.5,31.5,-1.57],13:[45.6,21.5,0],14:[31.5,33,-1.57],15:[27.5,6.6,3.14],16:[49,20.5,0],18:[30.5,28,-1.57],19:[30.5,27.5,-1.57],20:[47,14,0.8]};
@@ -5336,8 +5338,8 @@ function frame(ts){
     gather(dt);const n=Math.max(1,Math.ceil(dt/.0175));for(let i=0;i<n&&G.state==="play";i++){G.step(dt/n,I);spend();}
     if(G.state==="play"||G.state==="dead"){G.draw();UI.hud(dt);}
     /* if the device can't keep up, use bigger letters */
-    if(R.pix&&R.k>1){frames++;slow=lerp(slow,dt,.05);if(frames>90&&slow>.029){R.sub=R.k-1;frames=0;slow=.016;R.resize();}}
-    else if(!Save.get("cell",0)){frames++;slow=lerp(slow,dt,.05);if(frames>90&&slow>.031&&R.cellPx<13){R.cellPx*=1.14;frames=0;slow=0.016;R.resize();}}
+    if(R.pix&&R.k>1){frames++;slow=lerp(slow,dt,.05);if(frames>90&&slow>.029){R.sub=R.k-1;frames=0;slow=.016;R.resize();if(G.state==="play")G.draw();}}
+    else if(!Save.get("cell",0)){frames++;slow=lerp(slow,dt,.05);if(frames>90&&slow>.031&&R.cellPx<13){R.cellPx*=1.14;frames=0;slow=0.016;R.resize();if(G.state==="play")G.draw();}}
   }else if(G.state==="title"){
     G.time+=dt;G.demo+=dt;const t=G.demo*.09;
     G.titleDraw(t,dt);
