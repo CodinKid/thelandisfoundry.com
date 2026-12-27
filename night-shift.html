@@ -845,6 +845,7 @@ Art.build=function(){
     b(0,0,120,84,"#eef4f6");b(120,15,28,32,"#eef4f6");b(119,45,46,39,"#eef4f6");b(0,0,120,3,"#ffffff");b(0,58,165,8,"#3a9a94");b(0,78,165,6,"#3c444c");
     b(116,18,27,25,"#1e2a36");b(118,20,23,21,"#5a7a90");b(120,20,5,21,"#86a6ba");b(112,16,1.4,62,"#b4c0c6");b(146,46,1.4,32,"#b4c0c6");b(117,50,8,2.6,"#59636c");b(158,50,7,8,"#ffe8a0");b(0,44,5,11,"#d8342c");
     t("DR. SNIPPS",56,22,17,"#a82038");t("WE COME TO YOU",56,42,10,"#2a6a66");for(const x of[30,136]){const q=m?165-x:x;c.save();c.beginPath();c.rect(0,0,165,84);c.clip();E(c,q,82,19,19,"#22282e");c.restore();}};
+  for(const[k,a,col,dk]of[["mk_done","FINISH","#5cff9a","#0c3a1c"],["mk_here","GO HERE","#7dffea","#0c3036"]])S(k,96,62,c=>{Rr(c,3,3,90,34,6,col);Rr(c,6,6,84,28,4,dk);Tx(c,a,48,21,a.length>6?17:19,col);Pg(c,[34,40,62,40,48,59],col);});
   S("vanL",165,98,c=>vside(c,0));S("vanR",165,98,c=>vside(c,1));
   S("vanhood",62,45,c=>{B(c,0,0,62,40,"#eef4f6");B(c,0,0,62,2,"#ffffff");B(c,0,13,62,8,"#3a9a94");Rr(c,16,7,30,15,2,"#22282e");for(let y=9;y<21;y+=3)B(c,18,y,26,1.4,"#77828a");for(const x of[8,54]){E(c,x,12,6,6,"#8a949c");E(c,x,12,4.8,4.8,"#ffefb8");}B(c,0,28,62,9,"#59636c");B(c,0,28,62,2,"#8a949c");Rr(c,15,27,32,10,1,"#f4f4ea");Tx(c,"SNIP 1",31,32.2,7,"#a82038");});
   S("vanglass",62,30,c=>{B(c,0,0,62,30,"#eef4f6");Rr(c,3,3,56,25,3,"#1e2a36");Rr(c,5,5,52,21,2,"#4a6a80");Pg(c,[12,5,24,5,14,26,6,26],"#86a6ba");Ln(c,[14,27,28,16],"#15181c",1.6);Ln(c,[34,27,48,16],"#15181c",1.6);});
@@ -1368,6 +1369,17 @@ R.box=function(sp,b,o){
       const i=zi*3;fb[i]=r*(L[0]*m+e)/255*F+fg[0]*n;fb[i+1]=g*(L[1]*m+e)/255*F+fg[1]*n;fb[i+2]=bl*(L[2]*m+e)/255*F+fg[2]*n;zb[zi]=dn;}
     if(!flat&&eye>z1){const t0=Math.max(0,Math.ceil(hor+(eye-z1)*S/df-.5));for(let y=t0;y<ya;y++){const zi=y*W+x,d=(eye-z1)*S/(y+.5-hor);if(d<dn||d>df||zb[zi]<=d)continue;const i=zi*3;fb[i]=sc[0]*L[0]/255*F+fg[0]*n;fb[i+1]=sc[1]*L[1]/255*F+fg[1]*n;fb[i+2]=sc[2]*L[2]/255*F+fg[2]*n;zb[zi]=d;}}
   }
+};
+/* a lit circle on the ground, with a faint column of light over it: stand here */
+R.spot=function(cx,cy,z,r,col,t,beam=1){
+  const c=this.cam,{W,H,fb,zb,S,hor,th,dx,dy}=this,px=c.x,py=c.y,eye=c.z-z,dc=(cx-px)*dx+(cy-py)*dy,D=hyp(cx-px,cy-py),R1=r+.12;if(D>34||dc<-R1)return;
+  let sa=W,sb=-1,far=.2,behind=0;for(const x of[cx-R1,cx+R1])for(const y of[cy-R1,cy+R1]){const q=this.project(x,y,z);if(!q){behind++;continue;}sa=Math.min(sa,q.x);sb=Math.max(sb,q.x);far=Math.max(far,q.d);}
+  if(behind===4)return;if(behind){sa=0;sb=W-1;}sa=Math.max(0,Math.floor(sa));sb=Math.min(W-1,Math.ceil(sb));const pul=.75+.25*Math.sin(t*4);
+  if(eye>.03)for(let y=Math.max(0,Math.floor(hor+eye*S/far-1));y<H;y++){const v=y+.5-hor;if(v<=0)continue;const d=eye*S/v;
+    for(let x=sa;x<=sb;x++){const zi=y*W+x;if(Math.abs(zb[zi]-d)>.03+d*.02)continue;const q=2*(x+.5)/W-1,X=px+(dx-dy*th*q)*d-cx,Y=py+(dy+dx*th*q)*d-cy,h=hyp(X,Y)/r;if(h>1.08)continue;
+      const w=(t*.45)%1,a=h>.84?(((Math.atan2(Y,X)/TAU*10+t*.5)%1+1)%1<.72?.95:.35):.13+.3*Math.max(0,1-Math.abs(h-(1-w)*.84)*9)*w+.1*(1-h),k=a*pul,i=zi*3;fb[i]+=(col[0]-fb[i])*k;fb[i+1]+=(col[1]-fb[i+1])*k;fb[i+2]+=(col[2]-fb[i+2])*k;}}
+  if(!beam||dc<.35)return;const m=this.project(cx,cy,z);if(!m)return;const hw=r*.86*this.Sx/dc,ht=2.3,y1=hor+eye*S/dc,y0=y1-ht*S/dc,near=clamp((D-r)/1.6,0,1)*.3*pul*beam;if(near<.01)return;
+  for(let x=Math.max(0,Math.ceil(m.x-hw));x<=Math.min(W-1,m.x+hw);x++){const e=Math.abs(x-m.x)/hw,ea=.35+.65*e*e;for(let y=Math.max(0,Math.ceil(y0));y<Math.min(H,y1);y++){const zi=y*W+x;if(zb[zi]<dc-.05)continue;const k=near*ea*Math.pow((y-y0)/(y1-y0),1.4),i=zi*3;fb[i]+=col[0]*k;fb[i+1]+=col[1]*k;fb[i+2]+=col[2]*k;}}
 };
 /* a real shadow: darkens the ground that is already there, with a soft edge */
 R.shade=function(x0,y0,x1,y1,k,soft=.3){
@@ -2188,7 +2200,7 @@ const Levels=[
   L.add("van",6.4,6.15,{face:2});L.add("nurse",15,6.4,{grp:"boss"});
   L.xresume=()=>{st=4;const e=G.ents.find(e=>e.t==="nurse")||G.spawn("nurse",15,6.4,{grp:"boss"});G.boss("nurse");};/* she knows better than to stand on a railroad, or in her own van */
   L.keepOff=()=>{const e=G.ents.find(e=>e.t==="nurse"&&!e.dead);if(e){if(e.y<5.6){e.y=5.6;if(e.vy<0)e.vy=0;}if(e.x<8.7&&e.y<7.4){e.x=8.7;if(e.vx<0)e.vx=0;}}};
-  L.goalFn=()=>{if(L.exit)return{x:L.exit.x,y:L.exit.y,z:1.4};const s=steps[st];if(s.g)return{x:s.g[0],y:s.g[1],z:1.5};const e=G.ents.find(e=>e.grp==="a"&&!e.dead);return e?{x:e.x,y:e.y,z:1.7}:null;};
+  L.goalFn=()=>{if(L.exit)return{x:L.exit.x,y:L.exit.y,z:1.4};const s=steps[st];if(s.g)return{x:s.g[0],y:s.g[1],z:1.5,r:s.r?Math.min(s.r,1.6):0};const e=G.ents.find(e=>e.grp==="a"&&!e.dead);return e?{x:e.x,y:e.y,z:1.7}:null;};
   L.tick=dt=>{G.train(L,dt,20);townTick(L,dt);L.keepOff();const s=steps[st],p=G.p;if(!s)return;const ok=s.done?s.done():s.r?hyp(p.x-s.g[0],p.y-s.g[1])<s.r:false;if(ok){if(s.f)s.f();st++;const q=steps[st];if(q&&q.o)G.obj(q.o);}};
   L.drawX=()=>{townDraw(L);};
   L.onClear.boss=()=>{L.exit={x:9.8,y:6.6};G.obj(ty?"The van smells like tuna. Go look.":"Get in the van. Quietly.");G.say(ty?"TYRONE":"LANDIS",ty?"Tyrone smells TUNA. The tuna is in a small box with a door. This is fine.":"She dropped the keys! ...Cats can't drive. Hide in the back, it'll take you straight to the clinic.");};
@@ -2215,16 +2227,21 @@ const Levels=[
   const nm={raccoon:"Bandit",gordy:"Gordy",tyrelle:"Tyrelle",betty:"Black Betty",fatty:"Fatty"};let left=360,fr=0,said=0,sec=-1,files=0;
   L.free=e=>{if(e.c==="tyrone")return;fr++;left+=45;G.spawn("carol",e.x,e.y,{c:e.c,hat:"none"});Snd.play("meow",e.x,e.y);G.note(`${nm[e.c]} is free! +45 seconds`,"#7dff9a");G.say(nm[e.c].toUpperCase(),{raccoon:"Bandit was here ON PURPOSE. Bandit was robbing them. Thank you though.",gordy:"They said I was due for a CHECKUP. Checkup of WHAT?",tyrelle:"I had a plan. The plan was you.",betty:"I let them catch me. It was for information.",fatty:"Fatty ate something from the cabinet marked GROWTH. Fatty feels fine. Fatty feels GREAT."}[e.c]);if(fr===4)G.badge("free");};
   L.file=()=>{files=1;Snd.play("alert");const w=G.cat==="willy";G.say("LANDIS","Hold on. That file says WILLY. Last spring. \"Four kittens. Healthy. Taken for the FREE KITTEN PROGRAM.\" He took her KITTENS?");G.say("LANDIS",'And under FATHER it says... "white male, lives in barrel, question mark."');if(w)G.say("WILLY","Willy is going to need a bigger claw.");else if(ty)G.say("TYRONE","Tyrone knows a white male who lives in a barrel! ...Oh. OH.");return"WILLY'S FILE";};
-  L.trig(3,16,12,25,()=>{if(!ty)G.say("RECEPTIONIST","Do you have an appoint- SECURITY! Cat with NO CARRIER!");G.note("Every cat you free adds 45 seconds","#7dff9a");});
-  if(ty){L.trig(35,30,40,34,()=>{});}
+  L.trig(3,16,12,25,()=>{if(!ty)G.say("RECEPTIONIST","Do you have an appoint- SECURITY! Cat with NO CARRIER!");G.later.push([5,()=>G.say("LANDIS","Listen. They got other cats locked up in there. You don't HAVE to stop for them, but every one you let out buys Tyrone 45 more seconds. The steel card opens their room.")]);});
+  L.trig(26,24,40,34,()=>G.say("LANDIS",ty?"There's other cats in those cages. You don't HAVE to let them out, but every one buys you 45 more seconds. And they'd do it for you. Probably.":"There they are. Hit the cages, or just pull them open. 45 seconds each."));
   L.trig(42,18,46,22,()=>{G.say("DR. SNIPPS",ty?"Tyrone! You came to me! Usually they hide under the couch.":"Scrubbing in! Nurse, the TINY scissors! No. TINIER.");});
   L.trig(49,11,62,31,()=>{G.boss("snip");G.obj(ty?"Protect the jingle bells.":"Save Tyrone's jingle bells.");});
   L.add("snip",58,21,{grp:"boss"});
   L.xresume=()=>{for(const d of[dW,dG,dO]){d.key=0;d.lock=0;}left=Math.max(left,200);};
   L.onPhase=ph=>{if(ph===1&&!ty){const c=G.ents.find(e=>e.big);if(c){c.gone=1;G.poof(c.x,c.y,.5,[.8,.9,.9],20);Snd.play("shatter");G.ally("tyrone",c.x,c.y+1);G.say("TYRONE","TYRONE BROKE THE BOX. Now Tyrone breaks YOU.");}}};
-  L.goalFn=()=>{const p=G.p;if(L.exit)return{x:L.exit.x,y:L.exit.y,z:1.3};if(G.bossE)return null;for(const k of["s","g"]){if(k==="s"&&ty)continue;if(!p.keys[k]){const e=G.ents.find(e=>e.t==="key_"+k);if(e)return{x:e.x,y:e.y,z:1};}}if(!files){const e=G.ents.find(e=>e.t==="file");if(e)return{x:e.x,y:e.y,z:1};}const c=G.ents.filter(e=>e.t==="cage"&&!e.big).sort((a,b)=>hyp(a.x-p.x,a.y-p.y)-hyp(b.x-p.x,b.y-p.y))[0];if(c)return{x:c.x,y:c.y-.9,z:1.2};return{x:50,y:20.5,z:1.4};};
+  /* one job at a time, and the words up top always match the arrow */
+  const job=()=>{const p=G.p,E=t=>G.ents.find(e=>e.t===t),OR={g:{x:50,y:20.5,z:1.4},o:"Get to the operating room!"};if(p.x>41&&p.keys.g||p.keys.g&&left<80)return OR;
+    if(!p.keys.s&&!ty){const e=E("key_s");if(e)return{g:{x:e.x,y:e.y,z:1},o:"Get the steel card."};}
+    if(!p.keys.g){const c=left>150&&G.ents.filter(e=>e.t==="cage"&&!e.big).sort((a,b)=>hyp(a.x-p.x,a.y-p.y)-hyp(b.x-p.x,b.y-p.y))[0];if(c)return{g:{x:c.x,y:c.y+(c.y>30?-.9:.9),z:1.2},o:"Free the caged cats (optional)."};const e=E("key_g");if(e)return{g:{x:e.x,y:e.y,z:1},o:"Get the gold card."};}
+    if(!files){const e=E("file");if(e)return{g:{x:e.x,y:e.y,z:1},o:"Willy's file is in the records room."};}return OR;};
+  L.goalFn=()=>{if(L.exit)return{x:L.exit.x,y:L.exit.y,z:1.3};if(G.bossE)return null;return job().g;};
   L.tick=dt=>{const p=G.p;if(ty&&!said&&G.time>.5){said=1;G.poof(37.5,30.6,.5,[.8,.8,.85],18);Snd.play("shatter");G.ally("willy",37.5,30.6);G.say("WILLY","Do not make this a thing. Willy was in the neighbourhood. Get up.");G.say("TYRONE","Tyrone had it handled. ...Good timing, though.");}
-    if(!G.bossE&&!p.dead){left-=dt;const s=Math.ceil(left);if(s!==sec){sec=s;G.objective=`Surgery in ${time(Math.max(0,s))}. ${!p.keys.s&&!ty?"Get the steel card.":!p.keys.g?"Get the gold card.":"Operating room!"}${fr<4?` Cats freed: ${fr} of 4`:""}`;if(s===60||s===30||s<=10&&s>0)Snd.play("tick");}
+    if(!G.bossE&&!p.dead){left-=dt;const s=Math.ceil(left);if(s!==sec){sec=s;G.objective=`Surgery in ${time(Math.max(0,s))}. ${job().o}${fr<4?` Cats freed: ${fr} of 4`:""}`;if(s===60||s===30||s<=10&&s>0)Snd.play("tick");}
       if(left<=0){p.cause="snip";p.hp=0;p.dead=1;p.deadT=0;Snd.play("snip");Snd.play("lose");Music.stop();}}};
   L.onClear.boss=()=>{L.exit={x:55.5,y:14.6};L.block(55,14,55,14,0,"clinic","pad");for(const e of G.ents)if(e.foe&&!e.dead)G.hurt(e,999);for(const e of G.ents)if(e.big)e.gone=1;G.obj("Everybody out the back window!");G.say("LANDIS",ty?"Nothing got snipped. I repeat: NOTHING got snipped.":"Tyrone still has both of them. I can't believe I had to check.");};
   return L;}},
@@ -2480,6 +2497,7 @@ const FURN={
   van:{h:1.95,d:1.25,c:[226,234,238],r:[0,0,165,97.5,165,97.5],o:{cap:1}},
   shitsign:{h:1.9,d:0,r:[0,0,120,136,120,136],o:{glow:.18}},
   beersign:{h:1.5,d:0,r:[0,0,110,120,110,120],o:{glow:.18}}};
+const EXITR=.95;/* how close counts as standing on the exit */
 /* back it up against the nearest wall, facing out */
 const furnish=e=>{const f=FURN[e.t],L=G.lv,r=f.r,w=f.h*(r[2]-r[0])/(r[3]-r[1]),isD=i=>L.doors.some(d=>d.i===i);let face=2,hit=0;
   if(e.face!==undefined){face=e.face;hit=1;}
@@ -2874,6 +2892,7 @@ if(this.lv.onKO)this.lv.onKO(e,o);const pts=Math.round(D.score*(1+Math.min(9,thi
       if(d.lock){if(d.lock===1&&D<1.2)this.hint="Sealed";continue;}
       if(d.key&&!p.keys[d.key]){if(D<1.35){this.hint={b:"Needs the brass key",s:"Needs the steel key",g:"Needs the gold key"}[d.key];if(!d.said){d.said=1;Snd.play("locked");this.note(this.hint,"#ff8070");}}continue;}
       d.want=1;if(d.key)d.stay=1;}
+    for(const e of this.ents)if(e.t==="cage"&&!e.big&&!e.gone&&hyp(e.x-p.x,e.y-p.y)<1.5){this.hint=`Pull open ${{raccoon:"Bandit",gordy:"Gordy",tyrelle:"Tyrelle",betty:"Black Betty",fatty:"Fatty"}[e.c]||"the"}${e.c?"'s":""} cage`;if(I.use){e.cgT=0;e.hp=1;this.hitProp(e,1,{kind:"claw",me:1});}break;}
     for(const e of this.ents)if(e.t==="lever"&&!e.on&&hyp(e.x-p.x,e.y-p.y)<1.3&&Math.abs(e.z-p.z)<.8){this.hint="Pull the lever";if(I.use){e.on=1;Snd.play("lever");L.levers[e.id]();}}
     for(const q of L.hps)for(const l of q.levers)if(hyp(l[0]-p.x,l[1]-p.y)<1.3){this.hint=q.st==="up"?"Pull the press lever":"The press is resetting";if(I.use&&q.st==="up"){this.slam(q,1);}}
     for(const e of this.ents)if(e.pawT&&hyp(e.x-p.x,e.y-p.y)<1.9&&Math.abs(e.z-p.z)<1){this.hint=e.paid?"":(this.cat==="fatty"?"Give paw":"Shake Fatty's paw")+` (${e.n||0} of 5)`;if(I.use)this.paw(e);}
@@ -3363,7 +3382,7 @@ if(this.lv.onKO)this.lv.onKO(e,o);const pts=Math.round(D.score*(1+Math.min(9,thi
     const hot=this.ents.some(e=>e.foe&&e.alert&&!e.dead&&!e.sleep);this.fight=clamp((this.fight||0)+(hot?dt*.7:-dt*.22),0,1);Music.heat=this.bossE&&!this.bossE.dead?1:.15+this.fight*.6;
     /* never leave the player empty-handed in a boss fight */
     if(this.bossE&&!this.bossE.dead&&(this.mercy=(this.mercy||0)-dt)<0){this.mercy=7;if([1,2,3,4,6,7].every(i=>!p.own[i]||!(p.am[WEAP[i].ammo]>=(i<3||i===7?14:2)))){for(let n=0;n<30;n++){const a=rnd(TAU),r=rnd(2,5),x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r,i=L.i(x,y);if(x<1||y<1||x>L.w-1||y>L.h-1||L.solid[i]||L.kind[i]||L.fl[i]>1.1)continue;this.spawn(p.own[2]&&Math.random()<.5?"a_rod":"a_rivet",x,y,{});this.poof(x,y,L.fl[i]+.3,[.6,.6,.6],8);this.say("LANDIS","Ammo, incoming!");break;}}}
-    if(L.exit&&!p.dead&&hyp(p.x-L.exit.x,p.y-L.exit.y)<.75&&this.state==="play"){this.state="clear";Music.stop();Snd.play("win");UI.clear();}
+    if(L.exit&&!p.dead&&hyp(p.x-L.exit.x,p.y-L.exit.y)<EXITR&&this.state==="play"){this.state="clear";Music.stop();Snd.play("win");UI.clear();}
   },
   later:[],mapTop:60,mapBot:300,
   weather(dt){const L=this.lv;if(!L.rain)return;const p=this.p;
@@ -3429,7 +3448,7 @@ if(this.lv.onKO)this.lv.onKO(e,o);const pts=Math.round(D.score*(1+Math.min(9,thi
     if(this.tr&&this.tr.t>0){R.line(this.tr.a,this.tr.b,[1.4,.9,.35],0,.012);this.tr.t-=1/60;}
     if(this.tr2&&this.tr2.t>0){R.line(this.tr2.a,this.tr2.b,[1.4,.9,.35],0,.012);this.tr2.t-=1/60;}
     if(this.zaps&&this.zaps[2]>0){R.line(this.zaps[0],this.zaps[1],[.7,1.5,2.2],.1,.025);this.zaps[2]-=1/60;}
-    if(L.drawX)L.drawX();
+    if(L.drawX)L.drawX();this.mark();
     /* shock diamonds */
     if(p.w===6&&p.fire>0&&this.jet){const j=this.jet;for(let q=0;q<j.l;q+=.07){const m=q%.46/.46,dm=q<3.4?1-Math.abs(m-.5)*2:.25,k=Math.max(.12,1-q/j.l*.75),h=.018+.045*dm*(q<3.4?1:.6)+q*.004;const u=1-q/j.l;R.dot(j.a[0]+j.o[0]*u+j.d[0]*q+rnd(-.006,.006)*q,j.a[1]+j.o[1]*u+j.d[1]*q+rnd(-.006,.006)*q,j.a[2]+j.o[2]*u+j.d[2]*q+rnd(-.006,.006)*q,dm>.55&&q<3.4?[2.4,2.3,2]:[2.1*k,1.05*k,.4*k],h);}}
     if(p.w===2&&p.fire>0&&this.bolts)for(const b of this.bolts)for(let k=0;k<2;k++)R.line(b[0],b[1],b[2],.12,.028);
@@ -3485,8 +3504,37 @@ if(this.lv.onKO)this.lv.onKO(e,o);const pts=Math.round(D.score*(1+Math.min(9,thi
     }
     return L.exit?{x:L.exit.x,y:L.exit.y,z:1.1}:null;
   },
+  /* the way there on foot: around walls and through doors. Gives the furthest spot on the route you can walk straight to, or null for "just head for it" */
+  lead(g){
+    const L=this.lv,p=this.p,W=L.w,n=W*L.h;if(L.job||L.roof||L.train||p.dead)return null;const gi=L.i(g.x,g.y),pi=L.i(p.x,p.y);if(L.solid[gi]||gi<0||gi>=n)return null;
+    if(!L.dr){L.dr=new Uint8Array(n);for(const q of L.doors)L.dr[q.i]=1;}
+    let F=this.route;const ks=Object.keys(p.keys).length;
+    if(!F||F.L!==L||F.gi!==gi||F.ks!==ks||this.time-F.t>1.5||this.time<F.t){
+      const D=new Int32Array(n).fill(1e9),N=new Int32Array(n).fill(-1),E=new Float32Array(n),B=[[gi]],bar=new Set(L.doors.filter(q=>q.lock||q.secret&&!q.open||q.key&&!p.keys[q.key]).map(q=>q.i));D[gi]=0;
+      for(let c=0;c<B.length&&c<4000;c++){const b=B[c];if(!b)continue;for(const i of b){if(D[i]!==c)continue;const x=i%W,y=i/W|0;
+        for(let k=0;k<8;k++){const ax=k<4?[1,-1,0,0][k]:[1,1,-1,-1][k-4],ay=k<4?[0,0,1,-1][k]:[1,-1,1,-1][k-4],X=x+ax,Y=y+ay;if(X<0||Y<0||X>=W||Y>=L.h)continue;const j=Y*W+X;if(L.solid[j]||L.kind[j]===2)continue;
+          const up=L.fl[i]-L.fl[j];if(up>1.12)continue;/* walking j to i, that step is too tall to jump */
+          if(k>3){const u=y*W+X,v=Y*W+x;if(L.solid[u]||L.solid[v]||L.dr[u]||L.dr[v]||L.dr[i]||L.dr[j]||(up>.4?L.fl[u]>L.fl[i]+.1||L.fl[v]>L.fl[i]+.1:Math.abs(L.fl[u]-L.fl[j])>.3||Math.abs(L.fl[v]-L.fl[j])>.3))continue;}
+          if(!L.dr[j]&&!L.sky[j]&&L.ce[j]-L.fl[j]<.6&&!L.presses.length)continue;
+          const kd=L.kind[j],w=(k<4?5:7)+(up>.4?k>3?400:12:0)+(kd===4?25:kd===1||kd===3?90:0)+(bar.has(j)?600:0),q=c+w;if(q<D[j]){D[j]=q;N[j]=i;E[j]=E[i]+(k<4?1:1.4);(B[q]||(B[q]=[])).push(j);}}}}
+      F=this.route={L,gi,ks,t:this.time,D,N,E};}
+    const D=F.D;if(D[pi]>=1e9)return null;
+    const clear=(x,y)=>{const l=hyp(x-p.x,y-p.y),m=Math.ceil(l/.2),nx=-(y-p.y)/l*.2,ny=(x-p.x)/l*.2,ti=L.i(x,y);for(const s of[-1,1]){let h=p.z;for(let i=1;i<=m;i++){const X=p.x+(x-p.x)*i/m+nx*s,Y=p.y+(y-p.y)*i/m+ny*s,j=L.i(X,Y);if(L.solid[j]&&j!==ti||L.kind[j]===1||L.kind[j]===2||L.kind[j]===3)return false;if(L.dr[j]&&j!==ti&&j!==pi&&L.ce[j]-L.fl[j]<1.4)return false;if(L.fl[j]-h>.4)return false;h=L.fl[j];}}return true;};
+    if(clear(g.x,g.y))return null;
+    let c=pi,best=null;for(let s=0;s<60&&c!==gi;s++){const nb=F.N[c];if(nb<0)break;c=nb;const X=c%W+.5,Y=(c/W|0)+.5;if(clear(X,Y))best=[X,Y,c];else if(!best&&s<2){best=[X,Y,c];break;}else if(best&&s>25)break;}
+    if(!best||hyp(best[0]-p.x,best[1]-p.y)<.5&&best[2]===pi)return null;return{x:best[0],y:best[1],z:L.fl[best[2]]+1.2,d:F.E[pi]};
+  },
+  /* mark the exact spot: a green circle where the level ends, blue where you have to go, a small gold one around a thing to use or pick up */
+  mark(){
+    const L=this.lv,p=this.p;if(p.dead||this.state==="title")return;const g=this.goal(),t=this.time;if(!g||L.job&&!L.rogue&&!g.m)return;const i=L.i(g.x,g.y);if(L.solid[i]&&!L.exit)return;const D=hyp(g.x-p.x,g.y-p.y);
+    if(L.exit&&hyp(g.x-L.exit.x,g.y-L.exit.y)<.1){const z=L.fl[i]+.01;R.spot(g.x,g.y,z,EXITR,[.35,1.35,.6],t);if(D>1.3)R.sprite(Art.sp.mk_done,g.x,g.y,z+1.35+Math.sin(t*3)*.07,.62,{glow:1,cap:1});return;}
+    let e=null,bd=1.15;for(const q of this.ents){if(q.gone||q.dead)continue;const d=hyp(q.x-g.x,q.y-g.y);if(q.hp>0&&!q.prop&&d>.3)continue;if(d<bd){bd=d;e=q;}}if(e&&(e.foe||e.hp>0&&!e.prop))return;
+    if(L.breaches.some(b=>!b.done&&hyp(b.x-g.x,b.y-g.y)<.2)){R.spot(g.x,g.y,L.fl[i]+.01,1,[1.4,.8,.3],t,.5);return;}
+    if(e){R.spot(e.x,e.y,(L.solid[L.i(e.x,e.y)]?p.z:L.fl[L.i(e.x,e.y)])+.01,.5,[1.35,1,.35],t,.7);return;}
+    if(L.dr&&L.dr[i])return;R.spot(g.x,g.y,L.fl[i]+.01,g.r||1.1,[.4,1.1,1.35],t);if(D>1.6)R.sprite(Art.sp.mk_here,g.x,g.y,L.fl[i]+1.35+Math.sin(t*3)*.07,.62,{glow:1,cap:1});
+  },
   waypoint(){
-    this.way=null;if(this.wayOff)return;const g=this.goal(),p=this.p;if(!g)return;const d=hyp(g.x-p.x,g.y-p.y);if(d<1.6)return;
+    this.way=null;if(this.wayOff)return;const g0=this.goal(),p=this.p;if(!g0)return;let d=hyp(g0.x-p.x,g0.y-p.y);if(d<1.6)return;const r=this.lead(g0),g=r||g0;if(r)d=Math.max(d,r.d);
     const a=angDiff(Math.atan2(g.y-p.y,g.x-p.x),p.a),q=R.project(g.x,g.y,g.z);
     if(q&&Math.abs(a)<1.3&&q.x>R.W*.05&&q.x<R.W*.95)this.way={x:q.x/R.W,y:clamp(q.y/R.H,.24,.52),d,s:0};else this.way={x:a<0?(this.touch&&R.W>R.H*1.6?.13:.04):.96,y:.46,d,s:a<0?-1:1};
   },
@@ -4135,7 +4183,7 @@ const SNEAK=addLevel({name:"SNEAKY RACCOON",place:"",job:"sneak",build(){
     G.objective=`${S.prize?"Get back to where you came in":S.got<need?`Appetizers first: ${S.got} of ${need}`:(need?"Now steal ":"Steal ")+N.prize}\nSnacks: ${S.got} of ${S.all}   Strikes: ${"X".repeat(S.strikes)||"none"}`;};
   L.finish=won=>{const ghost=!S.spots&&!S.strikes,all=S.got>=S.all,m=won?1+(S.strikes?0:1)+(all?1:0):0;if(won&&ghost)G.badge("ghost");const sc=won?Math.round(1000+S.got*200+(ghost?500:0)+Math.max(0,N.par*2-S.t)*4-S.strikes*200):0;
     UI.jobEnd({title:won?(ghost?"Nobody saw a thing":"Got away with it"):"Grounded",text:won?["Landis finds the toolbox parked next to the fountain. He is not even mad. He takes a picture.","Landis blames the raccoons. Correctly.","He looks at the empty roller for a long time. \"Respect,\" he says.","The security footage shows a box. Just a box, leaving.","Snipps changes the lock. The lock is on a paper bag.","Landis says grace over an empty plate. Grandma winks at you."][n+1]:"You are put outside. It is raining. It is not even that late.",medal:m,score:sc,stats:[[time(S.t),"on the clock"],[`${S.got}/${S.all}`,"snacks"],[S.spots,"times spotted"],[S.strikes,"strikes"],[sc.toLocaleString("en"),"points"]]});};
-  L.goalFn=()=>{const p=G.p;if(S.prize)return{x:L.ex[0],y:L.ex[1],z:.8};if(L.cart&&!S.prize){const c=L.cart,ok=c[1]===3&&(c[0]===10||c[0]===11);if(!ok)return{x:c[0]+.5,y:c[1]+.5,z:1.1};}const f=S.got<need?food.filter(f=>!f.prize&&!f.got).sort((a,b)=>hyp(a.x-p.x,a.y-p.y)-hyp(b.x-p.x,b.y-p.y))[0]:food.find(f=>f.prize);return{x:f.x,y:f.y,z:f.z+.6};};
+  L.goalFn=()=>{const p=G.p;if(S.prize)return{x:L.ex[0],y:L.ex[1],z:.8,m:1};if(L.cart&&!S.prize){const c=L.cart,ok=c[1]===3&&(c[0]===10||c[0]===11);if(!ok)return{x:c[0]+.5,y:c[1]+.5,z:1.1};}const f=S.got<need?food.filter(f=>!f.prize&&!f.got).sort((a,b)=>hyp(a.x-p.x,a.y-p.y)-hyp(b.x-p.x,b.y-p.y))[0]:food.find(f=>f.prize);return{x:f.x,y:f.y,z:f.z+.6};};
   L.hud=()=>{const l=lum(G.p.x,G.p.y);UI.meter(S.box?"You are a box":S.d>=1?"SPOTTED!":S.d>.4?"They're looking...":l>.62?"You're in the light":l>.36?"Kind of hidden":"Hidden in the dark",S.d,S.d>.75?"#ff5b3c":S.d>.4?"#ffd23f":"#7dffea");};
   const setCart=(x,y,on)=>{const i=L.i(x,y);if(on){L.cf=[L.wt[i],L.ft[i]];L.fl[i]=.78;L.wt[i]=Art.id.crate;L.ft[i]=Art.id.plat;}else{L.fl[i]=0;[L.wt[i],L.ft[i]]=L.cf;}};if(L.cart)setCart(L.cart[0],L.cart[1],1);
   const cart=dt=>{const p=G.p,[cx,cy]=L.cart;if(L.cs>0){L.cs-=dt;return;}const dx=cx+.5-p.x,dy=cy+.5-p.y,ax=Math.abs(dx),ay=Math.abs(dy);if(p.z>.3||Math.max(ax,ay)>.86||Math.min(ax,ay)>.5||hyp(I.fwd,I.side)<.3){L.cp=0;return;}const c=Math.cos(p.a),s=Math.sin(p.a),wx=c*I.fwd-s*I.side,wy=s*I.fwd+c*I.side,X=ax>ay?Math.sign(dx):0,Y=X?0:Math.sign(dy);if(wx*X+wy*Y<.45){L.cp=0;return;}
@@ -4712,7 +4760,7 @@ const CLEAN=addLevel({name:"OUT FRONT",place:"Before opening",job:"tycoon",build
     if(C.t<9&&C.t>0&&Math.ceil(C.t)!==C.tk){C.tk=Math.ceil(C.t);Snd.play("tick");}
     G.objective=`$${C.cash}   ${time(Math.max(0,C.t))} left\nStill out here: ${C.tr.filter(q=>TRASH[q.k]).length}`;};
   L.near=()=>{const p=G.p,q=C.nr;if(C.coon&&hyp(C.coon.x-p.x,C.coon.y-p.y)<2.1)G.hint="Shoo the raccoon";else if(atD()&&C.bag)G.hint=`Dump the bag: $${C.bag*2}`;else if(q)G.hint=q.k==="baggie"?"Red stripe. Leave it!":`Pick up ${q.k==="bottle"?"a cool bottle":"the "+name(q)}`;else G.hint="";};
-  L.goalFn=()=>{const p=G.p;if(C.bag>=cap||C.bag&&(C.t<8||!C.tr.some(q=>q.k!=="baggie")))return{x:5,y:9,z:1.8};if(C.coon)return{x:C.coon.x,y:C.coon.y,z:1};let b=null,bd=99;for(const q of C.tr){if(q.k==="baggie"||q.z>0)continue;const d=hyp(q.x-p.x,q.y-p.y)-(q.k==="bottle"?4:0);if(d<bd){bd=d;b=q;}}return b?{x:b.x,y:b.y,z:.9}:C.bag?{x:5,y:9,z:1.8}:null;};
+  L.goalFn=()=>{const p=G.p;if(C.bag>=cap||C.bag&&(C.t<8||!C.tr.some(q=>q.k!=="baggie")))return{x:5,y:9,z:1.8,m:1};if(C.coon)return{x:C.coon.x,y:C.coon.y,z:1};let b=null,bd=99;for(const q of C.tr){if(q.k==="baggie"||q.z>0)continue;const d=hyp(q.x-p.x,q.y-p.y)-(q.k==="bottle"?4:0);if(d<bd){bd=d;b=q;}}return b?{x:b.x,y:b.y,z:.9}:C.bag?{x:5,y:9,z:1.8}:null;};
   L.hud=()=>{if(C.sick>0)UI.meter("Feeling sick",C.sick/6,"#a8e05a");else UI.meter(`Trash bag: ${C.bag} of ${cap}`,C.bag/cap,C.bag>=cap?"#ff6a3c":"#7dff9a");};
   L.fpX=()=>{const p=G.p,mv=clamp(hyp(p.vx,p.vy)/3.5,0,1),bx=Math.sin(p.bob*2)*.014*mv,by=Math.abs(Math.cos(p.bob*2))*.02*mv+(p.anim>0?-.06:0),l=C.sick>0?[.7,.95,.55]:[.95,.92,.88];R.paste(Art.sp.fp_landis_hold,.5+bx,1.3+by,.95,l,0);};
   L.drawX=()=>{const t=G.time;for(const q of C.tr){const hot=q===C.nr;if(q.k==="baggie")spr("baggie",q.x,q.y,q.z,.34,{glow:hot?.16:0});else if(q.k==="bottle"){spr("bt_"+q.b,q.x,q.y,q.z,.56,{glow:.25+.12*Math.sin(t*4)});if(Math.random()<.05)G.part(q.x,q.y,q.z+rnd(.2,.6),0,0,.25,.7,[1.6,1.5,1.1],.03,0);}else spr("tr_"+q.k,q.x,q.y,q.z,TRASH[q.k][1],{glow:hot?.35:.05,flip:q.f?1:0});}
