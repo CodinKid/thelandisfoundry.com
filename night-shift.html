@@ -2535,7 +2535,7 @@ Object.assign(G,{
   load(n,keep){this.palA=undefined;
     const p0=this.p,g0=n>14?4:n===8?2:n===9?3:n===10?0:n===11||n===13||n===14?3:n===12?0:n;this.lvl=n;const L=this.lv=Levels[n].build();L.def=Levels[n];
     R.bake(L);R.lit=1;R.tint=null;R.pain=0;
-    this.ents=[];this.shots=[];this.parts=[];this.texts=[];this.puddles=[];this.anvils=[];this.msgs=[];this.bossE=null;this.shake=0;this.ts=1;this.wave=0;this.time=0;this.fade=1;this.later=[];this.flares=[];this.dark=0;this.tsT=0;this.tipT=0;this.noteT=0;this.fight=0;this.bonk=0;this.combo=0;this.comboT=0;
+    this.ents=[];this.shots=[];this.parts=[];this.texts=[];this.puddles=[];this.anvils=[];this.msgs=[];this.bossE=null;this.shake=0;this.ts=1;this.wave=0;this.time=0;this.fade=1;this.later=[];this.flares=[];this.dark=0;this.tsT=0;this.tipT=0;this.tipH=null;this.noteT=0;this.fight=0;this.bonk=0;this.combo=0;this.comboT=0;
     this.tuna=0;this.tunaMax=L.spawns.filter(s=>s[0]==="tuna").length;this.objective=L.obj;
     const C=CATS[this.cat],u=this.up,mx=C.hp+(u.fluff||0)*25;
     const p=this.p={x:L.start.x,y:L.start.y,z:0,a:L.start.a,p:0,vx:0,vy:0,vz:0,r:.22,h:.55,eye:.44,ez:0,hp:mx,max:mx,armor:0,keys:{},own:[1,0,0,0,0,0,0],batt:1,thr:{beer:0,acid:0,gas:0,big:0,hot:0},thk:"beer",stink:0,blind:0,net:0,drowsy:0,cone:0,burrow:0,filth:0,fleas:0,itch:0,tummy:0,extra:0,gas:0,tipsy:0,w:0,am:{rivet:0,rod:0,slag:0,anvil:0,powder:0,clip:0},mag:MAG,rl:0,spool:0,cd:0,heat:0,hot:0,ab:0,abMax:18*Math.pow(.75,u.nap||0),invis:0,slow:0,nip:0,flop:0,bob:0,fire:0,anim:0,swing:0,ground:true,coy:0,nine:u.nine?1:0,hurtT:0,kick:0,land:0,face:0};
@@ -2574,7 +2574,9 @@ Object.assign(G,{
   /* ---------- talking to the player ---------- */
   banner(a,b){this.ban={a,b,t:4};},
   say(who,t){if(typeof t==="object")t=t[this.cat]||t.any||t.tyrone.replace(/Tyrone/g,CATS[this.cat].name);this.msgs.push({who,t,d:2.6+t.length*.05});if(this.msgs.length>4)this.msgs.shift();Snd.play("low");},
-  tip(k){const t=TIPS[this.touch?"touch":"keys"][k];if(t){this.tipT=9;this.tipS=t;}else if(EXTRA[k]){this.tipT=9;this.tipS=EXTRA[k][this.touch?1:0];}},
+  /* a message about something happening to you goes away the moment it stops happening, and gives back whatever it covered up */
+  untip(){const h=this.tipH;if(!h)return;if(this.tipS!==h.s||!(this.tipT>0)){this.tipH=null;return;}if(this.p[h.k]>0&&!this.p.dead)return;this.tipH=null;this.tipT=h.t-(this.time-h.at)>1?h.t-(this.time-h.at):0;if(this.tipT)this.tipS=h.o;},
+  tip(k){if(k==="net"||k==="cone"){const i=this.touch?1:0,h=this.tipH&&this.tipT>0?this.tipH:null;this.tipH={k,s:EXTRA[k][i],o:h?h.o:this.tipS,t:h?h.t-(this.time-h.at):this.tipT||0,at:this.time};this.tipT=9;this.tipS=EXTRA[k][i];return;}this.tipH=null;const t=TIPS[this.touch?"touch":"keys"][k];if(t){this.tipT=9;this.tipS=t;}else if(EXTRA[k]){this.tipT=9;this.tipS=EXTRA[k][this.touch?1:0];}},
   obj(t){this.objective=t;this.objT=3;Snd.play("abilityready");},
   note(t,c){this.noteS=t;this.noteC=c||"#ffd23f";this.noteT=2.2;},
   word(x,y,z,s,c=[255,210,63],life=.8){if(this.texts.length>30)this.texts.shift();this.texts.push({x,y,z,s,c,t:life,m:life});},
@@ -2726,7 +2728,7 @@ if(this.lv.onKO)this.lv.onKO(e,o);const pts=Math.round(D.score*(1+Math.min(9,thi
     const bx0=p.x,by0=p.y;this.move(p,(p.vx+cx)*dt,(p.vy+cy)*dt,p.ground?.32:.14);if(p.burrow>0&&L.kind[L.i(p.x,p.y)]){p.x=bx0;p.y=by0;p.vx=p.vy=0;}
     /* up and down */
     this.span(p.x,p.y,p.r);const f=this.sF,c=this.sC;
-    if(p.net>0){p.net-=dt;if(I.jump){p.net-=.28;I.jump=false;Snd.play("throw");this.shake=Math.max(this.shake,.12);}if(p.net<=0){p.net=0;p.netT=this.time+1.4;}}
+    this.untip();if(p.net>0){p.net-=dt;if(I.jump){p.net-=.28;I.jump=false;Snd.play("throw");this.shake=Math.max(this.shake,.12);}if(p.net<=0){p.net=0;p.netT=this.time+1.4;}}
     if(p.drowsy>0)p.drowsy-=dt;if(p.cone>0)p.cone-=dt;
     p.coy=p.ground?.1:p.coy-dt;p.jb=I.jump?.13:(p.jb||0)-dt;
     if(p.jb>0&&p.coy>0){p.vz=5.05;p.ground=false;p.coy=0;p.jb=0;Snd.play("jump");p.air2=u.jump2||this.pk.jump?1:0;}
