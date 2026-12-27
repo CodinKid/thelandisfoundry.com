@@ -264,6 +264,13 @@ const Snd={
     g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0005,t+dur);
     s.connect(b);b.connect(g);g.connect(dest||this.sfx);s.start(t,Math.random()*0.5);s.stop(t+dur+0.02);
   },
+  /* noise that swells up instead of snapping on: water, not gunpowder */
+  wash(f0,f1,dur,vol,att,when=0,type="lowpass",q=.7){
+    const c=this.ctx,t=c.currentTime+when,s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();
+    s.buffer=this.noise;s.loop=true;b.type=type;b.Q.value=q;b.frequency.setValueAtTime(f0,t);b.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
+    g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(0.0005,t+dur);
+    s.connect(b);b.connect(g);g.connect(this.sfx);s.start(t,Math.random()*0.5);s.stop(t+dur+0.02);
+  },
   clang(f,dur,vol,when=0,dest){[1,2.76,5.4,8.93].forEach((m,i)=>this.tone(f*m,f*m*0.99,dur/(1+i*0.6),vol/(1+i),"sine",when,dest));},
   meow(p,vol=0.25){this.tone(420*p,760*p,0.12,vol,"sawtooth",0,null,["bandpass",900*p,1700*p,3]);this.tone(760*p,380*p,0.3,vol,"sawtooth",0.1,null,["bandpass",1700*p,800*p,3]);},
   /* x,y: where it happens in the level, so far away things are quieter */
@@ -275,7 +282,7 @@ const Snd={
     switch(n){
       case"claw":H(3000,900,0.12,0.3,"bandpass",0,null,2);break;
       case"clawhit":H(1800,300,0.12,0.5,"bandpass");T(220,90,0.1,0.3);break;
-      case"glock":T(210,48,.11,.5,"square");H(6500,500,.13,.7);T(95,36,.16,.5,"sine");break;
+      case"glock":/* crack, body, thump, the echo off the wall, and the slide */H(9000,3500,.035,.6);H(4200,260,.17,.62);T(260,42,.09,.3,"square");T(120,34,.2,.5,"sine");H(1100,140,.42,.26,"lowpass",.05);H(700,120,.3,.12,"lowpass",.16);C(1700,.04,.05,.07);break;
       case"reload":H(2600,1500,.05,.3,"bandpass");C(700,.07,.1);H(3200,1200,.05,.35,"bandpass",.55);C(520,.09,.16,.6);break;
       case"rivet":T(340,70,0.09,0.32,"square");H(5000,700,0.08,0.4);C(900,0.1,0.06);break;
       case"arc":T(rnd(70,120),60,0.09,0.2,"sawtooth");H(6000,3000,0.08,0.14,"highpass");break;
@@ -330,7 +337,7 @@ const Snd={
       case"hic":T(320,720,0.07,0.16,"square");break;
       case"hyd":H(700,2600,0.4,0.3,"bandpass");T(70,120,0.4,0.2,"sawtooth");break;
       case"dig":H(300,140,0.14,0.3);break;
-      case"splash":H(1800,300,0.4,0.4);H(4000,1500,0.25,0.15,"highpass",0.05);break;
+      case"splash":{const W=(...a)=>{a[3]*=v;this.wash(...a);};W(560,240,.55,.75,.07);W(1300,700,.65,.24,.13,.03,"bandpass");T(190,95,.18,.12,"sine",.04);/* bubbles coming up, then drips */for(let i=0;i<5;i++){const f=rnd(240,420);T(f,f*rnd(1.8,2.4),rnd(.06,.1),.13-i*.015,"sine",.09+i*.065+rnd(0,.03));}for(let i=0;i<3;i++){const f=rnd(900,1500);T(f,f*.6,.05,.05,"sine",.42+i*.11+rnd(0,.05));}break;}
       case"whistle2":T(2300,2900,0.1,0.13,"sine");T(2900,2100,0.16,0.13,"sine",0.1);break;
       case"rocket":H(900,4200,1.1,0.4,"bandpass");T(180,900,1,0.14,"sawtooth");break;
       case"flag":[392,523,659].forEach((f,i)=>T(f,f,0.16,0.14,"square",i*0.09));break;
@@ -825,12 +832,13 @@ Art.build=function(){
   /* the same van from every side, for the parked one: 50 dots to the yard */
   const vside=(c,m)=>{const t=(s,x,y,z,k)=>{c.save();c.translate(m?165-x:x,y);Tx(c,s,0,0,z,k);c.restore();},X=(x,w)=>m?165-x-w:x,b=(x,y,w,h,k)=>B(c,X(x,w),y,w,h,k);
     b(0,0,120,84,"#eef4f6");b(120,15,28,32,"#eef4f6");b(119,45,46,39,"#eef4f6");b(0,0,120,3,"#ffffff");b(0,58,165,8,"#3a9a94");b(0,78,165,6,"#3c444c");
-    b(116,18,27,25,"#1e2a36");b(118,20,23,21,"#5a7a90");b(120,20,5,21,"#86a6ba");b(112,16,1.4,62,"#b4c0c6");b(146,46,1.4,32,"#b4c0c6");b(117,50,8,2.6,"#59636c");b(158,50,7,8,"#ffe8a0");b(0,48,4,8,"#d8342c");
+    b(116,18,27,25,"#1e2a36");b(118,20,23,21,"#5a7a90");b(120,20,5,21,"#86a6ba");b(112,16,1.4,62,"#b4c0c6");b(146,46,1.4,32,"#b4c0c6");b(117,50,8,2.6,"#59636c");b(158,50,7,8,"#ffe8a0");b(0,44,5,11,"#d8342c");
     t("DR. SNIPPS",56,22,17,"#a82038");t("WE COME TO YOU",56,42,10,"#2a6a66");for(const x of[30,136]){const q=m?165-x:x;c.save();c.beginPath();c.rect(0,0,165,84);c.clip();E(c,q,82,19,19,"#22282e");c.restore();}};
   S("vanL",165,98,c=>vside(c,0));S("vanR",165,98,c=>vside(c,1));
-  S("vanhood",62,45,c=>{B(c,0,0,62,40,"#eef4f6");B(c,0,0,62,2,"#ffffff");B(c,0,13,62,8,"#3a9a94");Rr(c,16,7,30,15,2,"#22282e");for(let y=9;y<21;y+=3)B(c,18,y,26,1.4,"#77828a");for(const x of[8,54]){E(c,x,12,6,6,"#8a949c");E(c,x,12,4.8,4.8,"#ffefb8");}B(c,0,28,62,9,"#59636c");B(c,0,28,62,2,"#8a949c");Rr(c,20,27,22,9,1,"#f4f4ea");Tx(c,"SNIP 1",31,32,7,"#a82038");});
+  S("vanhood",62,45,c=>{B(c,0,0,62,40,"#eef4f6");B(c,0,0,62,2,"#ffffff");B(c,0,13,62,8,"#3a9a94");Rr(c,16,7,30,15,2,"#22282e");for(let y=9;y<21;y+=3)B(c,18,y,26,1.4,"#77828a");for(const x of[8,54]){E(c,x,12,6,6,"#8a949c");E(c,x,12,4.8,4.8,"#ffefb8");}B(c,0,28,62,9,"#59636c");B(c,0,28,62,2,"#8a949c");Rr(c,15,27,32,10,1,"#f4f4ea");Tx(c,"SNIP 1",31,32.2,7,"#a82038");});
   S("vanglass",62,30,c=>{B(c,0,0,62,30,"#eef4f6");Rr(c,3,3,56,25,3,"#1e2a36");Rr(c,5,5,52,21,2,"#4a6a80");Pg(c,[12,5,24,5,14,26,6,26],"#86a6ba");Ln(c,[14,27,28,16],"#15181c",1.6);Ln(c,[34,27,48,16],"#15181c",1.6);});
-  S("vanback",62,98,c=>{B(c,0,0,62,84,"#eef4f6");B(c,0,58,62,8,"#3a9a94");B(c,30.4,3,1.4,75,"#8a949c");for(const x of[6,36]){Rr(c,x,9,20,20,2,"#1e2a36");Rr(c,x+2,11,16,16,1,"#4a6a80");}B(c,26,46,3,9,"#59636c");B(c,33,46,3,9,"#59636c");for(const x of[1,56])B(c,x,44,5,11,"#d8342c");B(c,0,78,62,7,"#59636c");Tx(c,"HONK IF",31,37,7,"#2a6a66");Tx(c,"FIXED",31,71.5,8,"#a82038");});
+  S("vantop",62,15,c=>{B(c,0,0,62,15,"#eef4f6");B(c,0,0,62,2,"#ffffff");B(c,0,12,62,3,"#c8d2d8");for(const x of[7,31,55])Rr(c,x-3,5,6,4,1.5,"#ff9a3c");});
+  S("vanback",62,98,c=>{B(c,0,0,62,84,"#eef4f6");B(c,0,58,62,8,"#3a9a94");B(c,30.4,3,1.4,75,"#8a949c");for(const x of[6,36]){Rr(c,x,9,20,20,2,"#1e2a36");Rr(c,x+2,11,16,16,1,"#4a6a80");}B(c,26,46,3,9,"#59636c");B(c,33,46,3,9,"#59636c");for(const x of[0,57])B(c,x,44,5,11,"#d8342c");B(c,0,78,62,7,"#59636c");Tx(c,"HONK IF",31,37,7,"#2a6a66");Tx(c,"FIXED",31,71.5,8,"#a82038");});
   S("van",150,96,c=>{Rr(c,4,14,104,66,8,"#eef4f6");Pg(c,[106,28,128,30,146,54,146,80,106,80],"#eef4f6");Pg(c,[110,33,126,35,138,54,110,54],"#2a3a48");B(c,4,56,142,7,"#3a9a94");Tx(c,"DR. SNIPPS",55,31,14,"#a82038");Tx(c,"WE COME TO YOU",55,46,8.6,"#2a6a66");for(const x of[30,120]){E(c,x,82,13,13,"#15181c");E(c,x,82,6,6,"#9aa4ac");}B(c,140,62,7,6,"#ffe8a0");});
   S("p_syr",40,14,c=>{Rr(c,12,3,20,8,2,"#d8f0f8");B(c,18,3,12,8,"#e05070");B(c,32,1,3,12,"#9aa");Ln(c,[12,7,0,7],"#fff",1.6);});S("p_dart",30,14,c=>{Rr(c,8,4,12,6,2,"#5ad0b8");Ln(c,[8,7,0,7],"#e8ecf0",1.6);Pg(c,[20,7,29,1,26,7,29,13],"#ff5a8a");});
   S("p_cone",44,40,c=>{Pg(c,[13,2,31,2,43,37,1,37],"#f0f6f8");Pg(c,[17,5,27,5,33,33,11,33],"#b8ccd6");});S("p_car",56,32,c=>{Rr(c,2,13,52,13,4,"#d8a020");Pg(c,[13,14,20,3,38,3,46,14],"#2a3a48");for(const x of[13,43])E(c,x,26,6,6,"#111");});S("p_shell",16,16,c=>E(c,8,8,5,5,"#ffe090"),c=>E(c,8,8,6,6,"#ffb040"));
@@ -858,6 +866,20 @@ Art.build=function(){
   S("suds",40,30,c=>{for(const[x,y,r]of[[12,20,9],[24,17,11],[33,22,7],[18,11,6]])E(c,x,y,r,r,"rgba(235,246,255,.92)");});
   S("gasguy",84,116,c=>{for(const x of[35,49])Rr(c,x-6,76,13,30,3,"#3a4658");Rr(c,26,103,15,9,4,"#e8e8ec");Rr(c,44,103,15,9,4,"#e8e8ec");Rr(c,22,42,40,40,9,"#d8342a");B(c,40,42,3,40,"#a82018");{const q=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k&1?3.6:8;q.push(32+Math.cos(a)*r,55+Math.sin(a)*r);}Pg(c,q,"#ffd23f");E(c,32,55,2,2,"#a87a10");}Rr(c,46,50,13,8,1,"#fff");B(c,48,52,9,1.6,"#d83a2a");B(c,48,55,6,1.4,"#9aa0a8");Ln(c,[26,48,16,60,22,74],"#d8342a",9);E(c,22,75,5,5,"#a8744a");Ln(c,[58,48,70,56,66,44],"#d8342a",9);E(c,66,42,5,5,"#a8744a");Rr(c,60,22,13,21,2,"#5ac8ff");B(c,60,27,13,5,"#fff");Ln(c,[67,22,70,12],"#e04060",2);
     E(c,42,28,14,15,"#a8744a");E(c,42,37,11,7,"#2a1c14");E(c,42,34,6,2.6,"#a8744a");Ln(c,[37,34,43,36.4,48,33],"#fff",2);Rr(c,28,22,28,8,3,"#101014");B(c,31,23.4,8,2,"rgba(255,255,255,.5)");Pg(c,[27,20,29,8,42,4,55,8,57,20],"#24262e");Rr(c,24,17,24,5,2,"#24262e");});
+  /* the train from every side, 44 dots to the yard, and the tunnels it lives in */
+  const loco=(c,m)=>{const W=233,b=(x,y,w,h,k)=>B(c,m?W-x-w:x,y,w,h,k);b(0,24,168,55,"#c85a28");b(0,24,168,3,"#e27a44");b(167,0,40,79,"#a8441c");b(165,0,44,4,"#7a2e10");b(206,40,27,39,"#c85a28");b(206,40,27,3,"#e27a44");b(0,54,233,8,"#ffd23f");b(173,10,28,20,"#2a1a12");b(175,12,24,16,"#ffe8a0");b(186,12,2,16,"#2a1a12");for(let i=0;i<6;i++)b(8+i*7,31,4,16,"#8a3c18");b(0,72,233,7,"#2a2a32");for(let x=2;x<166;x+=20)b(x,15,1.6,9,"#ffd23f");b(0,14,168,1.8,"#ffd23f");Tx(c,"LANDIS CREEK RR",m?W-108:108,40,11,"#fff");};
+  S("locoL",233,79,c=>loco(c,0));S("locoR",233,79,c=>loco(c,1));
+  S("loconose",66,58,c=>{B(c,0,0,66,40,"#c85a28");B(c,0,0,66,3,"#e27a44");B(c,0,14,66,8,"#ffd23f");E(c,33,11,9,9,"#5a2410");E(c,33,11,7.4,7.4,"#fff2c0");Tx(c,"No. 9",33,29,9,"#fff");for(const x of[8,58])E(c,x,8,3,3,"#ffe8a0");for(let i=0;i<8;i++)Pg(c,[i*8.25,36,i*8.25+8.25,36,i*8.25+4.1,40,i*8.25-4.1,40],i%2?"#ffd23f":"#1c1c22");Pg(c,[2,40,64,40,58,56,8,56],"#2a2a32");for(let i=0;i<7;i++)Ln(c,[33,41,10+i*7.7,55],"#6a6a76",1.4);},c=>{E(c,33,11,6.4,6.4,"#fff2c0");});
+  S("lococab",66,40,c=>{B(c,0,0,66,40,"#a8441c");B(c,0,0,66,4,"#7a2e10");for(const x of[5,36]){B(c,x,9,25,20,"#2a1a12");B(c,x+2,11,21,16,"#ffe8a0");}});
+  S("carside",240,84,c=>{B(c,0,0,240,78,"#6a4438");for(let i=0;i<18;i++){B(c,4+i*13.6,0,2,78,"#54342a");B(c,6+i*13.6,0,1,78,"#7c5446");}B(c,0,0,240,3,"#8a6252");B(c,92,4,58,72,"#7a5244");Ln(c,[92,4,150,76],"#5e3c30",2);Ln(c,[150,4,92,76],"#5e3c30",2);B(c,90,2,2,75,"#3c241c");B(c,150,2,2,75,"#3c241c");Tx(c,"CREEKSIDE",46,26,11,"#e8d8c0");Tx(c,"FREIGHT",46,40,11,"#e8d8c0");Tx(c,"CKSD 4471",196,60,9,"#c8b49c");B(c,0,74,240,10,"#22222a");});
+  S("carend",66,84,c=>{B(c,0,0,66,78,"#5e3c30");for(let i=0;i<7;i++)B(c,0,8+i*10,66,2,"#4a2e24");for(let i=0;i<9;i++)B(c,50,6+i*8,10,1.8,"#b0a898");B(c,50,4,1.6,70,"#b0a898");B(c,59,4,1.6,70,"#b0a898");B(c,0,74,66,10,"#22222a");});
+  S("tdark",8,8,c=>B(c,0,0,8,8,"#100d0e"));T("tunnel",c=>B(c,0,0,64,64,"#070607"),null,0);
+  for(const[k,q]of[["portalW",76],["portalE",60]])S(k,136,132,c=>{B(c,0,0,136,132,"#7c7670");for(let r=0;r<11;r++)for(let i=-1;i<7;i++){const x=i*24+(r%2)*12;B(c,x+1,r*12+1,22,10,["#8c867e","#827c74","#96908a","#787068"][(i*3+r*5+8)%4]);}
+    /* the ring of cut stones */for(let i=0;i<13;i++){const a=Math.PI+i*Math.PI/13,b=a+Math.PI/13-.03,f=(r,t)=>[q+Math.cos(t)*r,78+Math.sin(t)*r];Pg(c,[...f(49,a),...f(64,a),...f(64,b),...f(49,b)],i===6?"#d0cac0":i%2?"#aaa49a":"#b6b0a6");}
+    for(const s of[-1,1])for(let r=0;r<5;r++)B(c,s<0?q-64:q+50,78+r*11,14,10,r%2?"#aaa49a":"#b6b0a6");
+    B(c,0,0,136,6,"#b6b0a6");B(c,0,6,136,2,"#58524c");
+    /* years of smoke */const g=c.createRadialGradient(q,40,4,q,36,46);g.addColorStop(0,"rgba(20,16,16,.75)");g.addColorStop(1,"rgba(20,16,16,0)");c.fillStyle=g;c.fillRect(0,0,136,70);
+    c.save();c.globalCompositeOperation="destination-out";c.beginPath();c.moveTo(q-50,133);c.lineTo(q-50,78);c.arc(q,78,50,Math.PI,TAU);c.lineTo(q+50,133);c.closePath();c.fillStyle="#000";c.fill();c.restore();});
   for(const k of[0,1])S("railcar"+k,260,96,c=>{if(k){Rr(c,20,14,200,62,6,"#c85a28");B(c,20,48,200,8,"#ffd23f");Rr(c,176,2,40,40,4,"#a8441c");Rr(c,184,10,24,16,2,"#ffe8a0");Pg(c,[220,40,250,66,250,78,220,78],"#a8441c");Tx(c,"LANDIS CREEK RR",98,34,15,"#fff");}else{B(c,8,10,240,66,"#6a4438");for(let i=0;i<14;i++)B(c,12+i*17,10,2,66,"#54342a");B(c,100,14,52,58,"#7a5244");Tx(c,"CREEKSIDE FREIGHT",128,30,10,"#e8d8c0");}B(c,4,76,250,5,"#22222a");for(const x of[34,62,196,224]){E(c,x,84,10,10,"#1a1a20");E(c,x,84,4.4,4.4,"#7a828c");}});
   /* Landis. Owns the shop. Ball cap, hoodie, jeans, bald under there, enormous, likes cats */
   /* the cat on his shoulder: fur, ears, eyes, tail, tail tip */
@@ -1261,7 +1283,7 @@ R.world=function(lv,cam){
       if(gn<g){                                    /* lintel, door or roof edge */
         let b=Math.ceil(hor-(gn-eye)*S/tE-.5);if(b>yB)b=yB;
         if(b>yT){
-          const T=TX[ut[n]],top=isS?gn+1.6:99;
+          const T=TX[ut[n]],top=isS?(gn===lv.tun?4:gn+1.6):99;
           for(let y=yT;y<b;y++){
             const zz=eye+(hor-y-.5)*inv,o=(y*W+x)*3;
             if(zz>top){skyPx(o,x,y,su);continue;}
@@ -1327,6 +1349,14 @@ R.box=function(sp,b,o){
       const i=zi*3;fb[i]=r*(L[0]*m+e)/255*F+fg[0]*n;fb[i+1]=g*(L[1]*m+e)/255*F+fg[1]*n;fb[i+2]=bl*(L[2]*m+e)/255*F+fg[2]*n;zb[zi]=dn;}
     if(!flat&&eye>z1){const t0=Math.max(0,Math.ceil(hor+(eye-z1)*S/df-.5));for(let y=t0;y<ya;y++){const zi=y*W+x,d=(eye-z1)*S/(y+.5-hor);if(d<dn||d>df||zb[zi]<=d)continue;const i=zi*3;fb[i]=sc[0]*L[0]/255*F+fg[0]*n;fb[i+1]=sc[1]*L[1]/255*F+fg[1]*n;fb[i+2]=sc[2]*L[2]/255*F+fg[2]*n;zb[zi]=d;}}
   }
+};
+/* a real shadow: darkens the ground that is already there, with a soft edge */
+R.shade=function(x0,y0,x1,y1,k,soft=.3){
+  const c=this.cam,{W,H,fb,zb,S,hor,th,dx,dy}=this,px=c.x,py=c.y,eye=c.z;if(eye<.05)return;let sa=W,sb=-1,far=0,behind=0;
+  for(const x of[x0,x1])for(const y of[y0,y1]){const q=this.project(x,y,0);if(!q){behind++;continue;}sa=Math.min(sa,q.x);sb=Math.max(sb,q.x);far=Math.max(far,q.d);}
+  if(behind===4)return;if(behind){sa=0;sb=W-1;}if(far>30)return;sa=Math.max(0,Math.floor(sa));sb=Math.min(W-1,Math.ceil(sb));
+  for(let y=Math.max(0,Math.floor(hor+eye*S/Math.max(far,.1)-1));y<H;y++){const v=y+.5-hor;if(v<=0)continue;const d=eye*S/v;
+    for(let x=sa;x<=sb;x++){const zi=y*W+x;if(Math.abs(zb[zi]-d)>.02+d*.012)continue;const q=2*(x+.5)/W-1,X=px+(dx-dy*th*q)*d,Y=py+(dy+dx*th*q)*d,m=Math.min(X-x0,x1-X,Y-y0,y1-Y);if(m<=0)continue;const f=1-k*Math.min(1,m/soft),i=zi*3;fb[i]*=f;fb[i+1]*=f;fb[i+2]*=f;}}
 };
 /* a truly round tire, axle along y: solved per dot, so it is a circle from the side and has tread from the front */
 R.wheel=function(cx,cz,r,y0,y1){
@@ -1493,7 +1523,7 @@ class Level{
 const pick3=(r,a)=>a[Math.min(a.length-1,r*a.length|0)];
 function bld(L,x0,y0,x1,y1,w,o){L.each(x0,y0,x1,y1,i=>{L.solid[i]=1;L.fl[i]=4;L.ce[i]=9;L.sky[i]=1;L.kind[i]=0;L.wt[i]=L.ut[i]=Art.id[w];L.ft[i]=Art.id.roof;});if(o)L.room(x0+1,y0+1,x1-1,y1-1,o);L.each(x0,y0,x1,y1,(i,x,y)=>{if(x===x0||x===x1||y===y0||y===y1)L.wt[i]=L.ut[i]=Art.id[w];});}
 function town(L){
-  L.room(2,2,57,43,{sky:1,ft:"asphalt",w:"brickdk"});L.floor(2,2,57,2,"rail0");L.floor(2,3,57,3,"rail1");L.floor(2,4,57,4,"rail2");L.floor(2,5,57,7,"gravel");L.floor(2,12,57,12,"grass");
+  L.room(2,2,57,43,{sky:1,ft:"asphalt",w:"brickdk"});/* a railroad has to come from somewhere: a tunnel at each end */L.tun=Math.fround(2.9);for(const x of[1,58]){L.room(x,2,x,4,{c:2.9,ct:"tunnel"});L.each(x===1?0:59,2,x===1?0:59,4,i=>{L.wt[i]=L.ut[i]=Art.id.tunnel;});}L.floor(1,2,58,2,"rail0");L.floor(1,3,58,3,"rail1");L.floor(1,4,58,4,"rail2");L.floor(2,5,57,7,"gravel");L.floor(2,12,57,12,"grass");
   L.each(2,8,57,11,(i,x)=>{if(x>=29&&x<=31){L.ft[i]=Art.id.wood;return;}L.kind[i]=4;L.fl[i]=-.45;L.ft[i]=Art.id.water;L.wt[i]=Art.id.dirt;L.cvx[i]=1.2;});
   /* the shop */
   bld(L,4,26,17,39,"brickdk",{c:3.2,w:"lockers",ft:"tile"});L.door(17,32);L.lamp(8,30,[1,.85,.6],7);L.lamp(13,35,[1,.85,.6],7);L.block(16,28,16,30,1.8,"rack","wood");L.block(15,28,15,28,.9,"crate");L.tex(17,30,"sign0");L.tex(17,35,"window");L.tex(10,26,"neon");
@@ -1515,7 +1545,8 @@ function town(L){
   L.block(25,23,26,24,.85,"truck","roof");L.block(38,25,39,26,.85,"truck","roof");for(const[x,y]of[[21,22],[33,28],[42,20],[12,22],[46,41],[28,38]])L.light(x,y,[.9,.8,.6],6);
 }
 function townTick(L,dt){{const p=G.p;if(!p.dead&&!(L.litT<.5)&&hyp(p.x-5.7,p.y-34.4)<1.9&&p.hp<p.max){p.hp=Math.min(p.max,p.hp+dt*4);if(!L.warm){L.warm=1;G.note("Ahh. The heater. Your fluff is warming up.","#ffb060");}}}if(Math.random()<dt*7&&G.p.x<12&&G.p.y>32){G.part(rnd(6.6,9.4),rnd(36.9,37.8),rnd(.45,.9),rnd(-.1,.1),rnd(-.1,.1),rnd(.2,.5),1.3,[.75,.78,.15],.03,0);G.part(rnd(7,9),37.2,rnd(.8,1.3),rnd(-1,1),rnd(-.5,.5),rnd(-.3,.3),.5,[.02,.02,.02],.025,0);}if(Math.random()<dt*5){const p=G.p;if(p.x>20&&p.x<40&&p.y>28&&p.y<37)G.part(rnd(24,37),rnd(31.2,34.8),rnd(.2,2.4),rnd(-.4,.4),rnd(-.4,.4),rnd(-.6,.2),1.2,[.8,.95,1.15],.07,.6);}}
-function townDraw(L){const f=Math.floor(G.time*9)&1;for(const[x,y]of[[25.5,31.3],[25.5,34.6],[29,31.3],[33,34.6],[33,31.3],[36,34.6]])R.sprite(Art.sp["brush"+f],x,y,0,2.3,{});G.trainDraw(L);regularsDraw(L);}
+function townDraw(L){const f=Math.floor(G.time*9)&1;for(const[x,y]of[[25.5,31.3],[25.5,34.6],[29,31.3],[33,34.6],[33,31.3],[36,34.6]])R.sprite(Art.sp["brush"+f],x,y,0,2.3,{});tunnels(L);G.trainDraw(L);regularsDraw(L);}
+function tunnels(L){const o={cap:1},f=(s,x0,x1,y0,y1,z1,face)=>R.box(Art.sp[s],{x0,x1,y0,y1,z0:0,z1,face,flat:1,side:[0,0,0]},o);for(const x of[1,58]){R.shade(x-.1,1.9,x+1.05,5.1,.8,.05);f("tdark",x,x+1,2.02,2.02,2.9,2);f("tdark",x,x+1,4.98,4.98,2.9,3);}f("portalW",2.02,2.02,2,5.4,3.3,0);f("portalE",57.98,57.98,2,5.4,3.3,1);}
 
 const Levels=[
 /* ------------------------------------------------------------ 1 */
@@ -2440,11 +2471,11 @@ const drawVan=e=>{const b=e.bx||furnish(e),x=b.x0,y0=b.y0,y1=b.y1,W=[226,234,238
   p=(s,q)=>R.box(Art.sp[s],{flat:1,side:W,...q},o);
   /* open underneath: a shadow on the gravel, four tires, two axles, and the belly well up off the ground */
   const lo=(a,c,g,h,z,d,k)=>R.box(Art.sp.vanL,{x0:x+a,x1:x+c,y0:g,y1:h,z0:z,z1:d,face:9,side:k},o);
-  lo(.1,3.2,y0+.05,y1-.05,0,.008,[62,57,58]);lo(.1,3.2,y0+.1,y1-.1,.27,.33,D);
+  R.shade(x-.25,y0-.25,x+3.55,y1+.25,.62,.45);lo(.1,3.2,y0+.1,y1-.1,.27,.33,D);
   for(const w of[.6,2.72]){lo(w-.04,w+.04,y0+.2,y1-.2,.26,.34,[84,90,98]);for(const s of[y0-.03,y1-.22])R.wheel(x+w,.32,.32,s,s+.25);}
   bx(0,.3,2.4,1.95,W);bx(2.4,.3,2.95,1.65,W);bx(2.95,.3,3.3,1.05,W);
   p("vanL",{x0:x,x1:x+3.3,y0:y1+.01,y1:y1+.01,z0:0,z1:1.95,face:2});p("vanR",{x0:x,x1:x+3.3,y0:y0-.01,y1:y0-.01,z0:0,z1:1.95,face:3});
-  p("vanhood",{x0:x+3.31,x1:x+3.31,y0,y1,z0:.15,z1:1.05,face:0});p("vanglass",{x0:x+2.96,x1:x+2.96,y0,y1,z0:1.05,z1:1.65,face:0});p("vanback",{x0:x-.01,x1:x-.01,y0,y1,z0:0,z1:1.95,face:1});};
+  p("vanhood",{x0:x+3.31,x1:x+3.31,y0,y1,z0:.15,z1:1.05,face:0});p("vantop",{x0:x+2.41,x1:x+2.41,y0,y1,z0:1.65,z1:1.95,face:0});p("vanglass",{x0:x+2.96,x1:x+2.96,y0,y1,z0:1.05,z1:1.65,face:0});p("vanback",{x0:x-.01,x1:x-.01,y0,y1,z0:0,z1:1.95,face:1});};
 const drawFurn=e=>e.t==="van"?drawVan(e):R.box(Art.sp[e.t],e.bx||furnish(e),FURN[e.t].o);
 /* things you can walk up to and use: the Sheriff's cooler, the minifridge, and the little memorial */
 const FRIDGE=["Mustard. Three kinds. That's the whole top shelf.","One pickle in a very large jar. It has been there a while.","A can of tuna with a sticky note: FOR WILLY. SHE KNOWS WHY.","It hums. It's a good hum.","A note from Landis: I KNOW HOW MANY SANDWICHES THERE WERE."];
@@ -2667,7 +2698,7 @@ if(this.lv.onKO)this.lv.onKO(e,o);const pts=Math.round(D.score*(1+Math.min(9,thi
     p.vz-=(this.mods.moon?5.2:11)*dt;let nz=p.z+p.vz*dt;
     if(nz+p.h>c&&p.vz>0){nz=c-p.h;p.vz=0;}
     if(nz<=f){
-      if(!p.ground&&p.vz<-2){p.land=.16;Snd.play("land");if(L.smash&&p.vz<-4)L.smash(p.x,p.y,.7,1);if(p.flop)this.flop();if(this.pk.quake&&p.vz<-3){this.ring(p.x,p.y,nz+.05,1.9,[1.3,.9,.4]);this.shake=Math.max(this.shake,.18);Snd.play("stomp");for(const e of this.ents)if(e.foe&&!e.dead&&!e.sleep&&hyp(e.x-p.x,e.y-p.y)<2.2&&Math.abs(e.z-p.z)<1.4)this.hurt(e,26*this.pk.quake,{me:1,stun:.5,word:"THUD!"});}}
+      if(!p.ground&&p.vz<-2){p.land=.16;if(L.kind[L.i(p.x,p.y)]!==4)Snd.play("land");if(L.smash&&p.vz<-4)L.smash(p.x,p.y,.7,1);if(p.flop)this.flop();if(this.pk.quake&&p.vz<-3){this.ring(p.x,p.y,nz+.05,1.9,[1.3,.9,.4]);this.shake=Math.max(this.shake,.18);Snd.play("stomp");for(const e of this.ents)if(e.foe&&!e.dead&&!e.sleep&&hyp(e.x-p.x,e.y-p.y)<2.2&&Math.abs(e.z-p.z)<1.4)this.hurt(e,26*this.pk.quake,{me:1,stun:.5,word:"THUD!"});}}
       nz=f;p.vz=0;p.ground=true;p.bounce=0;
     }else if(p.ground&&nz-f<.34&&p.vz<=0){nz=f;p.vz=0;}
     else p.ground=false;
@@ -2676,7 +2707,7 @@ if(this.lv.onKO)this.lv.onKO(e,o);const pts=Math.round(D.score*(1+Math.min(9,thi
     if(p.ground)p.bob+=hyp(p.vx,p.vy)*dt;
     /* hot floor */
     if(L.kind[here]===1&&!this.pk.boots&&p.z<L.fl[here]+.08){p.burn=(p.burn||0)-dt;if(p.burn<=0){p.burn=.3;this.hurtP(9);Snd.play("fire");this.sparks(p.x,p.y,p.z+.1,8);p.vz=3.4;p.ground=false;p.bounce=1;}}
-    if(L.kind[here]===4&&p.ground){if(!p.wet){p.wet=1;Snd.play("splash");for(let i=0;i<12;i++)this.part(p.x,p.y,p.z+.2,rnd(-1.5,1.5),rnd(-1.5,1.5),rnd(1,2.6),.5,[.5,.8,1.2],.04,9);if(p.stink>0){p.stink=.01;}}else if(Math.random()<dt*10)this.part(p.x+rnd(-.3,.3),p.y+rnd(-.3,.3),p.z+.1,.8,0,rnd(.3,1),.35,[.5,.8,1.2],.03,7);}else if(p.ground)p.wet=0;
+    if(L.kind[here]===4&&p.ground&&p.z<L.fl[here]+.08){if(!p.wet){p.wet=1;Snd.play("splash");for(let i=0;i<12;i++)this.part(p.x,p.y,p.z+.2,rnd(-1.5,1.5),rnd(-1.5,1.5),rnd(1,2.6),.5,[.5,.8,1.2],.04,9);if(p.stink>0){p.stink=.01;}}else if(Math.random()<dt*10)this.part(p.x+rnd(-.3,.3),p.y+rnd(-.3,.3),p.z+.1,.8,0,rnd(.3,1),.35,[.5,.8,1.2],.03,7);}else if(p.ground)p.wet=0;
     if(L.kind[here]===5&&p.ground&&!p.burrow){this.dirty(24*dt);if(Math.random()<dt*9){this.part(p.x+rnd(-.2,.2),p.y+rnd(-.2,.2),p.z+.05,rnd(-.6,.6),rnd(-.6,.6),rnd(.5,1.4),.4,[.12,.1,.08],.05,9);}if(this.cat==="fatty"&&(p.sqT=(p.sqT||0)-dt)<0){p.sqT=.45;Snd.play("drip");}}
     if(L.kind[here]===3&&!this.pk.boots&&p.z<L.fl[here]+.08&&!p.burrow){p.burn=(p.burn||0)-dt;if(p.burn<=0){p.burn=.35;this.hurtP(6);Snd.play("sizzle");for(let i=0;i<5;i++)this.part(p.x+rnd(-.2,.2),p.y+rnd(-.2,.2),p.z,0,0,rnd(.6,1.6),.4,[.5,1.4,.3],.05,0);}}
     /* pouncing on heads */
@@ -3195,7 +3226,12 @@ if(this.lv.onKO)this.lv.onKO(e,o);const pts=Math.round(D.score*(1+Math.min(9,thi
     if(!p.dead&&inn(p)&&!T.hit.has(p)){T.hit.add(p);this.hurtP(30,p.x-1,y);p.vy=7;p.vx=6;p.vz=4;p.ground=false;p.bounce=1;this.note("CHOO CHOO","#ff8a50");Snd.play("boom");}
     for(const e of this.ents)if(e.foe&&!e.dead&&!e.sleep&&!T.hit.has(e)&&inn(e)&&!e.D.run){T.hit.add(e);this.hurt(e,e.boss?230:999,{me:1,kind:"train",kx:9,ky:5,stun:1,word:"CHOO CHOO!"});this.shake=.6;Snd.play("boom",e.x,e.y);}
     if(T.x>L.w+len){T.on=0;T.t=every;}},
-  trainDraw(L,y=3.5){const T=L.tr;if(!T||!T.on)return;for(let k=0;k<5;k++){const x=T.x-k*6;if(x>-5&&x<L.w+5)R.sprite(Art.sp["railcar"+(k?0:1)],x,y,0,2.25,{glow:.05});}},
+  trainDraw(L,y=3.5){const T=L.tr;if(!T||!T.on)return;const o={cap:1.05},c=R.cam,a=y-.75,b=y+.75,BR=[106,68,56],OR=[200,90,40],DK=[34,34,42],E=L.w+3;
+    const bx=(x0,x1,y0,y1,z0,z1,k)=>{if(x1>.5&&x0<L.w-.5)R.box(Art.sp.tdark,{x0,x1,y0,y1,z0,z1,face:9,side:k},o);},fl=(s,x0,x1,y0,y1,z0,z1,face)=>{if(x1>.5&&x0<L.w-.5&&(face===2?c.y>y1:face===3?c.y<y0:face===0?c.x>x1:c.x<x0))R.box(Art.sp[s],{x0,x1,y0,y1,z0,z1,face,flat:1,side:BR},o);};
+    for(let k=0;k<5;k++){const x=T.x-k*6;if(x<-3||x>E+3)continue;const f=x-2.75;R.shade(f-.2,a-.3,x+2.75,b+.3,.6,.4);
+      for(const w of[-2.1,-1.4,1.3,2])for(const s of[a+.1,b-.26])if(x+w>.8&&x+w<L.w-.8)R.wheel(x+w,.3,.3,s,s+.16);bx(f+.3,x+2.3,a+.35,b-.35,.3,.5,DK);if(k)bx(x+2.7,x+3.3,y-.09,y+.09,.5,.66,DK);
+      if(!k){bx(f,f+3.82,a,b,.45,1.7,OR);bx(f+3.8,f+4.7,a,b,.45,2.25,[168,68,28]);bx(f+4.7,f+5.3,a,b,.45,1.34,OR);fl("locoL",f,f+5.3,b+.01,b+.01,.45,2.25,2);fl("locoR",f,f+5.3,a-.01,a-.01,.45,2.25,3);fl("loconose",f+5.31,f+5.31,a,b,.08,1.34,0);fl("lococab",f+4.71,f+4.71,a,b,1.34,2.25,0);}
+      else{bx(f,x+2.7,a,b,.4,2.25,BR);fl("carside",f,x+2.7,b+.01,b+.01,.36,2.25,2);fl("carside",f,x+2.7,a-.01,a-.01,.36,2.25,3);fl("carend",f-.01,f-.01,a,b,.36,2.25,1);fl("carend",x+2.71,x+2.71,a,b,.36,2.25,0);}}},
   /* everybody who follows you gets their own spot: a loose fan beside and behind you, pulled in where there are walls */
   spots(){const p=this.p,L=this.lv,A=this.ents.filter(q=>q.ally&&!q.gone),h=this.palA===undefined?p.a:this.palA,ok={},at=k=>{if(ok[k]!==undefined)return ok[k];const n=k%12,ring=k/12|0,a=h+[2.45,-2.45,1.6,-1.6,3.14,2,-2,2.8,-2.8,1.1,-1.1,0][n],r=[1.8,2.8,3.8,1.1][ring];
       for(let d=.25;;d=Math.min(r,d+.25)){const x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d,i=L.i(x,y);if(L.kind[i]||L.solid[i]||!this.fits(x,y,.26,p.z,.6,.5))return ok[k]=null;if(d>=r)return ok[k]=[x,y];}},got=[];
