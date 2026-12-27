@@ -28,10 +28,10 @@ button:disabled{opacity:.42;cursor:default;transform:none}
 #score b{color:var(--hot)}#combo{color:var(--cool);min-height:1.4em}
 #mid{position:absolute;left:0;right:0;top:15%;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;padding:0 16px}
 #ban b{display:block;font-size:clamp(24px,5.4vw,52px);line-height:1.05;color:var(--hot);text-shadow:0 0 10px var(--orange),0 0 30px var(--red),0 2px 0 #000}
-#radio{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(112px + env(safe-area-inset-bottom));width:min(620px,86vw);text-align:center;background:rgba(13,10,9,.72);padding:7px 12px}
+#radio{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--bh,96px) + 18px + env(safe-area-inset-bottom));width:min(620px,86vw);text-align:center;background:rgba(13,10,9,.72);padding:7px 12px}
 #radio b{color:var(--orange)}
-#note{position:absolute;left:0;right:0;top:60%;text-align:center;font-weight:bold;font-size:18px}
-#hint{position:absolute;left:0;right:0;top:67%;text-align:center;color:var(--cool);font-weight:bold}
+#note{position:absolute;left:0;right:0;top:min(60%,calc(100% - var(--up,0px) - 62px));text-align:center;font-weight:bold;font-size:18px}
+#hint{position:absolute;left:0;right:0;top:min(67%,calc(100% - var(--up,0px) - 32px));text-align:center;color:var(--cool);font-weight:bold}
 #tip{color:var(--cool);background:rgba(13,10,9,.72);padding:6px 12px;max-width:560px}
 #objT{white-space:pre-line}#jm{width:min(300px,56vw)}#jm b{color:var(--ink);font-size:14px}#jm i{display:block;height:10px;background:#241914;border:2px solid #000}#jm i::before{content:"";display:block;height:100%;width:calc(var(--v)*1%);background:var(--c)}
 #boss{width:min(560px,82vw)}#boss b{color:var(--red)}#boss i{display:block;height:12px;background:#2a100c;border:2px solid #000}#boss i::before{content:"";display:block;height:100%;width:calc(var(--v)*1%);background:repeating-linear-gradient(90deg,var(--red) 0 8px,#d83a20 8px 10px)}
@@ -66,7 +66,7 @@ button:disabled{opacity:.42;cursor:default;transform:none}
 .tbar{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(62px + env(safe-area-inset-top));display:flex;gap:8px}.tbar .tb{position:static;width:44px;height:44px;font-size:13px}
 .touch #bar{gap:14px;padding:5px 12px}.touch #bar .big{font-size:19px}.touch #slots{display:none}.touch #hud{font-size:13px}
 .touch #radio{bottom:auto;top:30%}
-@media(orientation:portrait){.touch #bar{bottom:calc(228px + env(safe-area-inset-bottom))}.touch #radio{top:26%}.touch #note{top:50%}.touch #jm{margin-top:52px}.touch #tip{margin-top:44px}.touch #jm:not([hidden])+#tip{margin-top:0}.touch #hint{top:55%}#tUse{right:calc(112px + env(safe-area-inset-right));bottom:calc(172px + env(safe-area-inset-bottom));width:60px;height:60px}#tSkill{bottom:calc(136px + env(safe-area-inset-bottom))}}
+@media(orientation:portrait){.touch #bar{bottom:calc(228px + env(safe-area-inset-bottom))}.touch #radio{top:max(26%,var(--tb,0px))}.touch #note{top:50%}.touch #jm{margin-top:52px}.touch #tip{margin-top:44px}.touch #jm:not([hidden])+#tip{margin-top:0}.touch #hint{top:55%}#tUse{right:calc(112px + env(safe-area-inset-right));bottom:calc(172px + env(safe-area-inset-bottom));width:60px;height:60px}#tSkill{bottom:calc(136px + env(safe-area-inset-bottom))}}
 
 .ck{width:24px;height:24px;accent-color:var(--orange)}
 #gus{display:flex;gap:16px;align-items:center;background:#1a1310;border:3px solid var(--line);padding:10px 14px;margin-top:14px;max-width:620px}#gus pre{font-size:4.6px;line-height:1;font-weight:bold;flex:none}#gus pre>span{display:inline-block}#gus b{color:var(--hot)}#gus p{margin:4px 0 0}
@@ -107,7 +107,7 @@ label.sl{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-i
 kbd{background:#2a1d17;padding:2px 7px;color:var(--hot);font:inherit}
 .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:7px 20px;max-width:760px}
 @media(max-width:620px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.cats .card{padding:7px}.card b{font-size:15px}.card small{font-size:13px}.card .st{display:none}#title{background:rgba(13,10,9,.84)}#score,#obj{font-size:13px}}
-@media(max-height:420px){#bar{padding:3px 12px}.touch #radio{top:auto;bottom:calc(76px + env(safe-area-inset-bottom));width:min(400px,46vw)}#mid{top:7%}#note{top:50%}#hint{top:57%}#ban b{font-size:28px}#title h3{margin:8px 0 5px}#title p{margin:4px 0}#title{padding-top:10px}#title p{max-width:none}.cats{max-width:none;grid-template-columns:repeat(7,minmax(0,1fr))}.cats .card{padding:6px}.card pre{font-size:3.4px}.card small{display:none}#title .row{margin:9px 0}}
+@media(max-height:420px){#bar{padding:3px 12px}.touch #radio{top:auto;bottom:calc(var(--bh,58px) + 18px + env(safe-area-inset-bottom));left:calc(158px + env(safe-area-inset-left));right:calc(288px + env(safe-area-inset-right));width:auto;transform:none}#mid{top:7%}#note{top:min(50%,calc(100% - var(--up,0px) - 62px))}#hint{top:min(57%,calc(100% - var(--up,0px) - 32px))}#ban b{font-size:28px}#title h3{margin:8px 0 5px}#title p{margin:4px 0}#title{padding-top:10px}#title p{max-width:none}.cats{max-width:none;grid-template-columns:repeat(7,minmax(0,1fr))}.cats .card{padding:6px}.card pre{font-size:3.4px}.card small{display:none}#title .row{margin:9px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -4680,7 +4680,11 @@ Art.more.push((T,S)=>{
   /* a groundhog walking the rail, and one flexing on it */
   for(const k of[0,1])S("mtuf"+k,76,64,c=>{const s=k?4:-4;Ln(c,[14,40,4,46+s*.5],"#5c3c1e",9);E(c,36,36,24,15,"#8a5a34");E(c,34,41,15,8,"#c9a071");for(const[x,d]of[[20,s],[30,-s],[46,s],[54,-s]])Ln(c,[x,46,x+d*.6,58],"#6b4826",6);E(c,58,25,13,12,"#8a5a34");E(c,51,14,4.4,4.4,"#6b4826");E(c,66,28,6,5,"#c9a071");E(c,71,25.6,2.4,2,"#1c120a");E(c,61,22,2.2,2.4,"#120c08");Ln(c,[56,17,65,19.6],"#4a2c14",2.4);B(c,65,31,2.6,4.4,"#fff");Pg(c,[47,33,66,37,58,42],"#d8342a");E(c,53,35.6,1.2,1.2,"#fff");});
   S("tracksp",60,24,c=>{for(const y of[3,15])for(let x=0;x<60;x+=6)B(c,x,y,4,6,"#3a2c1c");});
-  T("treadg",c=>{B(c,0,0,64,64,"#4a7a34");for(let i=0;i<120;i++)B(c,i*37%64,i*53%64,2,4,i%2?"#3a6428":"#5a8e40");for(const x of[10,40]){B(c,x,0,15,64,"#5a4228");for(let y=0;y<64;y+=8){Pg(c,[x,y,x+7,y+4,x+7,y+7,x,y+3],"#3a2816");Pg(c,[x+15,y,x+8,y+4,x+8,y+7,x+15,y+3],"#3a2816");}}},null,6);
+  /* one muddy tire track per square: straight up, straight across, and a turn */
+  {const lawn=c=>{B(c,0,0,64,64,"#4a7a34");for(let i=0;i<120;i++)B(c,i*37%64,i*53%64,2,4,i%2?"#3a6428":"#5a8e40");},M="#5a4228",D="#3a2816";
+  T("treadv",c=>{lawn(c);B(c,20,0,24,64,M);for(let y=0;y<64;y+=8){Pg(c,[20,y,31,y+4,31,y+7,20,y+3],D);Pg(c,[44,y,33,y+4,33,y+7,44,y+3],D);}},null,6);
+  T("treadh",c=>{lawn(c);B(c,0,20,64,24,M);for(let x=0;x<64;x+=8){Pg(c,[x,20,x+4,31,x+7,31,x+3,20],D);Pg(c,[x,44,x+4,33,x+7,33,x+3,44],D);}},null,6);
+  T("treadc",c=>{lawn(c);c.strokeStyle=M;c.lineWidth=24;c.lineCap="butt";c.beginPath();c.arc(64,0,32,Math.PI/2,Math.PI);c.stroke();for(let i=0;i<7;i++){const a=Math.PI/2+(i+.5)*Math.PI/14,u=Math.cos(a),v=Math.sin(a);Ln(c,[64+u*22,v*22,64+u*42,v*42],D,3);}},null,6);}
   /* fence patch signs */
   S("grassign",110,96,c=>{for(const x of[24,82])B(c,x,56,5,40,"#6a4a2a");Rr(c,3,3,104,58,4,"#f4f4ea");Rr(c,3,3,104,58,4,"#2a7a3a");B(c,7,7,96,50,"#f8f8f0");Tx(c,"NEW GRASS",55,20,15,"#1e5a2a");Tx(c,"USE THE",55,36,12,"#222");Tx(c,"DRIVEWAY",55,49,13,"#b0281c");});
 });
@@ -4711,7 +4715,8 @@ const regulars=L=>{
     tickX(e,dt){if(e.ps==="go"){if(stroll(e,19.6,39.4,2.2,dt)){e.ps="wait";e.wait=0;}}else if(e.ps==="wait"&&(e.wait+=dt)>75){e.ps="back";}else if(e.ps==="back"&&stroll(e,18.55,35.4,1.2,dt))e.ps="pee";if(e.ps==="pee"&&Math.random()<dt*3)Snd.play("drip",e.x,e.y);return true;}});
   L.pud=[18.32,35.4];
   /* the backyard: grass somebody just planted, and tire tracks somebody just made */
-  L.floor(2,40,17,43,"grass");L.each(11,40,11,43,i=>L.ft[i]=Art.id.treadg);L.each(14,40,14,43,i=>L.ft[i]=Art.id.treadg);L.add("grassign",16.4,41.2,{face:0,name:"the sign",who:"SIGN",lines:["NEW GRASS. USE THE DRIVEWAY.","Somebody drove right past this sign. Over the grass. Twice."]});
+  L.floor(2,40,17,43,"grass");L.floor(2,26,3,43,"grass");/* around the side of the shop, across the new lawn, and out the other end */
+  L.floor(2,26,2,40,"treadv");L.floor(3,26,3,39,"treadv");L.floor(3,41,17,41,"treadh");L.floor(4,40,17,40,"treadh");L.floor(2,41,2,41,"treadc");L.floor(3,40,3,40,"treadc");L.add("grassign",16.5,42.7,{face:0,name:"the sign",who:"SIGN",lines:["NEW GRASS. USE THE DRIVEWAY.","Somebody drove right past this sign. Over the grass. Twice."]});
   L.block(4,42,5,43,1.1,"dump","dumptop");
   L.add("nbr",6.5,42.5,{draw:(e,t)=>spr((e.n?"digr_si":Math.sin(t*2)>.2?"digr_dig":"digr_wall"),e.x,e.y,0,1.62),act:()=>"Talk to the guy at the dumpster",on:e=>{e.n=(e.n||0)+1;Snd.play("low");if(e.n===2){G.addScrap(12);Snd.play("scrap");G.say("GUY AT THE DUMPSTER","Here, I can't use these. Bunch of good metal in there. You people throw out GOOD METAL.");return;}G.say("GUY AT THE DUMPSTER",["Oh! Hey, cat. I'm just looking. I put it all back when I'm done. Mostly.","","Found a lamp. Lamp's PERFECT. Who throws out a lamp?","You ever open a bag and just go, nope? Nope."][Math.min(e.n-1,3)]);}});
   /* the can guy: out here every day, rain or shine, making his money */
@@ -5246,5 +5251,7 @@ UI.btns=function(){$("tFire").style.opacity=1;UI.meter(null);$("hp").children[0]
 UI.bottles=function(){const h=bottles(),q=Art.sp.bshelf,c=document.createElement("canvas");c.width=q.w;c.height=q.h;const x=c.getContext("2d"),im=x.createImageData(q.w,q.h);for(let k=0;k<q.w*q.h*4;k++)im.data[k]=(k&3)===3?(q.d[k]?255:0):q.d[k];x.putImageData(im,0,0);
   return`<h3>Bottle shelf: ${h.length} of ${BOTTLES.length}</h3><img class="bsh" alt="A shelf with ${h.length} bottles on it" src="${c.toDataURL()}"><p class="dim">${h.length>=BOTTLES.length?"Every last one. Landis dusts them on Sundays.":`${h.length?"Found: "+BOTTLES.filter(b=>h.includes(b.k)).map(b=>b.n).join(", ")+". ":""}There's one hidden in each of twelve levels, and people drop them outside the shop.`}</p>`;};
 
+/* the message box sits on top of the bottom bar, however tall the bar is */
+{const b=document.getElementById("bar"),q=document.getElementById("radio"),tp=document.getElementById("tip"),st=document.documentElement.style,f=()=>{const h=b.offsetHeight||96;st.setProperty("--bh",h+"px");/* and the hint and note sit on top of the message */st.setProperty("--up",(q.offsetHeight&&(!document.body.classList.contains("touch")||innerHeight<=420)?h+26+q.offsetHeight:0)+"px");st.setProperty("--tb",tp.offsetHeight?tp.getBoundingClientRect().bottom+8+"px":"0px");};if(window.ResizeObserver){const o=new ResizeObserver(f);o.observe(b);o.observe(q);o.observe(tp);}addEventListener("resize",f);}
 boot();
 </script></body></html>
