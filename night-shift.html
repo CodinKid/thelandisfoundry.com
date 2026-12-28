@@ -2816,7 +2816,7 @@ if(this.lv.onKO)this.lv.onKO(e,o);const pts=Math.round(D.score*(1+Math.min(9,thi
   /* five shakes, then a treat. Those are the rules */
   paw(e){if(e.paid){this.note(this.cat==="fatty"?"Ray is all out of treats.":"Fatty is resting his paw.","#7dffea");return;}
     if(e.shT>this.time)return;e.shT=this.time+.35;e.shk=.4;this.p.shk=.4;e.n=(e.n||0)+1;this.shakeN=e.n;Snd.play("shake");this.word(e.x,e.y,e.z+1.15,`SHAKE ${e.n}!`,[255,190,210],.7);
-    if(e.n>=5){e.paid=1;this.badge("paw");Snd.play("purr");if(this.cat==="fatty"){this.say("RAY","Five shakes. Deal's a deal. Here's your treat, big fella.");const t=this.spawn("treat",e.x,e.y,{});t.z=e.z+.7;t.toss=1;t.vz=2;const a=Math.atan2(this.p.y-e.y,this.p.x-e.x);t.vx=Math.cos(a)*1.6;t.vy=Math.sin(a)*1.6;}
+    if(e.n>=5){e.paid=1;this.badge("paw");Snd.play("purr");e.prT=this.time+2.4;if(this.cat==="fatty"){this.say("RAY","Five shakes. Deal's a deal. Here's your treat, big fella.");const t=this.spawn("treat",e.x,e.y,{});t.z=e.z+.7;t.toss=1;t.vz=2;const a=Math.atan2(this.p.y-e.y,this.p.x-e.x);t.vx=Math.cos(a)*1.6;t.vy=Math.sin(a)*1.6;}
       else{Snd.play("crunch");this.later.push([.5,()=>{this.word(e.x,e.y,e.z+1.2,"CRUNCH CRUNCH",[255,210,140],1.4);e.roll=6;Snd.play("crunch");}]);this.say("FATTY","*takes the treat very gently, then rolls over in case there are more*");const p=this.p;p.max+=5;p.hp=p.max;for(const k in p.thr)if(k!=="big")p.thr[k]=Math.min(6,p.thr[k]+1);this.note("You gave Fatty a treat. +5 max fluff, and good luck","#ff9ac8");}}},
   /* timers for everything that can be wrong with you */
   ails(dt){const p=this.p,L=this.lv;
@@ -3436,7 +3436,7 @@ if(this.lv.onKO)this.lv.onKO(e,o);const pts=Math.round(D.score*(1+Math.min(9,thi
         const sp=S[base+"_"+pose]||S[base+"_w0"];R.sprite(sp,e.x,e.y,z,h*(sp.h===72&&base==="dog"?1:1),o);if(L.snow&&e.t==="dog"&&e.st!=="ko")R.sprite(S.antler,e.x,e.y,z+h*.84,.3,{near:.02});
         if(e.stun>.4)for(let i=0;i<3;i++){const a=t*6+i*TAU/3;R.sprite(S.star,e.x+Math.cos(a)*.3,e.y+Math.sin(a)*.3,e.z+h+.02,.14,{near:.3});}
       }else if(e.t==="turret"){const h=1.5;R.sprite(e.at>0?S.arcbot_at:S.arcbot_w0,e.x,e.y,e.z,h,{tint:e.life<3&&Math.floor(t*8)&1?[1,1,1]:[.55,1.25,.75]});}
-      else if(e.t==="npcF"){if(e.shk>0)e.shk-=1/60;if(e.roll>0)e.roll-=1/60;const r=e.roll>0||(!e.n&&Math.sin(t*.45+e.x)>.35&&hyp(e.x-p.x,e.y-p.y)>1.9);R.sprite(r?S.fatty_roll:e.n&&!e.paid||e.shk>0||hyp(e.x-p.x,e.y-p.y)<1.9&&!e.paid?S.fatty_paw:S.fatty_si,e.x,e.y,e.z+(e.shk>0?Math.abs(Math.sin(e.shk*20))*.05:0),r?.72:1.05,{glow:.08});}
+      else if(e.t==="npcF"){if(e.shk>0)e.shk-=1/60;if(e.roll>0)e.roll-=1/60;const r=e.roll>0||(!e.n&&Math.sin(t*.45+e.x)>.35&&hyp(e.x-p.x,e.y-p.y)>1.9);if(r&&hyp(e.x-p.x,e.y-p.y)<7&&!(e.prT>t)){e.prT=t+2.4;Snd.play("purr",e.x,e.y);}R.sprite(r?S.fatty_roll:e.n&&!e.paid||e.shk>0||hyp(e.x-p.x,e.y-p.y)<1.9&&!e.paid?S.fatty_paw:S.fatty_si,e.x,e.y,e.z+(e.shk>0?Math.abs(Math.sin(e.shk*20))*.05:0),r?.72:1.05,{glow:.08});}
       else if(e.t==="cage"){if(e.rat>0)e.rat-=1/60;const j=e.rat>0?Math.sin(t*60)*.03:0;if(e.c)R.sprite(S[e.c+"_si"],e.x,e.y,e.z+.06,.72,{glow:.08});R.sprite(S.cage,e.x+j,e.y,e.z,.85,{near:.05});}
       else if(e.t==="carol"){const b=Math.abs(Math.sin(t*3.6+e.x*2))*.06,h=e.h0||(e.c==="fatty"?1.15:/^kit/.test(e.c)?.5:.95);R.sprite(S[e.c+"_si"]||S[e.c],e.x,e.y,e.z+b,h,{glow:.12});R.sprite(S[e.hat==="none"?"partyhat2":e.hat||"santahat"],e.x,e.y,e.z+b+h*.84,.3,{near:.03,glow:.12});}
       else if(e.t==="plever")R.sprite(S[e.on?"plever1":"plever0"],e.x,e.y,e.z,.95,{glow:.12});
