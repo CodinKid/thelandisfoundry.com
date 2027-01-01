@@ -5270,11 +5270,11 @@ const realstuff=L=>{
   look(L,22.1,29.3,"",0,"Look at the puddle","LANDIS",["Car wash suds. All the way up to my line. Not OVER it. UP to it.","It's soap. It's probably soap. Don't drink it."]);
   look(L,21.4,28.9,"propstake",.72,"Look at the stake","LANDIS",["That's the property line. That side is suds. This side is me.","I put the ribbon on it so everybody can SEE it."]);
   /* she saw a rabbit once. It got in the creek and swam. She did not */
-  L.add("nbr",27,13,{ps:"sit",sd:0,cd:0,k:0,draw(e,t){if(e.ps==="swim"){const q=(t*1.4)%1;R.decal(Art.sp.top_ring,e.x,e.y,-.45,.3+.22*q);}spr(e.ps==="swim"?"rabbit_sw":"rabbit_"+(e.ps==="run"||e.ps==="land"?Math.floor(t*9)&1:0),e.x,e.y,e.ps==="swim"?-.49+Math.sin(t*7)*.012:0,e.ps==="swim"?.34:.6);},
-    tickX(e,dt){if(L.job==="kart")return true;const p=G.p,d=hyp(p.x-e.x,p.y-e.y),far=e.sd?[27.4,11.8,7.7]:[27.4,7.7,11.8],go=e.sd?[27,13]:[26.4,6.3];/* from its bank to the water, over, and up the other bank */
-      if(e.ps==="sit"){if((e.cd-=dt)<0&&d<4.4){e.ps="run";Snd.play("alert",e.x,e.y);}}else if(e.ps==="run"){if(stroll(e,27.4,far[2],4.6,dt)){e.ps="swim";Snd.play("splash",e.x,e.y);}}
-      else if(e.ps==="swim"){if(Math.random()<dt*9)G.part(e.x,e.y,-.2,rnd(-.5,.5),rnd(-.3,.3),rnd(.4,1),.4,[.7,.9,1.1],.04,5);if(stroll(e,27.4,far[1],1.9,dt)){e.ps="land";if(!e.k&&d<9){e.k=1;G.badge("rabbit");if(G.cat==="willy")G.say("WILLY","Willy could have caught it. Willy does not do water. Willy would like to move on.");else G.say("LANDIS","It SWAM. Willy chased one of those down here once. It got in the creek and swam across, and she just sat there and watched it.");}}}
-      else if(stroll(e,go[0],go[1],3.4,dt)){e.ps="sit";e.sd^=1;e.cd=1.2;}return true;}});
+  L.add("nbr",25.9,13,{ps:"sit",sd:0,cd:0,k:0,mx:1,my:-1,draw(e,t){const flip=e.my*R.dx-e.mx*R.dy<0;/* it looks where it is going */if(e.ps==="swim"){const q=(t*1.4)%1;R.decal(Art.sp.top_ring,e.x,e.y,-.45,.3+.22*q);}spr(e.ps==="swim"?"rabbit_sw":"rabbit_"+(e.ps==="run"||e.ps==="land"?Math.floor(t*9)&1:0),e.x,e.y,e.ps==="swim"?-.49+Math.sin(t*7)*.012:0,e.ps==="swim"?.34:.6,{flip});},
+    tickX(e,dt){if(L.job==="kart")return true;const ox=e.x,oy=e.y,p=G.p,d=hyp(p.x-e.x,p.y-e.y),near=e.sd?[28.2,7.7]:[26.2,11.8],far=e.sd?[26.2,11.8]:[28.2,7.7],go=e.sd?[25.9,13]:[28.6,6.3];/* from its bank to the water, over, and up the other bank */
+      if(e.ps==="sit"){if((e.cd-=dt)<0&&d<4.4){e.ps="run";Snd.play("alert",e.x,e.y);}}else if(e.ps==="run"){if(stroll(e,near[0],near[1],4.6,dt)){e.ps="swim";Snd.play("splash",e.x,e.y);}}
+      else if(e.ps==="swim"){if(Math.random()<dt*9)G.part(e.x,e.y,-.2,rnd(-.5,.5),rnd(-.3,.3),rnd(.4,1),.4,[.7,.9,1.1],.04,5);if(stroll(e,far[0],far[1],1.9,dt)){e.ps="land";if(!e.k&&d<9){e.k=1;G.badge("rabbit");if(G.cat==="willy")G.say("WILLY","Willy could have caught it. Willy does not do water. Willy would like to move on.");else G.say("LANDIS","It SWAM. Willy chased one of those down here once. It got in the creek and swam across, and she just sat there and watched it.");}}}
+      else if(stroll(e,go[0],go[1],3.4,dt)){e.ps="sit";e.sd^=1;e.cd=1.2;}if(hyp(e.x-ox,e.y-oy)>dt*.5){e.mx=e.x-ox;e.my=e.y-oy;}return true;}});
   if(/late for breakfast/.test(L.obj||""))video(L);
   mulberries(L,[[5.4,43.62],[10.2,43.64],[14.8,43.62]]);
 };
